@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900"><title>00-place — static design mockup</title><desc>No application or simulation executed. Hypothetical generic HDMI/control scenario.</desc>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#EEF3F7" stroke="none" stroke-width="1"/>
+<text x="16" y="8" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="12" font-weight="400" fill="#20242A">AV Systems Sandbox</text>
+<text x="1352" y="6" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#56616E">—   □   ×</text>
+<rect x="8" y="32" width="1424" height="48" rx="8" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="24" y="45" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="16" font-weight="600" fill="#20242A">HDMI / Control · Учебный стенд</text>
+<rect x="608" y="40" width="88" height="32" rx="8" fill="#E8F0FE" stroke="none" stroke-width="1"/>
+<polyline points="620,71 684,71" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+<text x="620" y="47" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="600" fill="#20242A">Схема</text>
+<rect x="704" y="40" width="72" height="32" rx="8" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="716" y="47" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#20242A">План</text>
+<rect x="784" y="40" width="56" height="32" rx="8" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="796" y="47" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#20242A">3D</text>
+<rect x="8" y="88" width="1424" height="40" rx="8" fill="#F7F9FB" stroke="none" stroke-width="1"/>
+<text x="24" y="100" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="600" fill="#187347">Готово</text>
+<text x="120" y="100" dominant-baseline="text-before-edge" font-family="Consolas" font-size="12" font-weight="400" fill="#20242A">t = 0.000 s</text>
+<rect x="240" y="92" width="128" height="32" rx="8" fill="#2563EB" stroke="none" stroke-width="1"/>
+<text x="252" y="99" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="600" fill="#FFFFFF">Запуск</text>
+<rect x="376" y="92" width="72" height="32" rx="8" fill="#F7F9FB" stroke="#7A8796" stroke-width="1"/>
+<text x="388" y="99" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="600" fill="#737D89">Шаг</text>
+<rect x="456" y="92" width="88" height="32" rx="8" fill="#FFFFFF" stroke="#7A8796" stroke-width="1"/>
+<text x="468" y="99" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="600" fill="#20242A">Сброс</text>
+<text x="564" y="101" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="12" font-weight="400" fill="#56616E">Настройка доступна</text>
+<rect x="1312" y="92" width="104" height="32" rx="8" fill="#FFFFFF" stroke="#7A8796" stroke-width="1"/>
+<text x="1324" y="99" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="600" fill="#20242A">Журнал</text>
+<text x="16" y="880" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="12" font-weight="400" fill="#56616E">СТАТИЧЕСКИЙ МАКЕТ · Состояния заданы вручную; симулятор не запускался</text>
+<rect x="8" y="136" width="256" height="732" rx="0" fill="#F7F9FB" stroke="none" stroke-width="1"/>
+<text x="24" y="152" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="16" font-weight="600" fill="#20242A">Каталог</text>
+<text x="120" y="154" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#56616E">Структура</text>
+<polyline points="24,180 88,180" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+<text x="24" y="192" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="12" font-weight="400" fill="#56616E">Поиск оборудования</text>
+<rect x="24" y="212" width="224" height="32" rx="8" fill="#FFFFFF" stroke="#7A8796" stroke-width="1"/>
+<text x="32" y="220" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#20242A">HDMI / управление</text>
+<text x="24" y="264" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="12" font-weight="400" fill="#56616E">Источники</text>
+<rect x="16" y="288" width="240" height="64" rx="8" fill="#F7F9FB" stroke="none" stroke-width="1"/>
+<text x="32" y="296" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="600" fill="#20242A">HDMI-источник</text>
+<text x="32" y="320" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="12" font-weight="400" fill="#56616E">1 выход · типовая модель</text>
+<text x="24" y="368" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="12" font-weight="400" fill="#56616E">Распределение</text>
+<rect x="16" y="392" width="240" height="64" rx="8" fill="#F7F9FB" stroke="none" stroke-width="1"/>
+<text x="32" y="400" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="600" fill="#20242A">DA 1×2</text>
+<text x="32" y="424" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="12" font-weight="400" fill="#56616E">1 вход · 2 выхода</text>
+<text x="24" y="472" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="12" font-weight="400" fill="#56616E">Приёмники</text>
+<rect x="16" y="496" width="240" height="64" rx="8" fill="#E8F0FE" stroke="none" stroke-width="1"/>
+<polyline points="16,504 16,552" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+<text x="32" y="504" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="600" fill="#20242A">Дисплей</text>
+<text x="32" y="528" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="12" font-weight="400" fill="#56616E">HDMI + RS-232</text>
+<text x="24" y="576" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="12" font-weight="400" fill="#56616E">Управление</text>
+<rect x="16" y="600" width="240" height="64" rx="8" fill="#F7F9FB" stroke="none" stroke-width="1"/>
+<text x="32" y="608" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="600" fill="#20242A">Контроллер</text>
+<text x="32" y="632" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="12" font-weight="400" fill="#56616E">RS-232 · команды</text>
+<rect x="24" y="704" width="224" height="32" rx="8" fill="#FFFFFF" stroke="#7A8796" stroke-width="1"/>
+<text x="36" y="711" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="600" fill="#20242A">Добавить на холст</text>
+<text x="24" y="748" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="12" font-weight="400" fill="#56616E">Enter → размещение</text>
+<text x="24" y="776" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="600" fill="#20242A">В проекте: 0 устройств</text>
+<text x="24" y="804" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="12" font-weight="400" fill="#56616E">Предпросмотр не сохранён</text>
+<rect x="272" y="136" width="848" height="732" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="288" y="152" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="16" font-weight="600" fill="#20242A">Размещение оборудования</text>
+<text x="288" y="188" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#56616E">Профиль «Дисплей» выбран. Укажите место на холсте.</text>
+<rect x="656" y="336" width="256" height="168" rx="8" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+<text x="672" y="352" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="600" fill="#20242A">Дисплей · предпросмотр</text>
+<text x="672" y="384" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#20242A">HDMI 1 IN · RS-232</text>
+<circle cx="656" cy="416" r="4" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+<rect x="644" y="404" width="24" height="24" rx="4" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+<circle cx="912" cy="448" r="4" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+<rect x="900" y="436" width="24" height="24" rx="4" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+<text x="288" y="744" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#56616E">Новый проект пуст. Предпросмотр ещё не является устройством.</text>
+<text x="288" y="780" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#56616E">Щелчок / Enter — разместить. Стрелки — позиция. Esc — отменить.</text>
+<text x="288" y="820" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="12" font-weight="400" fill="#56616E">Журнал: событий ещё нет.</text>
+<rect x="1128" y="136" width="304" height="732" rx="0" fill="#F7F9FB" stroke="none" stroke-width="1"/>
+<text x="1144" y="152" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="16" font-weight="600" fill="#20242A">Режим размещения</text>
+<text x="1144" y="192" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#20242A">Профиль: типовой дисплей</text>
+<text x="1144" y="224" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="12" font-weight="400" fill="#56616E">Экземпляр появится после размещения.</text>
+<rect x="1144" y="272" width="272" height="32" rx="8" fill="#FFFFFF" stroke="#7A8796" stroke-width="1"/>
+<text x="1156" y="279" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="600" fill="#20242A">Разместить</text>
+<rect x="1144" y="320" width="272" height="32" rx="8" fill="#FFFFFF" stroke="#7A8796" stroke-width="1"/>
+<text x="1156" y="327" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="600" fill="#20242A">Отмена</text>
+<text x="1144" y="376" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="12" font-weight="400" fill="#56616E">Размеры корпуса: не заданы</text>
+<text x="1144" y="408" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="12" font-weight="400" fill="#56616E">Координаты схемы ≠ метры.</text>
+</svg>

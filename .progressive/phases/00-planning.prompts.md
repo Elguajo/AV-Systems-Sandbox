@@ -4,8 +4,8 @@
 
 ### task-00-r1
 Task: Обзор и согласование подробного плана Avalonia до разработки.
-Status: IN PROGRESS
-Freshness: CURRENT
+Status: SUPERSEDED
+Freshness: STALE
 Source: User request, summarized below.
 Supersedes: NONE
 
@@ -20,10 +20,10 @@ Review the canonical Phase 00 development plan with the user. Read PROJECT_BRIEF
 ```
 
 #### Freshness check
-2026-10-16: CURRENT. Пользователь продолжает обзор task-00-r1 и явно поручил исследовать практики DESIGN.md и Codex UI/UX перед переработкой документа. Это уточнение документации текущего планирования, а не разрешение кода. Roadmap сохраняет активную Phase 00; NEXT_SESSION указывает сюда. Противоречий с Brief/Architecture не обнаружено. Продолжать только незавершённую часть обзора; создание приложения и технические proof-of-concept не разрешены.
+2026-10-16: STALE. Новый запрос явно разрешает закрыть Phase 00 и начать Phase 01 без разрешения кода/PoC. Старый gate «разрешить разработку» больше не соответствует полномочиям; исполненный Prompt сохранён без изменений. Замена: task-00-r2. Проверены canonical context, чистый git status и Runtime audit PASS (0 errors, 1 warning).
 
 #### Current checkpoint
-Согласованные продуктовые границы и дополнения сохранены. После изучения открытого формата Google Labs, официальных материалов и трёх скриншотов Codex переработан DESIGN.md: токены, контракт агента, состояния и R1–R8. Численные значения — проектный baseline, не извлечённые константы Codex; проверка макетов остаётся Phase 01. Остался gate начала разработки; Phase 00/task-00-r1 открыты, код приложения не создавался.
+SUPERSEDED by task-00-r2. Ранее согласованные границы и DESIGN.md сохранены; выполненные исследования и установка инструментов не повторяются.
 
 #### Outcome / evidence
 2026-10-16: Пользователь поручил сохранить проект в https://github.com/Elguajo/AV-Systems-Sandbox. Проверены приватность, пустое состояние и доступ на запись; подготовлен первоначальный Git-снимок планирования под названием AV Systems Sandbox. Из коммита исключены .tools/, Python caches, compiled-context.md и пользовательское коммерческое предложение research/trilliant/. Проверка подготовленных 122 файлов не выявила проверяемых шаблонов секретов; Runtime audit PASS (0 errors, 1 warning: project-local code-review имеет приоритет), context_compile exit code 0. Разрешение ограничено сохранением проекта; Phase 00 и запрет начала разработки сохраняются.
@@ -49,3 +49,30 @@ Review the canonical Phase 00 development plan with the user. Read PROJECT_BRIEF
 Установлены локальный SDK и шаблоны; Runtime подключён adoption-путём с dry-run. Runtime audit PASS (0 errors, 0 warnings), context_compile успешен. Оба результата зафиксированы в NEXT_SESSION.
 
 
+
+### task-00-r2
+Task: Verify Phase 00 planning acceptance and close it within the user-authorized design-only boundary.
+Status: COMPLETED
+Freshness: CURRENT
+Source: User request, summarized below.
+Supersedes: task-00-r1
+
+#### Request
+```text
+Summary (2026-10-16): Check current state and task-00-r1, finish Phase 00 after verifying criteria, and move to Phase 01 scenarios/mockups. Application code and technical proofs remain forbidden. Persist Completion Record before Roadmap transition.
+```
+
+#### Prompt
+```text
+Verify the remaining Phase 00 acceptance boundary against current user authorization and canonical planning evidence. Preserve completed research and executed task-00-r1. Reconcile the obsolete implementation-start gate to planning approval and explicit authorization scope. Validate runtime and planning links, write the phase report and compact Completion Record before moving Roadmap. Do not create application code, run proofs, install tools, or publish artifacts.
+```
+
+#### Freshness check
+2026-10-16: CURRENT. User explicitly authorizes the phase transition, not implementation. Brief/Architecture retain agreed platform, DWG, 3D and licensing boundaries; no application source found. Runtime audit PASS (0 errors, 1 known skill-collision warning).
+
+#### Current checkpoint
+Completed. Durable report: .progressive/completions/00-planning.md; compact Completion Record persisted in 00-planning.md before Roadmap transition.
+
+#### Outcome / evidence
+
+2026-10-16: Remaining criteria verified; explicit design-only authorization recorded in Brief/Phase 00. Completion report and bridge persisted before Roadmap markers changed. No code/PoC created.

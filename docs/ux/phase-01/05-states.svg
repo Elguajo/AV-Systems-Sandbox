@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900"><title>05-states — static design mockup</title><desc>No application or simulation executed. Hypothetical generic HDMI/control scenario.</desc>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#EEF3F7" stroke="none" stroke-width="1"/>
+<rect x="8" y="8" width="1424" height="884" rx="8" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="32" y="32" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="28" font-weight="600" fill="#20242A">Состояния и пути восстановления</text>
+<text x="32" y="80" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#56616E">Контракт макета · не интерактивные элементы и не результаты accessibility-теста</text>
+<rect x="32" y="128" width="152" height="32" rx="8" fill="#FFFFFF" stroke="#7A8796" stroke-width="1"/>
+<text x="44" y="135" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="600" fill="#20242A">Обычная</text>
+<rect x="200" y="128" width="152" height="32" rx="8" fill="#EEF1F5" stroke="#7A8796" stroke-width="1"/>
+<text x="212" y="135" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="600" fill="#20242A">Наведение</text>
+<rect x="368" y="128" width="152" height="32" rx="8" fill="#E2E8F0" stroke="#7A8796" stroke-width="1"/>
+<text x="380" y="135" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="600" fill="#20242A">Нажата</text>
+<rect x="536" y="128" width="152" height="32" rx="8" fill="#FFFFFF" stroke="#7A8796" stroke-width="1"/>
+<text x="548" y="135" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="600" fill="#20242A">Фокус</text>
+<rect x="532" y="124" width="160" height="40" rx="8" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+<rect x="704" y="128" width="152" height="32" rx="8" fill="#F7F9FB" stroke="#7A8796" stroke-width="1"/>
+<text x="716" y="135" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="600" fill="#737D89">Недоступна</text>
+<text x="32" y="192" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="16" font-weight="600" fill="#20242A">Пустой проект</text>
+<text x="32" y="224" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#20242A">Добавьте оборудование из каталога.</text>
+<rect x="32" y="256" width="224" height="32" rx="8" fill="#FFFFFF" stroke="#7A8796" stroke-width="1"/>
+<text x="44" y="263" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="600" fill="#20242A">Выбрать оборудование</text>
+<text x="488" y="192" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="16" font-weight="600" fill="#20242A">Ничего не выбрано</text>
+<text x="488" y="224" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#20242A">Выберите устройство, порт или кабель.</text>
+<text x="488" y="256" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="12" font-weight="400" fill="#56616E">Свойства прежнего объекта очищены.</text>
+<text x="976" y="192" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="16" font-weight="600" fill="#20242A">Локальная загрузка</text>
+<text x="976" y="224" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#20242A">Каталог: чтение моделей…</text>
+<text x="976" y="256" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="12" font-weight="400" fill="#56616E">Холст остаётся доступен.</text>
+<polyline points="32,312 1408,312" fill="none" stroke="#DCE2E8" stroke-width="1"/>
+<text x="32" y="336" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="16" font-weight="600" fill="#20242A">Ошибка соединения</text>
+<text x="32" y="372" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="600" fill="#B42318">! OUT → OUT: два выхода</text>
+<text x="32" y="404" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#20242A">Соединение не создаётся.</text>
+<text x="32" y="436" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#20242A">Выбор остаётся; укажите вход.</text>
+<text x="32" y="468" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#20242A">Занятый порт: показать кабель,</text>
+<text x="32" y="492" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#20242A">не заменять соединение молча.</text>
+<text x="488" y="336" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="16" font-weight="600" fill="#20242A">Пауза сохраняет блокировку</text>
+<text x="488" y="372" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#20242A">Редактировать топологию нельзя.</text>
+<text x="488" y="404" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#20242A">«Сбросить и редактировать»</text>
+<text x="488" y="436" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#20242A">очистит очередь и вернёт t = 0.</text>
+<rect x="488" y="476" width="128" height="32" rx="8" fill="#FFFFFF" stroke="#7A8796" stroke-width="1"/>
+<text x="500" y="483" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="600" fill="#20242A">Отмена</text>
+<rect x="628" y="476" width="176" height="32" rx="8" fill="#2563EB" stroke="none" stroke-width="1"/>
+<text x="640" y="483" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="600" fill="#FFFFFF">Сбросить</text>
+<text x="976" y="336" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="16" font-weight="600" fill="#20242A">Выделение + фокус</text>
+<rect x="976" y="372" width="400" height="40" rx="8" fill="#E8F0FE" stroke="none" stroke-width="1"/>
+<polyline points="976,380 976,404" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+<text x="992" y="384" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="600" fill="#20242A">C02 · DA / OUT 1 → A / HDMI 1</text>
+<rect x="972" y="368" width="408" height="48" rx="8" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+<text x="976" y="436" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#20242A">Выделение: заливка + индикатор.</text>
+<text x="976" y="468" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#20242A">Фокус: отдельная рамка 2 ед.</text>
+<text x="976" y="500" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="12" font-weight="400" fill="#56616E">Известно контроллеру: неизвестно</text>
+<polyline points="32,548 1408,548" fill="none" stroke="#DCE2E8" stroke-width="1"/>
+<text x="32" y="572" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="16" font-weight="600" fill="#20242A">Клавиатурный путь · проект взаимодействия</text>
+<text x="32" y="612" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#56616E">Tab → Каталог; стрелки → профиль; Enter → режим размещения; стрелки → позиция; Enter → добавить.</text>
+<text x="32" y="648" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#56616E">Tab → Структура → устройство → порты; выбрать OUT 1, затем HDMI 1 IN и тип HDMI; Enter → создать.</text>
+<text x="32" y="684" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#56616E">Ctrl+Z отменяет последнее изменение топологии в «Готово»; внутри поля работает отмена текста.</text>
+<text x="32" y="720" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#56616E">Esc отменяет текущий жест. Tab выводит фокус из холста. Команда на паузе исполняется через «Шаг».</text>
+<text x="32" y="756" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#56616E">1024×640: «Свойства» заменяют каталог; «Каталог» возвращает его. Журнал открывает нижнюю область.</text>
+<text x="32" y="792" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="14" font-weight="400" fill="#56616E">Не проверено: живой фокус, мышь, screen reader, Windows DPI 125/150/200%, high contrast и reduced motion.</text>
+<text x="32" y="852" dominant-baseline="text-before-edge" font-family="Segoe UI" font-size="12" font-weight="400" fill="#56616E">СТАТИЧЕСКИЙ МАКЕТ · Все состояния нарисованы отдельно; управление отсутствует.</text>
+</svg>

@@ -121,7 +121,7 @@ Read this document before creating or changing UI, mockups or visual components.
 
 - MUST use the named tokens and component patterns. Do not invent a different palette, font scale, radius or spacing system for each screen.
 - MUST preserve project/domain behavior defined by [Brief](.progressive/project/PROJECT_BRIEF.md), [Architecture](.progressive/project/ARCHITECTURE.md) and the owning phase. DESIGN.md owns presentation, not new product features or permissions. Current user instructions take precedence.
-- MUST reuse an existing shared component/style when available. When implementation is authorized, map token names into shared Avalonia resources; use token references rather than repeating literals throughout views.
+- MUST reuse an existing shared component/style when available. When implementation is authorized, map token names into shared Avalonia resources; use token references rather than repeating literals throughout views. Proposed base: built-in FluentTheme with these tokens layered over it ([Architecture](.progressive/project/ARCHITECTURE.md) owns the library choice); the base theme's own look never overrides this document.
 - MUST cover normal, hover, pressed, selected, keyboard-focus, disabled, loading, empty and error states where applicable. Unsupported states must be marked in review, not silently fabricated.
 - SHOULD use the defaults below without asking about routine details. A value absent here should use the nearest existing pattern; record a justified exception instead of creating another style family.
 - MUST update this document when an accepted design change alters a reusable rule. Keep detailed UX decisions/evidence in Phase 01; do not turn this file into an execution log.
@@ -217,7 +217,7 @@ Control radius 8, menu/group-container radius 12, small geometry radius 4. Docke
 - Secondary buttons use surface, text and control-border; hover/pressed use their corresponding fills. Dangerous actions have explicit labels and error-colored emphasis only when appropriate.
 - Inputs: 32 minimum height, 8 horizontal padding, control-border; label above or beside, never placeholder-only. Show units, validation reason and focus. Read-only fields remain selectable/copyable.
 - Menus: anchored near invocation, 32 minimum row height, icon/text/shortcut alignment, separators between meaningful groups. Escape dismisses and returns focus. Essential frequent actions also have a discoverable toolbar or inspector entry.
-- Icons: one coherent outlined family, normally 16 units, approximately 1.5-unit stroke. Select an actual licensed family in Phase 01; no mixed emoji, copied product icons or custom-drawn near-duplicates.
+- Icons: one coherent outlined family, normally 16 units, approximately 1.5-unit stroke. Select an actual licensed family in Phase 01; no mixed emoji, copied product icons or custom-drawn near-duplicates. Proposed candidate: Lucide (ISC, 24-unit grid, 2-unit default stroke scaled to the 16-unit size); not yet approved on mockups.
 
 ### Trees, inspector and settings
 
