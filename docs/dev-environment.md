@@ -141,3 +141,10 @@ Automatic approval review rejected deleting those two local backups (reported on
 by policy). They are ignored by Git and were retained rather than bypassing that decision.
 Inspect them and remove manually when convenient; do not remove the working `.tools` junction
 or its C: target. A leftover migration-source marker in the cache parent is harmless metadata.
+
+
+GitHub transfer check: snapshot `e389fc7` was pushed successfully to `origin/main`, cloned
+back into a separate temporary directory, and its setup/check scripts passed using this
+machine's C: cache. CheckOnly correctly reported missing local setup before the new clone's
+junction was created. This is a real GitHub clone test, not a fresh physical-device or full
+SDK-download test. The connector exposed no CI status entries, so no Actions success is claimed.
