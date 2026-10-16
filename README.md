@@ -61,3 +61,23 @@
 
 История сравнения: [Flutter/Dart](docs/15-flutter-assessment.md), [Avalonia/C#](docs/16-avalonia-assessment.md). Текущее выбранное направление — Avalonia/C#; конкретные библиотеки 2D/3D/CAD и лицензия ещё не утверждены.
 
+
+
+## Windows UI prototype
+
+Ограниченный демонстрационный прототип на Avalonia/FluentTheme (без симуляции и сохранения):
+
+```powershell
+.tools/dotnet/dotnet.exe run --project src/AvSandbox -c Release
+```
+
+[Запуск, проверки и ограничения](docs/ux/phase-01/runtime-prototype.md). Требуется .NET 10 x64 runtime; локальный SDK уже доступен в `.tools/dotnet`. Native-проверки ещё не завершены.
+
+
+## Development on another device
+
+Clone this repository and follow [Windows environment setup](docs/dev-environment.md).
+Run `scripts/Setup-Dev.ps1`, then dot-source `scripts/Enter-DevShell.ps1`.
+Pinned SDK/templates, project Skills, Progressive Runtime, design sources and setup/check scripts
+are in Git. SDKs and caches are downloaded to `%LOCALAPPDATA%/AVSystemsSandbox/dev-tools`
+(normally C:), linked through ignored `.tools`, and are never uploaded to GitHub.

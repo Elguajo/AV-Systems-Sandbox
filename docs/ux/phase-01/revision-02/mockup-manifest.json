@@ -1,0 +1,2768 @@
+{
+  "artifact": "static mockups — revision 2",
+  "application_executed": false,
+  "logical_units": true,
+  "render": "Pillow / Segoe UI & Consolas; 2x raster downsample, not Windows DPI",
+  "screens": [
+    {
+      "name": "01-diagnose",
+      "viewport": [
+        1440,
+        900
+      ],
+      "tokens": [
+        "primary",
+        "primary-hover",
+        "primary-pressed",
+        "on-primary",
+        "shell",
+        "panel",
+        "surface",
+        "canvas",
+        "text",
+        "text-secondary",
+        "text-disabled",
+        "divider",
+        "control-border",
+        "hover",
+        "pressed",
+        "selection",
+        "focus",
+        "success",
+        "warning",
+        "error",
+        "unknown"
+      ],
+      "text": [
+        {
+          "text": "AV Systems Sandbox",
+          "x": 16,
+          "y": 8,
+          "width": 111.5,
+          "role": "caption"
+        },
+        {
+          "text": "—   □   ×",
+          "x": 1352,
+          "y": 6,
+          "width": 56.0,
+          "role": "body"
+        },
+        {
+          "text": "HDMI / Control · Учебный стенд",
+          "x": 24,
+          "y": 45,
+          "width": 240.5,
+          "role": "section"
+        },
+        {
+          "text": "Схема",
+          "x": 620,
+          "y": 47,
+          "width": 41.0,
+          "role": "label"
+        },
+        {
+          "text": "План",
+          "x": 716,
+          "y": 47,
+          "width": 32.5,
+          "role": "body"
+        },
+        {
+          "text": "3D",
+          "x": 796,
+          "y": 47,
+          "width": 17.5,
+          "role": "body"
+        },
+        {
+          "text": "Пауза",
+          "x": 24,
+          "y": 100,
+          "width": 39.0,
+          "role": "label"
+        },
+        {
+          "text": "t = 1.200 s",
+          "x": 120,
+          "y": 100,
+          "width": 71.5,
+          "role": "technical"
+        },
+        {
+          "text": "Продолжить",
+          "x": 252,
+          "y": 99,
+          "width": 85.0,
+          "role": "label"
+        },
+        {
+          "text": "Шаг",
+          "x": 388,
+          "y": 99,
+          "width": 26.5,
+          "role": "label"
+        },
+        {
+          "text": "Сброс",
+          "x": 468,
+          "y": 99,
+          "width": 40.5,
+          "role": "label"
+        },
+        {
+          "text": "Топология заблокирована",
+          "x": 564,
+          "y": 101,
+          "width": 146.5,
+          "role": "caption"
+        },
+        {
+          "text": "Журнал",
+          "x": 1324,
+          "y": 99,
+          "width": 53.0,
+          "role": "label"
+        },
+        {
+          "text": "СТАТИЧЕСКИЙ МАКЕТ · Состояния заданы вручную; симулятор не запускался",
+          "x": 16,
+          "y": 880,
+          "width": 433.5,
+          "role": "caption"
+        },
+        {
+          "text": "Каталог",
+          "x": 24,
+          "y": 152,
+          "width": 48.5,
+          "role": "body"
+        },
+        {
+          "text": "Структура",
+          "x": 120,
+          "y": 152,
+          "width": 76.0,
+          "role": "section"
+        },
+        {
+          "text": "Устройства · 5",
+          "x": 24,
+          "y": 200,
+          "width": 93.0,
+          "role": "label"
+        },
+        {
+          "text": "Источник",
+          "x": 32,
+          "y": 240,
+          "width": 64.5,
+          "role": "label"
+        },
+        {
+          "text": "src-01",
+          "x": 32,
+          "y": 260,
+          "width": 39.0,
+          "role": "technical"
+        },
+        {
+          "text": "HDMI · 1080p60",
+          "x": 32,
+          "y": 280,
+          "width": 86.5,
+          "role": "caption"
+        },
+        {
+          "text": "DA 1×2",
+          "x": 32,
+          "y": 320,
+          "width": 46.5,
+          "role": "label"
+        },
+        {
+          "text": "da-01",
+          "x": 32,
+          "y": 340,
+          "width": 32.5,
+          "role": "technical"
+        },
+        {
+          "text": "Два видеовыхода",
+          "x": 32,
+          "y": 360,
+          "width": 98.0,
+          "role": "caption"
+        },
+        {
+          "text": "Дисплей A",
+          "x": 32,
+          "y": 400,
+          "width": 71.0,
+          "role": "label"
+        },
+        {
+          "text": "display-a",
+          "x": 32,
+          "y": 420,
+          "width": 58.5,
+          "role": "technical"
+        },
+        {
+          "text": "! Нет изображения",
+          "x": 32,
+          "y": 440,
+          "width": 105.5,
+          "role": "caption"
+        },
+        {
+          "text": "Дисплей B",
+          "x": 32,
+          "y": 480,
+          "width": 70.0,
+          "role": "label"
+        },
+        {
+          "text": "display-b",
+          "x": 32,
+          "y": 500,
+          "width": 58.5,
+          "role": "technical"
+        },
+        {
+          "text": "Изображение есть",
+          "x": 32,
+          "y": 520,
+          "width": 104.0,
+          "role": "caption"
+        },
+        {
+          "text": "Контроллер",
+          "x": 32,
+          "y": 560,
+          "width": 80.5,
+          "role": "label"
+        },
+        {
+          "text": "controller-01",
+          "x": 32,
+          "y": 580,
+          "width": 84.5,
+          "role": "technical"
+        },
+        {
+          "text": "Вход дисплея неизвестен",
+          "x": 32,
+          "y": 600,
+          "width": 141.0,
+          "role": "caption"
+        },
+        {
+          "text": "Соединения · 4",
+          "x": 24,
+          "y": 668,
+          "width": 101.0,
+          "role": "label"
+        },
+        {
+          "text": "C01 · Источник → DA",
+          "x": 24,
+          "y": 704,
+          "width": 135.0,
+          "role": "body"
+        },
+        {
+          "text": "C02 · DA → Дисплей A",
+          "x": 24,
+          "y": 736,
+          "width": 141.5,
+          "role": "body"
+        },
+        {
+          "text": "C03 · DA → Дисплей B",
+          "x": 24,
+          "y": 768,
+          "width": 140.5,
+          "role": "body"
+        },
+        {
+          "text": "C04 · Контроллер → A",
+          "x": 24,
+          "y": 800,
+          "width": 139.5,
+          "role": "body"
+        },
+        {
+          "text": "Каталог доступен во вкладке сверху.",
+          "x": 24,
+          "y": 840,
+          "width": 203.5,
+          "role": "caption"
+        },
+        {
+          "text": "Логическая схема",
+          "x": 288,
+          "y": 152,
+          "width": 136.5,
+          "role": "section"
+        },
+        {
+          "text": "Слои: оборудование · HDMI · управление",
+          "x": 288,
+          "y": 180,
+          "width": 230.5,
+          "role": "caption"
+        },
+        {
+          "text": "Масштаб 100%",
+          "x": 992,
+          "y": 152,
+          "width": 83.0,
+          "role": "caption"
+        },
+        {
+          "text": "Выбран Дисплей A · HDMI — линия, RS-232 — штрихи.",
+          "x": 288,
+          "y": 212,
+          "width": 304.5,
+          "role": "caption"
+        },
+        {
+          "text": "C01",
+          "x": 480,
+          "y": 340,
+          "width": 19.5,
+          "role": "technical"
+        },
+        {
+          "text": "C02",
+          "x": 744,
+          "y": 268,
+          "width": 19.5,
+          "role": "technical"
+        },
+        {
+          "text": "C03",
+          "x": 744,
+          "y": 496,
+          "width": 19.5,
+          "role": "technical"
+        },
+        {
+          "text": "C04 · RS-232",
+          "x": 528,
+          "y": 612,
+          "width": 78.0,
+          "role": "technical"
+        },
+        {
+          "text": "Источник",
+          "x": 320,
+          "y": 308,
+          "width": 64.5,
+          "role": "label"
+        },
+        {
+          "text": "src-01",
+          "x": 320,
+          "y": 332,
+          "width": 39.0,
+          "role": "technical"
+        },
+        {
+          "text": "HDMI OUT",
+          "x": 320,
+          "y": 360,
+          "width": 67.5,
+          "role": "body"
+        },
+        {
+          "text": "1080p60",
+          "x": 320,
+          "y": 392,
+          "width": 53.0,
+          "role": "body"
+        },
+        {
+          "text": "Питание: вкл.",
+          "x": 320,
+          "y": 416,
+          "width": 74.5,
+          "role": "caption"
+        },
+        {
+          "text": "DA 1×2",
+          "x": 560,
+          "y": 308,
+          "width": 46.5,
+          "role": "label"
+        },
+        {
+          "text": "da-01",
+          "x": 560,
+          "y": 332,
+          "width": 32.5,
+          "role": "technical"
+        },
+        {
+          "text": "IN",
+          "x": 560,
+          "y": 360,
+          "width": 14.0,
+          "role": "body"
+        },
+        {
+          "text": "OUT 1",
+          "x": 560,
+          "y": 392,
+          "width": 39.0,
+          "role": "body"
+        },
+        {
+          "text": "OUT 2",
+          "x": 560,
+          "y": 424,
+          "width": 39.0,
+          "role": "body"
+        },
+        {
+          "text": "Питание: вкл.",
+          "x": 560,
+          "y": 448,
+          "width": 74.5,
+          "role": "caption"
+        },
+        {
+          "text": "Дисплей A",
+          "x": 848,
+          "y": 256,
+          "width": 71.0,
+          "role": "label"
+        },
+        {
+          "text": "display-a",
+          "x": 848,
+          "y": 280,
+          "width": 58.5,
+          "role": "technical"
+        },
+        {
+          "text": "HDMI 1 IN",
+          "x": 848,
+          "y": 308,
+          "width": 65.5,
+          "role": "body"
+        },
+        {
+          "text": "HDMI 2 IN · выбран",
+          "x": 848,
+          "y": 336,
+          "width": 125.0,
+          "role": "body"
+        },
+        {
+          "text": "RS-232",
+          "x": 848,
+          "y": 360,
+          "width": 44.0,
+          "role": "body"
+        },
+        {
+          "text": "! Нет изображения",
+          "x": 848,
+          "y": 384,
+          "width": 127.5,
+          "role": "label"
+        },
+        {
+          "text": "Дисплей B",
+          "x": 848,
+          "y": 468,
+          "width": 70.0,
+          "role": "label"
+        },
+        {
+          "text": "display-b",
+          "x": 848,
+          "y": 492,
+          "width": 58.5,
+          "role": "technical"
+        },
+        {
+          "text": "HDMI 1 IN",
+          "x": 848,
+          "y": 520,
+          "width": 65.5,
+          "role": "body"
+        },
+        {
+          "text": "Изображение есть",
+          "x": 848,
+          "y": 548,
+          "width": 125.0,
+          "role": "label"
+        },
+        {
+          "text": "Контроллер",
+          "x": 320,
+          "y": 524,
+          "width": 80.5,
+          "role": "label"
+        },
+        {
+          "text": "controller-01",
+          "x": 320,
+          "y": 548,
+          "width": 84.5,
+          "role": "technical"
+        },
+        {
+          "text": "COM 1 · RS-232",
+          "x": 320,
+          "y": 572,
+          "width": 98.0,
+          "role": "body"
+        },
+        {
+          "text": "Ответ: неизвестно",
+          "x": 320,
+          "y": 596,
+          "width": 101.5,
+          "role": "caption"
+        },
+        {
+          "text": "Порты: заполнен — занят · контур — свободен · рамка — кандидат",
+          "x": 288,
+          "y": 644,
+          "width": 374.5,
+          "role": "caption"
+        },
+        {
+          "text": "Дисплей A",
+          "x": 1144,
+          "y": 152,
+          "width": 80.5,
+          "role": "section"
+        },
+        {
+          "text": "display-a · типовая модель",
+          "x": 1144,
+          "y": 180,
+          "width": 169.0,
+          "role": "technical"
+        },
+        {
+          "text": "! Почему нет изображения",
+          "x": 1144,
+          "y": 224,
+          "width": 181.5,
+          "role": "label"
+        },
+        {
+          "text": "Подключено: HDMI 1",
+          "x": 1144,
+          "y": 256,
+          "width": 137.5,
+          "role": "body"
+        },
+        {
+          "text": "Фактически выбран: HDMI 2",
+          "x": 1144,
+          "y": 288,
+          "width": 181.5,
+          "role": "body"
+        },
+        {
+          "text": "Источник: внутреннее состояние модели",
+          "x": 1144,
+          "y": 320,
+          "width": 230.0,
+          "role": "caption"
+        },
+        {
+          "text": "Управление через контроллер",
+          "x": 1144,
+          "y": 368,
+          "width": 205.5,
+          "role": "label"
+        },
+        {
+          "text": "Отправить «HDMI 1»",
+          "x": 1156,
+          "y": 407,
+          "width": 136.5,
+          "role": "label"
+        },
+        {
+          "text": "На паузе команда попадёт в очередь.",
+          "x": 1144,
+          "y": 448,
+          "width": 210.5,
+          "role": "caption"
+        },
+        {
+          "text": "Нажмите «Шаг» для одного события.",
+          "x": 1144,
+          "y": 472,
+          "width": 205.0,
+          "role": "caption"
+        },
+        {
+          "text": "Известно контроллеру",
+          "x": 1144,
+          "y": 520,
+          "width": 153.0,
+          "role": "label"
+        },
+        {
+          "text": "Вход: неизвестно",
+          "x": 1144,
+          "y": 552,
+          "width": 109.5,
+          "role": "body"
+        },
+        {
+          "text": "t = 1.000 s · ответа на запрос нет",
+          "x": 1144,
+          "y": 580,
+          "width": 181.5,
+          "role": "caption"
+        },
+        {
+          "text": "Исходные условия",
+          "x": 1144,
+          "y": 628,
+          "width": 125.0,
+          "role": "label"
+        },
+        {
+          "text": "Питание: вкл. · Вход: HDMI 2",
+          "x": 1144,
+          "y": 656,
+          "width": 181.5,
+          "role": "body"
+        },
+        {
+          "text": "C02 · HDMI · оба конца",
+          "x": 1144,
+          "y": 712,
+          "width": 154.0,
+          "role": "label"
+        },
+        {
+          "text": "DA / OUT 1 → Дисплей A / HDMI 1",
+          "x": 1144,
+          "y": 744,
+          "width": 190.0,
+          "role": "caption"
+        },
+        {
+          "text": "К DA / OUT 1",
+          "x": 1156,
+          "y": 779,
+          "width": 83.5,
+          "role": "label"
+        },
+        {
+          "text": "К HDMI 1 IN",
+          "x": 1292,
+          "y": 779,
+          "width": 78.0,
+          "role": "label"
+        },
+        {
+          "text": "Правка топологии — после «Сброс».",
+          "x": 1144,
+          "y": 828,
+          "width": 205.0,
+          "role": "caption"
+        },
+        {
+          "text": "Журнал причин",
+          "x": 288,
+          "y": 680,
+          "width": 121.5,
+          "role": "section"
+        },
+        {
+          "text": "Показан последний фрагмент истории",
+          "x": 480,
+          "y": 682,
+          "width": 214.5,
+          "role": "caption"
+        },
+        {
+          "text": "Свернуть",
+          "x": 1008,
+          "y": 682,
+          "width": 51.5,
+          "role": "caption"
+        },
+        {
+          "text": "1.000 s",
+          "x": 288,
+          "y": 728,
+          "width": 45.5,
+          "role": "technical"
+        },
+        {
+          "text": "controller-01",
+          "x": 376,
+          "y": 728,
+          "width": 84.5,
+          "role": "technical"
+        },
+        {
+          "text": "Вход неизвестен: ответ на запрос не получен.",
+          "x": 512,
+          "y": 728,
+          "width": 294.0,
+          "role": "body"
+        },
+        {
+          "text": "1.200 s",
+          "x": 288,
+          "y": 768,
+          "width": 45.5,
+          "role": "technical"
+        },
+        {
+          "text": "display-a",
+          "x": 376,
+          "y": 768,
+          "width": 58.5,
+          "role": "technical"
+        },
+        {
+          "text": "Сигнал на HDMI 1; выбран HDMI 2 → нет изображения.",
+          "x": 512,
+          "y": 768,
+          "width": 356.0,
+          "role": "body"
+        },
+        {
+          "text": "1.200 s",
+          "x": 288,
+          "y": 808,
+          "width": 45.5,
+          "role": "technical"
+        },
+        {
+          "text": "display-b",
+          "x": 376,
+          "y": 808,
+          "width": 58.5,
+          "role": "technical"
+        },
+        {
+          "text": "Изображение есть; другая ветвь работает.",
+          "x": 512,
+          "y": 808,
+          "width": 271.0,
+          "role": "body"
+        }
+      ]
+    },
+    {
+      "name": "02-queued",
+      "viewport": [
+        1440,
+        900
+      ],
+      "tokens": [
+        "primary",
+        "primary-hover",
+        "primary-pressed",
+        "on-primary",
+        "shell",
+        "panel",
+        "surface",
+        "canvas",
+        "text",
+        "text-secondary",
+        "text-disabled",
+        "divider",
+        "control-border",
+        "hover",
+        "pressed",
+        "selection",
+        "focus",
+        "success",
+        "warning",
+        "error",
+        "unknown"
+      ],
+      "text": [
+        {
+          "text": "AV Systems Sandbox",
+          "x": 16,
+          "y": 8,
+          "width": 111.5,
+          "role": "caption"
+        },
+        {
+          "text": "—   □   ×",
+          "x": 1352,
+          "y": 6,
+          "width": 56.0,
+          "role": "body"
+        },
+        {
+          "text": "HDMI / Control · Учебный стенд",
+          "x": 24,
+          "y": 45,
+          "width": 240.5,
+          "role": "section"
+        },
+        {
+          "text": "Схема",
+          "x": 620,
+          "y": 47,
+          "width": 41.0,
+          "role": "label"
+        },
+        {
+          "text": "План",
+          "x": 716,
+          "y": 47,
+          "width": 32.5,
+          "role": "body"
+        },
+        {
+          "text": "3D",
+          "x": 796,
+          "y": 47,
+          "width": 17.5,
+          "role": "body"
+        },
+        {
+          "text": "Пауза",
+          "x": 24,
+          "y": 100,
+          "width": 39.0,
+          "role": "label"
+        },
+        {
+          "text": "t = 1.200 s",
+          "x": 120,
+          "y": 100,
+          "width": 71.5,
+          "role": "technical"
+        },
+        {
+          "text": "Продолжить",
+          "x": 252,
+          "y": 99,
+          "width": 85.0,
+          "role": "label"
+        },
+        {
+          "text": "Шаг",
+          "x": 388,
+          "y": 99,
+          "width": 26.5,
+          "role": "label"
+        },
+        {
+          "text": "Сброс",
+          "x": 468,
+          "y": 99,
+          "width": 40.5,
+          "role": "label"
+        },
+        {
+          "text": "Топология заблокирована",
+          "x": 564,
+          "y": 101,
+          "width": 146.5,
+          "role": "caption"
+        },
+        {
+          "text": "Журнал",
+          "x": 1324,
+          "y": 99,
+          "width": 53.0,
+          "role": "label"
+        },
+        {
+          "text": "СТАТИЧЕСКИЙ МАКЕТ · Состояния заданы вручную; симулятор не запускался",
+          "x": 16,
+          "y": 880,
+          "width": 433.5,
+          "role": "caption"
+        },
+        {
+          "text": "Каталог",
+          "x": 24,
+          "y": 152,
+          "width": 48.5,
+          "role": "body"
+        },
+        {
+          "text": "Структура",
+          "x": 120,
+          "y": 152,
+          "width": 76.0,
+          "role": "section"
+        },
+        {
+          "text": "Устройства · 5",
+          "x": 24,
+          "y": 200,
+          "width": 93.0,
+          "role": "label"
+        },
+        {
+          "text": "Источник",
+          "x": 32,
+          "y": 240,
+          "width": 64.5,
+          "role": "label"
+        },
+        {
+          "text": "src-01",
+          "x": 32,
+          "y": 260,
+          "width": 39.0,
+          "role": "technical"
+        },
+        {
+          "text": "HDMI · 1080p60",
+          "x": 32,
+          "y": 280,
+          "width": 86.5,
+          "role": "caption"
+        },
+        {
+          "text": "DA 1×2",
+          "x": 32,
+          "y": 320,
+          "width": 46.5,
+          "role": "label"
+        },
+        {
+          "text": "da-01",
+          "x": 32,
+          "y": 340,
+          "width": 32.5,
+          "role": "technical"
+        },
+        {
+          "text": "Два видеовыхода",
+          "x": 32,
+          "y": 360,
+          "width": 98.0,
+          "role": "caption"
+        },
+        {
+          "text": "Дисплей A",
+          "x": 32,
+          "y": 400,
+          "width": 71.0,
+          "role": "label"
+        },
+        {
+          "text": "display-a",
+          "x": 32,
+          "y": 420,
+          "width": 58.5,
+          "role": "technical"
+        },
+        {
+          "text": "! Нет изображения",
+          "x": 32,
+          "y": 440,
+          "width": 105.5,
+          "role": "caption"
+        },
+        {
+          "text": "Дисплей B",
+          "x": 32,
+          "y": 480,
+          "width": 70.0,
+          "role": "label"
+        },
+        {
+          "text": "display-b",
+          "x": 32,
+          "y": 500,
+          "width": 58.5,
+          "role": "technical"
+        },
+        {
+          "text": "Изображение есть",
+          "x": 32,
+          "y": 520,
+          "width": 104.0,
+          "role": "caption"
+        },
+        {
+          "text": "Контроллер",
+          "x": 32,
+          "y": 560,
+          "width": 80.5,
+          "role": "label"
+        },
+        {
+          "text": "controller-01",
+          "x": 32,
+          "y": 580,
+          "width": 84.5,
+          "role": "technical"
+        },
+        {
+          "text": "Вход дисплея неизвестен",
+          "x": 32,
+          "y": 600,
+          "width": 141.0,
+          "role": "caption"
+        },
+        {
+          "text": "Соединения · 4",
+          "x": 24,
+          "y": 668,
+          "width": 101.0,
+          "role": "label"
+        },
+        {
+          "text": "C01 · Источник → DA",
+          "x": 24,
+          "y": 704,
+          "width": 135.0,
+          "role": "body"
+        },
+        {
+          "text": "C02 · DA → Дисплей A",
+          "x": 24,
+          "y": 736,
+          "width": 141.5,
+          "role": "body"
+        },
+        {
+          "text": "C03 · DA → Дисплей B",
+          "x": 24,
+          "y": 768,
+          "width": 140.5,
+          "role": "body"
+        },
+        {
+          "text": "C04 · Контроллер → A",
+          "x": 24,
+          "y": 800,
+          "width": 139.5,
+          "role": "body"
+        },
+        {
+          "text": "Каталог доступен во вкладке сверху.",
+          "x": 24,
+          "y": 840,
+          "width": 203.5,
+          "role": "caption"
+        },
+        {
+          "text": "Логическая схема",
+          "x": 288,
+          "y": 152,
+          "width": 136.5,
+          "role": "section"
+        },
+        {
+          "text": "Слои: оборудование · HDMI · управление",
+          "x": 288,
+          "y": 180,
+          "width": 230.5,
+          "role": "caption"
+        },
+        {
+          "text": "Масштаб 100%",
+          "x": 992,
+          "y": 152,
+          "width": 83.0,
+          "role": "caption"
+        },
+        {
+          "text": "Выбран Дисплей A · HDMI — линия, RS-232 — штрихи.",
+          "x": 288,
+          "y": 212,
+          "width": 304.5,
+          "role": "caption"
+        },
+        {
+          "text": "C01",
+          "x": 480,
+          "y": 340,
+          "width": 19.5,
+          "role": "technical"
+        },
+        {
+          "text": "C02",
+          "x": 744,
+          "y": 268,
+          "width": 19.5,
+          "role": "technical"
+        },
+        {
+          "text": "C03",
+          "x": 744,
+          "y": 496,
+          "width": 19.5,
+          "role": "technical"
+        },
+        {
+          "text": "C04 · RS-232",
+          "x": 528,
+          "y": 612,
+          "width": 78.0,
+          "role": "technical"
+        },
+        {
+          "text": "Источник",
+          "x": 320,
+          "y": 308,
+          "width": 64.5,
+          "role": "label"
+        },
+        {
+          "text": "src-01",
+          "x": 320,
+          "y": 332,
+          "width": 39.0,
+          "role": "technical"
+        },
+        {
+          "text": "HDMI OUT",
+          "x": 320,
+          "y": 360,
+          "width": 67.5,
+          "role": "body"
+        },
+        {
+          "text": "1080p60",
+          "x": 320,
+          "y": 392,
+          "width": 53.0,
+          "role": "body"
+        },
+        {
+          "text": "Питание: вкл.",
+          "x": 320,
+          "y": 416,
+          "width": 74.5,
+          "role": "caption"
+        },
+        {
+          "text": "DA 1×2",
+          "x": 560,
+          "y": 308,
+          "width": 46.5,
+          "role": "label"
+        },
+        {
+          "text": "da-01",
+          "x": 560,
+          "y": 332,
+          "width": 32.5,
+          "role": "technical"
+        },
+        {
+          "text": "IN",
+          "x": 560,
+          "y": 360,
+          "width": 14.0,
+          "role": "body"
+        },
+        {
+          "text": "OUT 1",
+          "x": 560,
+          "y": 392,
+          "width": 39.0,
+          "role": "body"
+        },
+        {
+          "text": "OUT 2",
+          "x": 560,
+          "y": 424,
+          "width": 39.0,
+          "role": "body"
+        },
+        {
+          "text": "Питание: вкл.",
+          "x": 560,
+          "y": 448,
+          "width": 74.5,
+          "role": "caption"
+        },
+        {
+          "text": "Дисплей A",
+          "x": 848,
+          "y": 256,
+          "width": 71.0,
+          "role": "label"
+        },
+        {
+          "text": "display-a",
+          "x": 848,
+          "y": 280,
+          "width": 58.5,
+          "role": "technical"
+        },
+        {
+          "text": "HDMI 1 IN",
+          "x": 848,
+          "y": 308,
+          "width": 65.5,
+          "role": "body"
+        },
+        {
+          "text": "HDMI 2 IN · выбран",
+          "x": 848,
+          "y": 336,
+          "width": 125.0,
+          "role": "body"
+        },
+        {
+          "text": "RS-232",
+          "x": 848,
+          "y": 360,
+          "width": 44.0,
+          "role": "body"
+        },
+        {
+          "text": "! Нет изображения",
+          "x": 848,
+          "y": 384,
+          "width": 127.5,
+          "role": "label"
+        },
+        {
+          "text": "Дисплей B",
+          "x": 848,
+          "y": 468,
+          "width": 70.0,
+          "role": "label"
+        },
+        {
+          "text": "display-b",
+          "x": 848,
+          "y": 492,
+          "width": 58.5,
+          "role": "technical"
+        },
+        {
+          "text": "HDMI 1 IN",
+          "x": 848,
+          "y": 520,
+          "width": 65.5,
+          "role": "body"
+        },
+        {
+          "text": "Изображение есть",
+          "x": 848,
+          "y": 548,
+          "width": 125.0,
+          "role": "label"
+        },
+        {
+          "text": "Контроллер",
+          "x": 320,
+          "y": 524,
+          "width": 80.5,
+          "role": "label"
+        },
+        {
+          "text": "controller-01",
+          "x": 320,
+          "y": 548,
+          "width": 84.5,
+          "role": "technical"
+        },
+        {
+          "text": "COM 1 · RS-232",
+          "x": 320,
+          "y": 572,
+          "width": 98.0,
+          "role": "body"
+        },
+        {
+          "text": "Ответ: неизвестно",
+          "x": 320,
+          "y": 596,
+          "width": 101.5,
+          "role": "caption"
+        },
+        {
+          "text": "Порты: заполнен — занят · контур — свободен · рамка — кандидат",
+          "x": 288,
+          "y": 644,
+          "width": 374.5,
+          "role": "caption"
+        },
+        {
+          "text": "Дисплей A",
+          "x": 1144,
+          "y": 152,
+          "width": 80.5,
+          "role": "section"
+        },
+        {
+          "text": "display-a · типовая модель",
+          "x": 1144,
+          "y": 180,
+          "width": 169.0,
+          "role": "technical"
+        },
+        {
+          "text": "! Почему нет изображения",
+          "x": 1144,
+          "y": 224,
+          "width": 181.5,
+          "role": "label"
+        },
+        {
+          "text": "Подключено: HDMI 1",
+          "x": 1144,
+          "y": 256,
+          "width": 137.5,
+          "role": "body"
+        },
+        {
+          "text": "Фактически выбран: HDMI 2",
+          "x": 1144,
+          "y": 288,
+          "width": 181.5,
+          "role": "body"
+        },
+        {
+          "text": "Источник: внутреннее состояние модели",
+          "x": 1144,
+          "y": 320,
+          "width": 230.0,
+          "role": "caption"
+        },
+        {
+          "text": "Управление через контроллер",
+          "x": 1144,
+          "y": 368,
+          "width": 205.5,
+          "role": "label"
+        },
+        {
+          "text": "Отправить «HDMI 1»",
+          "x": 1156,
+          "y": 407,
+          "width": 136.5,
+          "role": "label"
+        },
+        {
+          "text": "Команда в очереди · ещё не применена",
+          "x": 1144,
+          "y": 448,
+          "width": 224.5,
+          "role": "caption"
+        },
+        {
+          "text": "Нажмите «Шаг» для одного события.",
+          "x": 1144,
+          "y": 472,
+          "width": 205.0,
+          "role": "caption"
+        },
+        {
+          "text": "Известно контроллеру",
+          "x": 1144,
+          "y": 520,
+          "width": 153.0,
+          "role": "label"
+        },
+        {
+          "text": "Вход: неизвестно",
+          "x": 1144,
+          "y": 552,
+          "width": 109.5,
+          "role": "body"
+        },
+        {
+          "text": "t = 1.000 s · ответа на запрос нет",
+          "x": 1144,
+          "y": 580,
+          "width": 181.5,
+          "role": "caption"
+        },
+        {
+          "text": "Исходные условия",
+          "x": 1144,
+          "y": 628,
+          "width": 125.0,
+          "role": "label"
+        },
+        {
+          "text": "Питание: вкл. · Вход: HDMI 2",
+          "x": 1144,
+          "y": 656,
+          "width": 181.5,
+          "role": "body"
+        },
+        {
+          "text": "C02 · HDMI · оба конца",
+          "x": 1144,
+          "y": 712,
+          "width": 154.0,
+          "role": "label"
+        },
+        {
+          "text": "DA / OUT 1 → Дисплей A / HDMI 1",
+          "x": 1144,
+          "y": 744,
+          "width": 190.0,
+          "role": "caption"
+        },
+        {
+          "text": "К DA / OUT 1",
+          "x": 1156,
+          "y": 779,
+          "width": 83.5,
+          "role": "label"
+        },
+        {
+          "text": "К HDMI 1 IN",
+          "x": 1292,
+          "y": 779,
+          "width": 78.0,
+          "role": "label"
+        },
+        {
+          "text": "Правка топологии — после «Сброс».",
+          "x": 1144,
+          "y": 828,
+          "width": 205.0,
+          "role": "caption"
+        },
+        {
+          "text": "Журнал причин",
+          "x": 288,
+          "y": 680,
+          "width": 121.5,
+          "role": "section"
+        },
+        {
+          "text": "Показан последний фрагмент истории",
+          "x": 480,
+          "y": 682,
+          "width": 214.5,
+          "role": "caption"
+        },
+        {
+          "text": "Свернуть",
+          "x": 1008,
+          "y": 682,
+          "width": 51.5,
+          "role": "caption"
+        },
+        {
+          "text": "1.200 s",
+          "x": 288,
+          "y": 728,
+          "width": 45.5,
+          "role": "technical"
+        },
+        {
+          "text": "display-a",
+          "x": 376,
+          "y": 728,
+          "width": 58.5,
+          "role": "technical"
+        },
+        {
+          "text": "HDMI 2 по-прежнему выбран; изображения нет.",
+          "x": 512,
+          "y": 728,
+          "width": 313.0,
+          "role": "body"
+        },
+        {
+          "text": "1.200 s",
+          "x": 288,
+          "y": 768,
+          "width": 45.5,
+          "role": "technical"
+        },
+        {
+          "text": "controller-01",
+          "x": 376,
+          "y": 768,
+          "width": 84.5,
+          "role": "technical"
+        },
+        {
+          "text": "INPUT HDMI1 принята в очередь, ещё не отправлена.",
+          "x": 512,
+          "y": 768,
+          "width": 345.0,
+          "role": "body"
+        },
+        {
+          "text": "1.200 s",
+          "x": 288,
+          "y": 808,
+          "width": 45.5,
+          "role": "technical"
+        },
+        {
+          "text": "simulation",
+          "x": 376,
+          "y": 808,
+          "width": 65.0,
+          "role": "technical"
+        },
+        {
+          "text": "Пауза: время не изменилось; ожидается «Шаг».",
+          "x": 512,
+          "y": 808,
+          "width": 305.5,
+          "role": "body"
+        },
+        {
+          "text": "Продолжить",
+          "x": 252,
+          "y": 99,
+          "width": 85.0,
+          "role": "label"
+        },
+        {
+          "text": "Шаг",
+          "x": 388,
+          "y": 99,
+          "width": 26.5,
+          "role": "label"
+        }
+      ]
+    },
+    {
+      "name": "03-recovered",
+      "viewport": [
+        1440,
+        900
+      ],
+      "tokens": [
+        "primary",
+        "primary-hover",
+        "primary-pressed",
+        "on-primary",
+        "shell",
+        "panel",
+        "surface",
+        "canvas",
+        "text",
+        "text-secondary",
+        "text-disabled",
+        "divider",
+        "control-border",
+        "hover",
+        "pressed",
+        "selection",
+        "focus",
+        "success",
+        "warning",
+        "error",
+        "unknown"
+      ],
+      "text": [
+        {
+          "text": "AV Systems Sandbox",
+          "x": 16,
+          "y": 8,
+          "width": 111.5,
+          "role": "caption"
+        },
+        {
+          "text": "—   □   ×",
+          "x": 1352,
+          "y": 6,
+          "width": 56.0,
+          "role": "body"
+        },
+        {
+          "text": "HDMI / Control · Учебный стенд",
+          "x": 24,
+          "y": 45,
+          "width": 240.5,
+          "role": "section"
+        },
+        {
+          "text": "Схема",
+          "x": 620,
+          "y": 47,
+          "width": 41.0,
+          "role": "label"
+        },
+        {
+          "text": "План",
+          "x": 716,
+          "y": 47,
+          "width": 32.5,
+          "role": "body"
+        },
+        {
+          "text": "3D",
+          "x": 796,
+          "y": 47,
+          "width": 17.5,
+          "role": "body"
+        },
+        {
+          "text": "Пауза",
+          "x": 24,
+          "y": 100,
+          "width": 39.0,
+          "role": "label"
+        },
+        {
+          "text": "t = 1.250 s",
+          "x": 120,
+          "y": 100,
+          "width": 71.5,
+          "role": "technical"
+        },
+        {
+          "text": "Продолжить",
+          "x": 252,
+          "y": 99,
+          "width": 85.0,
+          "role": "label"
+        },
+        {
+          "text": "Шаг",
+          "x": 388,
+          "y": 99,
+          "width": 26.5,
+          "role": "label"
+        },
+        {
+          "text": "Сброс",
+          "x": 468,
+          "y": 99,
+          "width": 40.5,
+          "role": "label"
+        },
+        {
+          "text": "Топология заблокирована",
+          "x": 564,
+          "y": 101,
+          "width": 146.5,
+          "role": "caption"
+        },
+        {
+          "text": "Журнал",
+          "x": 1324,
+          "y": 99,
+          "width": 53.0,
+          "role": "label"
+        },
+        {
+          "text": "СТАТИЧЕСКИЙ МАКЕТ · Состояния заданы вручную; симулятор не запускался",
+          "x": 16,
+          "y": 880,
+          "width": 433.5,
+          "role": "caption"
+        },
+        {
+          "text": "Каталог",
+          "x": 24,
+          "y": 152,
+          "width": 48.5,
+          "role": "body"
+        },
+        {
+          "text": "Структура",
+          "x": 120,
+          "y": 152,
+          "width": 76.0,
+          "role": "section"
+        },
+        {
+          "text": "Устройства · 5",
+          "x": 24,
+          "y": 200,
+          "width": 93.0,
+          "role": "label"
+        },
+        {
+          "text": "Источник",
+          "x": 32,
+          "y": 240,
+          "width": 64.5,
+          "role": "label"
+        },
+        {
+          "text": "src-01",
+          "x": 32,
+          "y": 260,
+          "width": 39.0,
+          "role": "technical"
+        },
+        {
+          "text": "HDMI · 1080p60",
+          "x": 32,
+          "y": 280,
+          "width": 86.5,
+          "role": "caption"
+        },
+        {
+          "text": "DA 1×2",
+          "x": 32,
+          "y": 320,
+          "width": 46.5,
+          "role": "label"
+        },
+        {
+          "text": "da-01",
+          "x": 32,
+          "y": 340,
+          "width": 32.5,
+          "role": "technical"
+        },
+        {
+          "text": "Два видеовыхода",
+          "x": 32,
+          "y": 360,
+          "width": 98.0,
+          "role": "caption"
+        },
+        {
+          "text": "Дисплей A",
+          "x": 32,
+          "y": 400,
+          "width": 71.0,
+          "role": "label"
+        },
+        {
+          "text": "display-a",
+          "x": 32,
+          "y": 420,
+          "width": 58.5,
+          "role": "technical"
+        },
+        {
+          "text": "Изображение есть",
+          "x": 32,
+          "y": 440,
+          "width": 104.0,
+          "role": "caption"
+        },
+        {
+          "text": "Дисплей B",
+          "x": 32,
+          "y": 480,
+          "width": 70.0,
+          "role": "label"
+        },
+        {
+          "text": "display-b",
+          "x": 32,
+          "y": 500,
+          "width": 58.5,
+          "role": "technical"
+        },
+        {
+          "text": "Изображение есть",
+          "x": 32,
+          "y": 520,
+          "width": 104.0,
+          "role": "caption"
+        },
+        {
+          "text": "Контроллер",
+          "x": 32,
+          "y": 560,
+          "width": 80.5,
+          "role": "label"
+        },
+        {
+          "text": "controller-01",
+          "x": 32,
+          "y": 580,
+          "width": 84.5,
+          "role": "technical"
+        },
+        {
+          "text": "Вход дисплея неизвестен",
+          "x": 32,
+          "y": 600,
+          "width": 141.0,
+          "role": "caption"
+        },
+        {
+          "text": "Соединения · 4",
+          "x": 24,
+          "y": 668,
+          "width": 101.0,
+          "role": "label"
+        },
+        {
+          "text": "C01 · Источник → DA",
+          "x": 24,
+          "y": 704,
+          "width": 135.0,
+          "role": "body"
+        },
+        {
+          "text": "C02 · DA → Дисплей A",
+          "x": 24,
+          "y": 736,
+          "width": 141.5,
+          "role": "body"
+        },
+        {
+          "text": "C03 · DA → Дисплей B",
+          "x": 24,
+          "y": 768,
+          "width": 140.5,
+          "role": "body"
+        },
+        {
+          "text": "C04 · Контроллер → A",
+          "x": 24,
+          "y": 800,
+          "width": 139.5,
+          "role": "body"
+        },
+        {
+          "text": "Каталог доступен во вкладке сверху.",
+          "x": 24,
+          "y": 840,
+          "width": 203.5,
+          "role": "caption"
+        },
+        {
+          "text": "Логическая схема",
+          "x": 288,
+          "y": 152,
+          "width": 136.5,
+          "role": "section"
+        },
+        {
+          "text": "Слои: оборудование · HDMI · управление",
+          "x": 288,
+          "y": 180,
+          "width": 230.5,
+          "role": "caption"
+        },
+        {
+          "text": "Масштаб 100%",
+          "x": 992,
+          "y": 152,
+          "width": 83.0,
+          "role": "caption"
+        },
+        {
+          "text": "Выбран Дисплей A · HDMI — линия, RS-232 — штрихи.",
+          "x": 288,
+          "y": 212,
+          "width": 304.5,
+          "role": "caption"
+        },
+        {
+          "text": "C01",
+          "x": 480,
+          "y": 340,
+          "width": 19.5,
+          "role": "technical"
+        },
+        {
+          "text": "C02",
+          "x": 744,
+          "y": 268,
+          "width": 19.5,
+          "role": "technical"
+        },
+        {
+          "text": "C03",
+          "x": 744,
+          "y": 496,
+          "width": 19.5,
+          "role": "technical"
+        },
+        {
+          "text": "C04 · RS-232",
+          "x": 528,
+          "y": 612,
+          "width": 78.0,
+          "role": "technical"
+        },
+        {
+          "text": "Источник",
+          "x": 320,
+          "y": 308,
+          "width": 64.5,
+          "role": "label"
+        },
+        {
+          "text": "src-01",
+          "x": 320,
+          "y": 332,
+          "width": 39.0,
+          "role": "technical"
+        },
+        {
+          "text": "HDMI OUT",
+          "x": 320,
+          "y": 360,
+          "width": 67.5,
+          "role": "body"
+        },
+        {
+          "text": "1080p60",
+          "x": 320,
+          "y": 392,
+          "width": 53.0,
+          "role": "body"
+        },
+        {
+          "text": "Питание: вкл.",
+          "x": 320,
+          "y": 416,
+          "width": 74.5,
+          "role": "caption"
+        },
+        {
+          "text": "DA 1×2",
+          "x": 560,
+          "y": 308,
+          "width": 46.5,
+          "role": "label"
+        },
+        {
+          "text": "da-01",
+          "x": 560,
+          "y": 332,
+          "width": 32.5,
+          "role": "technical"
+        },
+        {
+          "text": "IN",
+          "x": 560,
+          "y": 360,
+          "width": 14.0,
+          "role": "body"
+        },
+        {
+          "text": "OUT 1",
+          "x": 560,
+          "y": 392,
+          "width": 39.0,
+          "role": "body"
+        },
+        {
+          "text": "OUT 2",
+          "x": 560,
+          "y": 424,
+          "width": 39.0,
+          "role": "body"
+        },
+        {
+          "text": "Питание: вкл.",
+          "x": 560,
+          "y": 448,
+          "width": 74.5,
+          "role": "caption"
+        },
+        {
+          "text": "Дисплей A",
+          "x": 848,
+          "y": 256,
+          "width": 71.0,
+          "role": "label"
+        },
+        {
+          "text": "display-a",
+          "x": 848,
+          "y": 280,
+          "width": 58.5,
+          "role": "technical"
+        },
+        {
+          "text": "HDMI 1 IN · выбран",
+          "x": 848,
+          "y": 308,
+          "width": 125.0,
+          "role": "body"
+        },
+        {
+          "text": "HDMI 2 IN · свободен",
+          "x": 848,
+          "y": 336,
+          "width": 137.5,
+          "role": "body"
+        },
+        {
+          "text": "RS-232",
+          "x": 848,
+          "y": 360,
+          "width": 44.0,
+          "role": "body"
+        },
+        {
+          "text": "Изображение есть",
+          "x": 848,
+          "y": 384,
+          "width": 125.0,
+          "role": "label"
+        },
+        {
+          "text": "Дисплей B",
+          "x": 848,
+          "y": 468,
+          "width": 70.0,
+          "role": "label"
+        },
+        {
+          "text": "display-b",
+          "x": 848,
+          "y": 492,
+          "width": 58.5,
+          "role": "technical"
+        },
+        {
+          "text": "HDMI 1 IN",
+          "x": 848,
+          "y": 520,
+          "width": 65.5,
+          "role": "body"
+        },
+        {
+          "text": "Изображение есть",
+          "x": 848,
+          "y": 548,
+          "width": 125.0,
+          "role": "label"
+        },
+        {
+          "text": "Контроллер",
+          "x": 320,
+          "y": 524,
+          "width": 80.5,
+          "role": "label"
+        },
+        {
+          "text": "controller-01",
+          "x": 320,
+          "y": 548,
+          "width": 84.5,
+          "role": "technical"
+        },
+        {
+          "text": "COM 1 · RS-232",
+          "x": 320,
+          "y": 572,
+          "width": 98.0,
+          "role": "body"
+        },
+        {
+          "text": "Ответ: неизвестно",
+          "x": 320,
+          "y": 596,
+          "width": 101.5,
+          "role": "caption"
+        },
+        {
+          "text": "Порты: заполнен — занят · контур — свободен · рамка — кандидат",
+          "x": 288,
+          "y": 644,
+          "width": 374.5,
+          "role": "caption"
+        },
+        {
+          "text": "Дисплей A",
+          "x": 1144,
+          "y": 152,
+          "width": 80.5,
+          "role": "section"
+        },
+        {
+          "text": "display-a · типовая модель",
+          "x": 1144,
+          "y": 180,
+          "width": 169.0,
+          "role": "technical"
+        },
+        {
+          "text": "Изображение восстановлено",
+          "x": 1144,
+          "y": 224,
+          "width": 197.0,
+          "role": "label"
+        },
+        {
+          "text": "Подключено: HDMI 1",
+          "x": 1144,
+          "y": 256,
+          "width": 137.5,
+          "role": "body"
+        },
+        {
+          "text": "Фактически выбран: HDMI 1",
+          "x": 1144,
+          "y": 288,
+          "width": 181.5,
+          "role": "body"
+        },
+        {
+          "text": "Источник: внутреннее состояние модели",
+          "x": 1144,
+          "y": 320,
+          "width": 230.0,
+          "role": "caption"
+        },
+        {
+          "text": "Управление через контроллер",
+          "x": 1144,
+          "y": 368,
+          "width": 205.5,
+          "role": "label"
+        },
+        {
+          "text": "Отправить «HDMI 1»",
+          "x": 1156,
+          "y": 407,
+          "width": 136.5,
+          "role": "label"
+        },
+        {
+          "text": "HDMI 1 уже выбран.",
+          "x": 1144,
+          "y": 448,
+          "width": 114.0,
+          "role": "caption"
+        },
+        {
+          "text": "Обратная связь по-прежнему неизвестна.",
+          "x": 1144,
+          "y": 472,
+          "width": 234.5,
+          "role": "caption"
+        },
+        {
+          "text": "Известно контроллеру",
+          "x": 1144,
+          "y": 520,
+          "width": 153.0,
+          "role": "label"
+        },
+        {
+          "text": "Вход: неизвестно",
+          "x": 1144,
+          "y": 552,
+          "width": 109.5,
+          "role": "body"
+        },
+        {
+          "text": "t = 1.000 s · ответа на запрос нет",
+          "x": 1144,
+          "y": 580,
+          "width": 181.5,
+          "role": "caption"
+        },
+        {
+          "text": "Исходные условия",
+          "x": 1144,
+          "y": 628,
+          "width": 125.0,
+          "role": "label"
+        },
+        {
+          "text": "Питание: вкл. · Вход: HDMI 2",
+          "x": 1144,
+          "y": 656,
+          "width": 181.5,
+          "role": "body"
+        },
+        {
+          "text": "C02 · HDMI · оба конца",
+          "x": 1144,
+          "y": 712,
+          "width": 154.0,
+          "role": "label"
+        },
+        {
+          "text": "DA / OUT 1 → Дисплей A / HDMI 1",
+          "x": 1144,
+          "y": 744,
+          "width": 190.0,
+          "role": "caption"
+        },
+        {
+          "text": "К DA / OUT 1",
+          "x": 1156,
+          "y": 779,
+          "width": 83.5,
+          "role": "label"
+        },
+        {
+          "text": "К HDMI 1 IN",
+          "x": 1292,
+          "y": 779,
+          "width": 78.0,
+          "role": "label"
+        },
+        {
+          "text": "Правка топологии — после «Сброс».",
+          "x": 1144,
+          "y": 828,
+          "width": 205.0,
+          "role": "caption"
+        },
+        {
+          "text": "Журнал причин",
+          "x": 288,
+          "y": 680,
+          "width": 121.5,
+          "role": "section"
+        },
+        {
+          "text": "Показан последний фрагмент истории",
+          "x": 480,
+          "y": 682,
+          "width": 214.5,
+          "role": "caption"
+        },
+        {
+          "text": "Свернуть",
+          "x": 1008,
+          "y": 682,
+          "width": 51.5,
+          "role": "caption"
+        },
+        {
+          "text": "1.250 s",
+          "x": 288,
+          "y": 728,
+          "width": 45.5,
+          "role": "technical"
+        },
+        {
+          "text": "controller-01",
+          "x": 376,
+          "y": 728,
+          "width": 84.5,
+          "role": "technical"
+        },
+        {
+          "text": "INPUT HDMI1 отправлена по control-соединению C04.",
+          "x": 512,
+          "y": 728,
+          "width": 348.5,
+          "role": "body"
+        },
+        {
+          "text": "1.250 s",
+          "x": 288,
+          "y": 768,
+          "width": 45.5,
+          "role": "technical"
+        },
+        {
+          "text": "display-a",
+          "x": 376,
+          "y": 768,
+          "width": 58.5,
+          "role": "technical"
+        },
+        {
+          "text": "Модель применила HDMI 1 → изображение есть.",
+          "x": 512,
+          "y": 768,
+          "width": 317.5,
+          "role": "body"
+        },
+        {
+          "text": "1.250 s",
+          "x": 288,
+          "y": 808,
+          "width": 45.5,
+          "role": "technical"
+        },
+        {
+          "text": "controller-01",
+          "x": 376,
+          "y": 808,
+          "width": 84.5,
+          "role": "technical"
+        },
+        {
+          "text": "Подтверждения входа нет: статус остаётся неизвестным.",
+          "x": 512,
+          "y": 808,
+          "width": 362.0,
+          "role": "body"
+        }
+      ]
+    },
+    {
+      "name": "04-narrow-properties",
+      "viewport": [
+        1024,
+        640
+      ],
+      "tokens": [
+        "primary",
+        "primary-hover",
+        "primary-pressed",
+        "on-primary",
+        "shell",
+        "panel",
+        "surface",
+        "canvas",
+        "text",
+        "text-secondary",
+        "text-disabled",
+        "divider",
+        "control-border",
+        "hover",
+        "pressed",
+        "selection",
+        "focus",
+        "success",
+        "warning",
+        "error",
+        "unknown"
+      ],
+      "text": [
+        {
+          "text": "AV Systems Sandbox",
+          "x": 16,
+          "y": 8,
+          "width": 111.5,
+          "role": "caption"
+        },
+        {
+          "text": "—   □   ×",
+          "x": 936,
+          "y": 6,
+          "width": 56.0,
+          "role": "body"
+        },
+        {
+          "text": "HDMI / Control · Учебный стенд",
+          "x": 24,
+          "y": 45,
+          "width": 240.5,
+          "role": "section"
+        },
+        {
+          "text": "Схема",
+          "x": 508,
+          "y": 47,
+          "width": 41.0,
+          "role": "label"
+        },
+        {
+          "text": "План",
+          "x": 604,
+          "y": 47,
+          "width": 32.5,
+          "role": "body"
+        },
+        {
+          "text": "3D",
+          "x": 684,
+          "y": 47,
+          "width": 17.5,
+          "role": "body"
+        },
+        {
+          "text": "Пауза",
+          "x": 24,
+          "y": 100,
+          "width": 39.0,
+          "role": "label"
+        },
+        {
+          "text": "t = 1.200 s",
+          "x": 120,
+          "y": 100,
+          "width": 71.5,
+          "role": "technical"
+        },
+        {
+          "text": "Продолжить",
+          "x": 252,
+          "y": 99,
+          "width": 85.0,
+          "role": "label"
+        },
+        {
+          "text": "Шаг",
+          "x": 388,
+          "y": 99,
+          "width": 26.5,
+          "role": "label"
+        },
+        {
+          "text": "Сброс",
+          "x": 468,
+          "y": 99,
+          "width": 40.5,
+          "role": "label"
+        },
+        {
+          "text": "Топология заблокирована",
+          "x": 564,
+          "y": 101,
+          "width": 146.5,
+          "role": "caption"
+        },
+        {
+          "text": "Свойства",
+          "x": 908,
+          "y": 99,
+          "width": 60.5,
+          "role": "label"
+        },
+        {
+          "text": "СТАТИЧЕСКИЙ МАКЕТ · Состояния заданы вручную; симулятор не запускался",
+          "x": 16,
+          "y": 620,
+          "width": 433.5,
+          "role": "caption"
+        },
+        {
+          "text": "Каталог",
+          "x": 908,
+          "y": 99,
+          "width": 51.5,
+          "role": "label"
+        },
+        {
+          "text": "Логическая схема",
+          "x": 292,
+          "y": 152,
+          "width": 136.5,
+          "role": "section"
+        },
+        {
+          "text": "Слои: оборудование · HDMI · управление",
+          "x": 292,
+          "y": 180,
+          "width": 230.5,
+          "role": "caption"
+        },
+        {
+          "text": "Масштаб 100%",
+          "x": 888,
+          "y": 152,
+          "width": 83.0,
+          "role": "caption"
+        },
+        {
+          "text": "C01",
+          "x": 460,
+          "y": 276,
+          "width": 19.5,
+          "role": "technical"
+        },
+        {
+          "text": "C02",
+          "x": 664,
+          "y": 208,
+          "width": 19.5,
+          "role": "technical"
+        },
+        {
+          "text": "C03",
+          "x": 664,
+          "y": 416,
+          "width": 19.5,
+          "role": "technical"
+        },
+        {
+          "text": "C04 · RS-232",
+          "x": 516,
+          "y": 528,
+          "width": 78.0,
+          "role": "technical"
+        },
+        {
+          "text": "Источник",
+          "x": 316,
+          "y": 244,
+          "width": 64.5,
+          "role": "label"
+        },
+        {
+          "text": "src-01",
+          "x": 316,
+          "y": 268,
+          "width": 39.0,
+          "role": "technical"
+        },
+        {
+          "text": "HDMI OUT",
+          "x": 316,
+          "y": 296,
+          "width": 67.5,
+          "role": "body"
+        },
+        {
+          "text": "1080p60",
+          "x": 316,
+          "y": 328,
+          "width": 53.0,
+          "role": "body"
+        },
+        {
+          "text": "Питание: вкл.",
+          "x": 316,
+          "y": 352,
+          "width": 74.5,
+          "role": "caption"
+        },
+        {
+          "text": "DA 1×2",
+          "x": 500,
+          "y": 244,
+          "width": 46.5,
+          "role": "label"
+        },
+        {
+          "text": "da-01",
+          "x": 500,
+          "y": 268,
+          "width": 32.5,
+          "role": "technical"
+        },
+        {
+          "text": "IN",
+          "x": 500,
+          "y": 296,
+          "width": 14.0,
+          "role": "body"
+        },
+        {
+          "text": "OUT 1",
+          "x": 500,
+          "y": 328,
+          "width": 39.0,
+          "role": "body"
+        },
+        {
+          "text": "OUT 2",
+          "x": 500,
+          "y": 360,
+          "width": 39.0,
+          "role": "body"
+        },
+        {
+          "text": "Питание: вкл.",
+          "x": 500,
+          "y": 384,
+          "width": 74.5,
+          "role": "caption"
+        },
+        {
+          "text": "Дисплей A",
+          "x": 768,
+          "y": 196,
+          "width": 71.0,
+          "role": "label"
+        },
+        {
+          "text": "display-a",
+          "x": 768,
+          "y": 220,
+          "width": 58.5,
+          "role": "technical"
+        },
+        {
+          "text": "HDMI 1 IN",
+          "x": 768,
+          "y": 248,
+          "width": 65.5,
+          "role": "body"
+        },
+        {
+          "text": "HDMI 2 IN · выбран",
+          "x": 768,
+          "y": 276,
+          "width": 125.0,
+          "role": "body"
+        },
+        {
+          "text": "RS-232",
+          "x": 768,
+          "y": 300,
+          "width": 44.0,
+          "role": "body"
+        },
+        {
+          "text": "! Нет изображения",
+          "x": 768,
+          "y": 324,
+          "width": 127.5,
+          "role": "label"
+        },
+        {
+          "text": "Дисплей B",
+          "x": 768,
+          "y": 388,
+          "width": 70.0,
+          "role": "label"
+        },
+        {
+          "text": "display-b",
+          "x": 768,
+          "y": 412,
+          "width": 58.5,
+          "role": "technical"
+        },
+        {
+          "text": "HDMI 1 IN",
+          "x": 768,
+          "y": 440,
+          "width": 65.5,
+          "role": "body"
+        },
+        {
+          "text": "Изображение есть",
+          "x": 768,
+          "y": 468,
+          "width": 125.0,
+          "role": "label"
+        },
+        {
+          "text": "Контроллер",
+          "x": 316,
+          "y": 436,
+          "width": 80.5,
+          "role": "label"
+        },
+        {
+          "text": "controller-01",
+          "x": 316,
+          "y": 460,
+          "width": 84.5,
+          "role": "technical"
+        },
+        {
+          "text": "COM 1 · RS-232",
+          "x": 316,
+          "y": 484,
+          "width": 98.0,
+          "role": "body"
+        },
+        {
+          "text": "Ответ: неизвестно",
+          "x": 316,
+          "y": 508,
+          "width": 101.5,
+          "role": "caption"
+        },
+        {
+          "text": "Дисплей A",
+          "x": 24,
+          "y": 152,
+          "width": 80.5,
+          "role": "section"
+        },
+        {
+          "text": "display-a · свойства",
+          "x": 24,
+          "y": 180,
+          "width": 130.0,
+          "role": "technical"
+        },
+        {
+          "text": "! Нет изображения",
+          "x": 24,
+          "y": 208,
+          "width": 127.5,
+          "role": "label"
+        },
+        {
+          "text": "Подключено: HDMI 1",
+          "x": 24,
+          "y": 236,
+          "width": 137.5,
+          "role": "body"
+        },
+        {
+          "text": "Выбран: HDMI 2",
+          "x": 24,
+          "y": 260,
+          "width": 103.5,
+          "role": "body"
+        },
+        {
+          "text": "Отправить «HDMI 1»",
+          "x": 36,
+          "y": 299,
+          "width": 136.5,
+          "role": "label"
+        },
+        {
+          "text": "На паузе — в очередь, затем «Шаг».",
+          "x": 24,
+          "y": 336,
+          "width": 202.0,
+          "role": "caption"
+        },
+        {
+          "text": "Известно контроллеру",
+          "x": 24,
+          "y": 368,
+          "width": 153.0,
+          "role": "label"
+        },
+        {
+          "text": "Вход: неизвестно",
+          "x": 24,
+          "y": 392,
+          "width": 109.5,
+          "role": "body"
+        },
+        {
+          "text": "Исходно: HDMI 2; питание вкл.",
+          "x": 24,
+          "y": 424,
+          "width": 171.0,
+          "role": "caption"
+        },
+        {
+          "text": "C02 · HDMI · оба конца",
+          "x": 24,
+          "y": 464,
+          "width": 154.0,
+          "role": "label"
+        },
+        {
+          "text": "Найти DA / OUT 1",
+          "x": 36,
+          "y": 503,
+          "width": 116.0,
+          "role": "label"
+        },
+        {
+          "text": "Найти HDMI 1 IN",
+          "x": 36,
+          "y": 543,
+          "width": 110.5,
+          "role": "label"
+        },
+        {
+          "text": "! Дисплей A: сигнал в HDMI 1, выбран HDMI 2",
+          "x": 24,
+          "y": 584,
+          "width": 306.0,
+          "role": "label"
+        },
+        {
+          "text": "Открыть журнал",
+          "x": 800,
+          "y": 584,
+          "width": 111.0,
+          "role": "label"
+        }
+      ]
+    }
+  ]
+}

@@ -61,3 +61,15 @@ Serena/Semble/RTK/Superpowers/gstack — не обязательные зави�
 ## Сборочные границы
 Локальный .NET SDK не прописан в системный PATH, поэтому обычный dotnet по-прежнему может сообщить, что SDK отсутствует. Использовать локальный путь выше. .tools с SDK/caches/source kit не входит в исходный код распространяемого приложения.
 На Windows проверена только среда инструментов, не приложение; macOS/Linux build ещё не проверены.
+
+
+## Portable setup — 2026-10-16
+
+Latest onboarding: [dev-environment.md](dev-environment.md). Versions and the verified installer
+source are in `eng/dev-tools.json`; setup/check/activation/migration scripts are committed under
+`scripts/`. Large SDK/cache files live on the Windows profile drive (normally C:) with an ignored
+`.tools` junction. Earlier physical `.tools` installation paths above are historical.
+The local template registry is selected with `DOTNET_CLI_HOME`; querying the default registry
+without this setting does not prove Avalonia templates are absent.
+Project tooling checks are configured in `.github/workflows/project-tools.yml`; a successful local
+audit is not a claim that GitHub Actions has already run successfully.

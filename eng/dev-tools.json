@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "platform": "windows-x64",
+  "sdk": {
+    "version": "10.0.402",
+    "installer_url": "https://raw.githubusercontent.com/dotnet/install-scripts/e5cf1dd2d1540ed05ac84f8eb8c5cdec2807621e/src/dotnet-install.ps1",
+    "installer_sha256": "3BB07BC8025211836C1E4F9D3F6A044E55B1FB6EEC518A6C78851D04E210442B"
+  },
+  "avalonia_templates": "12.1.4",
+  "python_minimum": "3.10",
+  "framework_source": {
+    "repository": "https://github.com/Elguajo/Progressive-Context-Kit.git",
+    "commit": "bd1eed3bc7045ca92dffc88d1961a58e66aacf8d"
+  },
+  "notes": [
+    "Framework Runtime and project skills are committed; source checkout is optional.",
+    "Preferred optional agent adapters are routed by .progressive/integrations/TOOL_REGISTRY.json; account connections are device-local."
+  ]
+}

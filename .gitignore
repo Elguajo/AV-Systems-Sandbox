@@ -1,4 +1,11 @@
 .tools/
+.tools-migration-backup/
+.tools-migration-remainder/
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
 **/bin/
 **/obj/
 .vs/
@@ -9,3 +16,6 @@
 *.py[cod]
 # Local customer reference material; do not upload automatically.
 /research/trilliant/
+
+# Generated UI verification frames
+/artifacts/

@@ -3,23 +3,22 @@
 Outcome: IN PROGRESS
 
 ## Current phase
-Phase 01 — Сценарии и макет интерфейса.
+Phase 01 — UI prototype and outstanding UX validation.
 
 ## Completed this session
-Phase 00 закрыта по проверенным критериям; Completion Record сохранён до смены Roadmap. task-00-r1 сохранён как SUPERSEDED; закрытие — task-00-r2. Документы 01–18 перенесены в docs/. Пакет главного окна и первого сценария: docs/ux/phase-01/README.md (7 статических PNG/SVG, сценарий, R1–R8 review). Не пересоздавать готовые листы без причины.
+Authorized Fluent UI prototype implemented. Existing edits preserved. See docs/ux/phase-01/runtime-prototype.md for launch, scope and evidence.
 
 ## Verification evidence
-Runtime audit PASS (0 errors, 1 known skill collision); context_compile с явным --output обновляет .progressive/compiled-context.md после перехода. 90 файловых ссылок, 7 PNG/SVG-пар, текстовые границы и 25 контрастных пар — PASS. git diff --check exit 0. Параллельные правки DESIGN/Architecture сохранены и проверены на совместимость с макетами. Визуальный авторский просмотр — не пользовательский тест и не проверка приложения; подробности в docs/ux/phase-01/review.md.
+Release build PASS, 0 warnings/errors. 29 automated headless checks PASS at 1440×900 and 1024×640; test build has two obsolete bitmap Save warnings. Native launch, C02 mouse selection, exact-input navigation/focus and Tab observed at Windows 130%. Enter attempt stopped by user's physical Escape.
 
 ## Current working state
 RUNNABLE / GREEN
-Состояние документов, не приложения. Код и технические PoC запрещены.
 
 ## Blockers / uncertainty
-Пользовательское визуальное согласование ещё не получено. План/3D, recovery и native mouse/keyboard/DPI остаются непроверенными; Phase 01 не завершена.
+Native interaction verification stopped by user Escape. Resize, full keyboard/device-window checks, final screenshot review and native 100/125/150/200% remain unverified; current 130% only partially observed. Two prototype instances may still be open. No phase completion claimed.
 
 ## Next action
-Проверить свежесть task-01-r1 и разобрать пользовательские замечания к текущему пакету главного окна, уточнив выбор кабеля/устройства и переходы узких панелей в статических макетах.
+Recheck task-01-r6 freshness and complete the remaining native/visual verification of the bounded prototype; record actual DPI results and any fixes.
 
 ## Active task prompt
-.progressive/phases/01-ux.prompts.md#task-01-r1
+.progressive/phases/01-ux.prompts.md#task-01-r6

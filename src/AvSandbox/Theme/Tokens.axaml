@@ -1,0 +1,36 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <SolidColorBrush x:Key="PrimaryBrush" Color="#2563EB"/>
+  <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#1D4ED8"/>
+  <SolidColorBrush x:Key="PrimaryPressedBrush" Color="#1E40AF"/>
+  <SolidColorBrush x:Key="OnPrimaryBrush" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="ShellBrush" Color="#EEF3F7"/>
+  <SolidColorBrush x:Key="PanelBrush" Color="#F7F9FB"/>
+  <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="CanvasBrush" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="TextBrush" Color="#20242A"/>
+  <SolidColorBrush x:Key="SecondaryBrush" Color="#56616E"/>
+  <SolidColorBrush x:Key="DisabledBrush" Color="#737D89"/>
+  <SolidColorBrush x:Key="DividerBrush" Color="#DCE2E8"/>
+  <SolidColorBrush x:Key="ControlBorderBrush" Color="#7A8796"/>
+  <SolidColorBrush x:Key="HoverBrush" Color="#EEF1F5"/>
+  <SolidColorBrush x:Key="PressedBrush" Color="#E2E8F0"/>
+  <SolidColorBrush x:Key="SelectionBrush" Color="#E8F0FE"/>
+  <SolidColorBrush x:Key="FocusBrush" Color="#1D4ED8"/>
+  <SolidColorBrush x:Key="SuccessBrush" Color="#187347"/>
+  <SolidColorBrush x:Key="WarningBrush" Color="#8A4B08"/>
+  <SolidColorBrush x:Key="ErrorBrush" Color="#B42318"/>
+  <SolidColorBrush x:Key="UnknownBrush" Color="#56616E"/>
+  <x:Double x:Key="BodySize">14</x:Double>
+  <x:Double x:Key="CaptionSize">12</x:Double>
+  <x:Double x:Key="SectionSize">16</x:Double>
+  <x:Double x:Key="PageSize">28</x:Double>
+  <x:Double x:Key="MicroSpace">4</x:Double>
+  <x:Double x:Key="SmallSpace">8</x:Double>
+  <x:Double x:Key="MediumSpace">12</x:Double>
+  <x:Double x:Key="LargeSpace">16</x:Double>
+  <x:Double x:Key="SectionSpace">24</x:Double>
+  <x:Double x:Key="PageSpace">32</x:Double>
+  <CornerRadius x:Key="SmallRadius">4</CornerRadius>
+  <CornerRadius x:Key="ControlRadius">8</CornerRadius>
+  <CornerRadius x:Key="ContainerRadius">12</CornerRadius>
+</ResourceDictionary>
