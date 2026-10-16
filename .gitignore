@@ -1,0 +1,11 @@
+.tools/
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+.progressive/compiled-context.md
+**/__pycache__/
+*.py[cod]
+# Local customer reference material; do not upload automatically.
+/research/trilliant/
