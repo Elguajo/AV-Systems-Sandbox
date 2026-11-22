@@ -3,22 +3,22 @@
 Outcome: IN PROGRESS
 
 ## Current phase
-Phase 01 — UI prototype and outstanding UX validation.
+Phase 01 — outside-frame equipment imagery and on/off toggle (r19).
 
 ## Completed this session
-Authorized Fluent UI prototype implemented. Existing edits preserved. See docs/ux/phase-01/runtime-prototype.md for launch, scope and evidence.
+Images are independent visuals above card frames. Top-toolbar «Изображения» hides/restores them without reflow; visibility retained on view/topology changes and honored by PDF. Updated sample: output/pdf/AV-wiring-diagram.pdf. Evidence: docs/ux/phase-01/runtime-prototype.md#external-equipment-images-and-toggle--task-01-r19.
 
 ## Verification evidence
-Release build PASS, 0 warnings/errors. 29 automated headless checks PASS at 1440×900 and 1024×640; test build has two obsolete bitmap Save warnings. Native launch, C02 mouse selection, exact-input navigation/focus and Tab observed at Windows 130%. Enter attempt stopped by user's physical Escape.
+341 headless input/layout/export checks PASS at 1440×900 and 1024×640. Release build 0 warnings/errors; diff check PASS. UI on/off and PDF on/off renders inspected; both two-page PDFs retain Cyrillic and all connected cable/port IDs.
 
 ## Current working state
 RUNNABLE / GREEN
 
 ## Blockers / uncertainty
-Native interaction verification stopped by user Escape. Resize, full keyboard/device-window checks, final screenshot review and native 100/125/150/200% remain unverified; current 130% only partially observed. Two prototype instances may still be open. No phase completion claimed.
+Native app automation unavailable. Native toggle/click/Save-picker behavior, Windows DPI and owner visual acceptance remain unverified; prior phase native gates stay open. No preference persistence or arbitrary dense-graph acceptance claimed.
 
 ## Next action
-Recheck task-01-r6 freshness and complete the remaining native/visual verification of the bounded prototype; record actual DPI results and any fixes.
+Recheck task-01-r19 freshness and verify native image visibility/selection and PDF on/off export using the runtime report's launch/checks. Record native/DPI and owner evidence without repeating accepted automated checks unless code changes.
 
 ## Active task prompt
-.progressive/phases/01-ux.prompts.md#task-01-r6
+.progressive/phases/01-ux.prompts.md#task-01-r19

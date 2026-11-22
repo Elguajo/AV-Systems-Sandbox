@@ -7,6 +7,8 @@
   <SolidColorBrush x:Key="PanelBrush" Color="#F7F9FB"/>
   <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF"/>
   <SolidColorBrush x:Key="CanvasBrush" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="CableHdmiBrush" Color="#087E8B"/>
+  <SolidColorBrush x:Key="CableControlBrush" Color="#8752B5"/>
   <SolidColorBrush x:Key="TextBrush" Color="#20242A"/>
   <SolidColorBrush x:Key="SecondaryBrush" Color="#56616E"/>
   <SolidColorBrush x:Key="DisabledBrush" Color="#737D89"/>

@@ -11,6 +11,8 @@ colors:
   panel: "#F7F9FB"
   surface: "#FFFFFF"
   canvas: "#FFFFFF"
+  cable-hdmi: "#087E8B"
+  cable-control: "#8752B5"
   text: "#20242A"
   text-secondary: "#56616E"
   text-disabled: "#737D89"
@@ -150,7 +152,7 @@ Front matter is the authoritative numerical palette for this baseline. A color n
 
 Normal text must reach 4.5:1 against its actual background. Essential control boundaries, focus and object-selection cues target 3:1 against adjacent colors. Light selected-row fills need a strong indicator or outline; fill alone is insufficient. These are accessibility targets, not a certification claim.
 
-Signal family uses text badges and line patterns initially. Do not assign a competing rainbow palette in each view. Add shared signal-color tokens only after dense-scene review; runtime color must remain distinguishable from cable type and selection.
+User-approved cable notation (2026-10-19): HDMI uses cable-hdmi / CableHdmiBrush with a solid line; RS-232 uses cable-control / CableControlBrush with a 4/3 dash pattern. Legend samples use the same styles. These encode connection family, never runtime success/warning. Selection keeps the family color/pattern and adds a separate focus outline plus endpoint emphasis. Dense-graph performance and routing quality remain unverified beyond the demo stand.
 
 ## Typography
 
@@ -178,7 +180,7 @@ Use 4-unit rhythm and the named spacing scale. Inline gaps: 8; related control g
 
 ### Resizing rules
 
-Initial test viewports are 1440×900 and 1024×640 logical units, not promises of a supported minimum screen. At the narrower size, collapse the right inspector first, then left panel if necessary. Provide visible reopen controls; do not discard panel settings. A requested inspector can temporarily replace the left panel to protect the canvas. Do not silently collapse panels during an active drag.
+Initial test viewports are 1440×900 and 1024×640 logical units, not promises of a supported minimum screen. Catalog/structure, inspector and log have independent visible On/Off toggles. Hidden panels release layout space; selecting an object never silently reopens them. At narrow initial launch the inspector may start hidden, but subsequent manual visibility is preserved across resizing and view changes. Compact widths may keep both sidebars visible while protecting at least 480 logical units for the canvas at 1024×640. Do not silently collapse panels during an active drag.
 
 Play/Pause, Step, Reset and mode remain reachable outside overflow menus; a second toolbar row is preferable to clipped controls. Project title may elide. No floating diagnostic card over ports. Below the tested size, document limitations instead of claiming usability. Windows 125%/150%/200% scaling also needs tests because physical and logical viewport sizes differ.
 
@@ -217,7 +219,13 @@ Control radius 8, menu/group-container radius 12, small geometry radius 4. Docke
 - Secondary buttons use surface, text and control-border; hover/pressed use their corresponding fills. Dangerous actions have explicit labels and error-colored emphasis only when appropriate.
 - Inputs: 32 minimum height, 8 horizontal padding, control-border; label above or beside, never placeholder-only. Show units, validation reason and focus. Read-only fields remain selectable/copyable.
 - Menus: anchored near invocation, 32 minimum row height, icon/text/shortcut alignment, separators between meaningful groups. Escape dismisses and returns focus. Essential frequent actions also have a discoverable toolbar or inspector entry.
-- Icons: one coherent outlined family, normally 16 units, approximately 1.5-unit stroke. Select an actual licensed family in Phase 01; no mixed emoji, copied product icons or custom-drawn near-duplicates. Proposed candidate: Lucide (ISC, 24-unit grid, 2-unit default stroke scaled to the 16-unit size); not yet approved on mockups.
+- Icons: use the approved Lucide outline subset (ISC, with preserved Feather attribution), stored locally under `src/AvSandbox/Assets/Icons`; shared Avalonia geometries in `Theme/Icons.axaml`. Source grid 24, stroke 2, displayed at 16 logical units. No emoji or mixed icon families. Icon-only actions have at least 32×32 targets, explicit accessible names and tooltips.
+
+### Contextual action placement
+
+User-refined Codex reference, 2026-10-16: keep the quiet shell, restrained outlines and local actions. Browser toggle belongs at the left workspace edge, inspector toggle at the right; local close buttons belong in each panel header. Schema/Plan/3D and camera controls belong in the canvas header. Journal disclosure and time controls belong in the bottom status row. Device actions stay in the inspector. Do not add an unrelated navigation rail or chat features.
+
+Toolbar, navigation, list-row and contextual text actions use quiet borderless Fluent buttons with hover/pressed fill. Selected rows/views retain a distinct edge/indicator; keyboard focus remains visible independently. Device nodes and essential editable input boundaries retain their stronger borders. Use icon+text for ambiguous contextual actions; icons alone are for familiar compact controls with an accessible name and tooltip. Hover must never be the only route to a function.
 
 ### Trees, inspector and settings
 
@@ -229,7 +237,12 @@ Settings use grouped rows and help text, following the reference's hierarchy. La
 
 ### Canvas, ports and cables
 
-- Use a quiet canvas; an optional grid must remain weaker than cables and anchors. Pan/zoom must not detach endpoints. Zoomed-out details may simplify, but selection exposes full information in the inspector.
+- Each demo equipment illustration sits outside and above its device frame, separated by the micro spacing token. A visible «Изображения» checkbox independently hides/restores all illustrations; it starts on and preserves card positions/sizes, cable anchors, camera and selection. The setting survives view changes/topology refresh in the current session and is honored by PDF export. No automatic compaction/reflow on hide. Each frame starts with a concrete equipment type name. Abstract roles such as source stay in the profile description. Names are shared by canvas, structure, inspector and export. Illustrations are generic, not evidence of a manufacturer model or simulated capability; clicking an image selects its device. Image space is reserved above the frame; images are independent scene children and never part of the bordered port stack.
+- PDF export is a separate print layout: all current connections independent of screen camera, cable filters or selection, honoring the image visibility preference; readable equipment names/optional illustrations/IDs/ports, family colors and dash patterns, cable IDs/type labels, a legend and an endpoint schedule. A3 landscape is the current bounded prototype format. Local save is explicit and overwrite uses the system confirmation. No scene-grid, toolbars, selection highlights or animated state in print.
+
+- Cable-layer filters are a separate row below view/camera controls, labelled «Кабели», with independent HDMI and Control checkboxes, a visible count and reset. They affect cable geometry/labels only. Ports, topology, inspector, camera and selected IDs remain unchanged. Structure keeps hidden cables selectable. A notice outside the canvas names a hidden selected cable; «Показать выбранное» explicitly restores only its family and reveals/focuses it. All-hidden state explains that connections remain. Plan/3D unavailability preserves filters without showing them as working filters for those views.
+
+- Use a quiet canvas; an optional grid must remain weaker than cables and anchors. Canvas navigation (2026-10-19 Bitrix24 reference refinement): wheel zooms around the pointer; middle drag or Space + left drag pans; Shift + wheel pans horizontally. Space works from the canvas or a focused port, never from a text editor. Escape restores the starting camera of an active pan; releasing Space during a drag still lets mouse release finish it. Leaving the canvas focus or deactivating the window clears temporary navigation. The zoom percentage opens presets (35–250%); Shift+0 restores 100%, Shift+1/Home fits the stand. A quiet dot grid uses the divider token, follows the camera and coarsens at low zoom; it has no hit targets or snapping behavior. Keyboard-accessible zoom, fit and selected-object reveal remain available. Camera transforms move devices, ports and cables together; Pan/zoom must not detach endpoints. Zoomed-out details may simplify, but selection exposes full information in the inspector.
 - Normal cable 2 units; selected cable 3 units with a separate selection halo and endpoint emphasis. Screen-space selection decoration must not imply physical cable thickness.
 - A port marker starts at 8 units with a 24×24 screen-space hit target. For dense/overlapping targets, expand the device panel or present an unambiguous port list; never silently choose an adjacent port. Keyboard selection must offer the same endpoints.
 - Free port: open marker; occupied: filled marker; incompatible connection attempt: error marker and reason; candidate: focus outline. Selection and status labels accompany color.
@@ -288,4 +301,9 @@ Before closing a UI task, compare affected screens to this document and record s
 
 ### Remaining Phase 01 decisions
 
-Validate the numerical baseline and panel behavior on the first HDMI/control stand; choose the icon family, detailed device-panel layout and exact canvas gestures. Dark theme and final supported minimum window size remain undecided. Record the outcome and update this file; do not replace the entire design direction for a local feature.
+Validate the numerical baseline and panel behavior on the first HDMI/control stand; validate the approved Lucide icon/contextual-action treatment, detailed device-panel layout and canvas gestures on native Windows. Dark theme and final supported minimum window size remain undecided. Record the outcome and update this file; do not replace the entire design direction for a local feature.
+
+### Approved desktop title bar — 2026-10-16
+Compact 48-logical-unit upper row: Russian File/Edit/View/Help menus, draggable title space and minimize/maximize/restore/close controls. Existing sidebar controls stay at workspace edges. View menu reuses panel visibility and camera actions; editing/persistence remain explicitly unavailable in this prototype. No navigation-history arrows until history exists. Native appearance observed in user screenshot at Windows 130%; behavior and other DPI remain unverified.
+
+User correction: Windows title bar and minimize/maximize/restore/close must be system-provided (WindowDecorations.Full), not custom-drawn. Client menu row remains below the native title bar; custom caption/drag treatment above is superseded.

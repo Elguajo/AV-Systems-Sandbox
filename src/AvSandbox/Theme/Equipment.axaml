@@ -1,0 +1,57 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Original generic equipment illustrations; no manufacturer/model or runtime state implied. -->
+  <Pen x:Key="EquipmentOutline" Brush="{StaticResource SecondaryBrush}" Thickness="1.5"/>
+  <DrawingImage x:Key="Equipment-Laptop">
+    <DrawingImage.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="{StaticResource TextBrush}" Geometry="M 30,3 L 150,3 Q 154,3 154,7 L 154,57 L 26,57 L 26,7 Q 26,3 30,3 Z"/>
+        <GeometryDrawing Brush="{StaticResource SelectionBrush}" Geometry="M 32,9 L 148,9 L 148,51 L 32,51 Z"/>
+        <GeometryDrawing Brush="{StaticResource SurfaceBrush}" Geometry="M 38,15 L 91,15 L 91,45 L 38,45 Z"/>
+        <GeometryDrawing Brush="{StaticResource PrimaryBrush}" Geometry="M 98,15 L 141,15 L 141,27 L 98,27 Z"/>
+        <GeometryDrawing Brush="{StaticResource DividerBrush}" Geometry="M 98,32 L 141,32 L 141,36 L 98,36 Z M 98,41 L 129,41 L 129,45 L 98,45 Z"/>
+        <GeometryDrawing Brush="{StaticResource PanelBrush}" Pen="{StaticResource EquipmentOutline}" Geometry="M 26,57 L 154,57 L 178,68 L 2,68 Z"/>
+        <GeometryDrawing Brush="{StaticResource DividerBrush}" Geometry="M 34,59 L 146,59 L 156,63 L 24,63 Z"/>
+        <GeometryDrawing Brush="{StaticResource SecondaryBrush}" Geometry="M 2,68 L 178,68 L 174,72 L 6,72 Z"/>
+        <GeometryDrawing Brush="{StaticResource ControlBorderBrush}" Geometry="M 76,65 L 104,65 L 107,67 L 73,67 Z"/>
+      </DrawingGroup>
+    </DrawingImage.Drawing>
+  </DrawingImage>
+  <DrawingImage x:Key="Equipment-Splitter">
+    <DrawingImage.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="{StaticResource PanelBrush}" Pen="{StaticResource EquipmentOutline}" Geometry="M 4,30 L 38,8 L 175,8 L 145,30 Z"/>
+        <GeometryDrawing Brush="{StaticResource DividerBrush}" Pen="{StaticResource EquipmentOutline}" Geometry="M 145,30 L 175,8 L 175,43 L 145,66 Z"/>
+        <GeometryDrawing Brush="{StaticResource TextBrush}" Geometry="M 4,30 L 145,30 L 145,66 L 4,66 Z"/>
+        <GeometryDrawing Brush="{StaticResource ControlBorderBrush}" Geometry="M 18,38 L 48,38 L 48,43 L 18,43 Z M 58,38 L 88,38 L 88,43 L 58,43 Z M 99,38 L 129,38 L 129,43 L 99,43 Z"/>
+        <GeometryDrawing Brush="{StaticResource SurfaceBrush}" Geometry="M 17,48 L 49,48 L 45,58 L 21,58 Z M 57,48 L 89,48 L 85,58 L 61,58 Z M 98,48 L 130,48 L 126,58 L 102,58 Z"/>
+        <GeometryDrawing Brush="{StaticResource TextBrush}" Geometry="M 23,50 L 43,50 L 41,54 L 25,54 Z M 63,50 L 83,50 L 81,54 L 65,54 Z M 104,50 L 124,50 L 122,54 L 106,54 Z"/>
+        <GeometryDrawing Pen="{StaticResource EquipmentOutline}" Geometry="M 59,14 L 135,14 M 52,19 L 128,19 M 45,24 L 121,24"/>
+      </DrawingGroup>
+    </DrawingImage.Drawing>
+  </DrawingImage>
+  <DrawingImage x:Key="Equipment-Display">
+    <DrawingImage.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="{StaticResource TextBrush}" Geometry="M 7,2 L 169,2 Q 174,2 174,7 L 174,58 L 2,58 L 2,7 Q 2,2 7,2 Z"/>
+        <GeometryDrawing Brush="{StaticResource SelectionBrush}" Geometry="M 8,8 L 168,8 L 168,51 L 8,51 Z"/>
+        <GeometryDrawing Brush="{StaticResource SurfaceBrush}" Geometry="M 15,15 L 88,15 L 88,44 L 15,44 Z"/>
+        <GeometryDrawing Brush="{StaticResource PrimaryBrush}" Geometry="M 96,15 L 161,15 L 161,28 L 96,28 Z"/>
+        <GeometryDrawing Brush="{StaticResource DividerBrush}" Geometry="M 96,34 L 161,34 L 161,38 L 96,38 Z M 96,41 L 139,41 L 139,44 L 96,44 Z"/>
+        <GeometryDrawing Brush="{StaticResource SecondaryBrush}" Geometry="M 79,58 L 97,58 L 99,66 L 77,66 Z M 59,66 L 117,66 L 125,71 L 51,71 Z"/>
+      </DrawingGroup>
+    </DrawingImage.Drawing>
+  </DrawingImage>
+  <DrawingImage x:Key="Equipment-Controller">
+    <DrawingImage.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="{StaticResource PanelBrush}" Pen="{StaticResource EquipmentOutline}" Geometry="M 4,28 L 37,8 L 176,8 L 146,28 Z"/>
+        <GeometryDrawing Brush="{StaticResource DividerBrush}" Pen="{StaticResource EquipmentOutline}" Geometry="M 146,28 L 176,8 L 176,43 L 146,64 Z"/>
+        <GeometryDrawing Brush="{StaticResource TextBrush}" Geometry="M 4,28 L 146,28 L 146,64 L 4,64 Z"/>
+        <GeometryDrawing Brush="{StaticResource ControlBorderBrush}" Geometry="M 15,39 L 58,39 L 58,54 L 15,54 Z"/>
+        <GeometryDrawing Brush="{StaticResource SurfaceBrush}" Geometry="M 20,42 L 53,42 L 49,51 L 24,51 Z M 69,38 L 90,38 L 90,55 L 69,55 Z M 102,38 L 134,38 L 134,55 L 102,55 Z"/>
+        <GeometryDrawing Brush="{StaticResource TextBrush}" Geometry="M 73,41 L 86,41 L 86,48 L 82,48 L 82,52 L 77,52 L 77,48 L 73,48 Z M 108,42 L 113,42 L 113,51 L 108,51 Z M 116,42 L 121,42 L 121,51 L 116,51 Z M 124,42 L 129,42 L 129,51 L 124,51 Z"/>
+        <GeometryDrawing Pen="{StaticResource EquipmentOutline}" Geometry="M 57,14 L 134,14 M 49,19 L 126,19 M 42,24 L 118,24"/>
+      </DrawingGroup>
+    </DrawingImage.Drawing>
+  </DrawingImage>
+</ResourceDictionary>

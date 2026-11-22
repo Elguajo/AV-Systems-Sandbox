@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="640" viewBox="0 0 1024 640">
+<title>AV Sandbox — узкий статический концепт 1024×640</title>
+<rect x="0" y="0" width="1024" height="640" rx="0" fill="#EEF3F7" stroke="none" stroke-width="1"/>
+<text x="20" y="27.6" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#20242A">HDMI / Control · учебный стенд</text>
+<text x="780" y="27.2" font-family="Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#56616E">Концепт · не приложение</text>
+<rect x="12" y="54" width="1000" height="536" rx="12" fill="#FFFFFF" stroke="#DCE2E8" stroke-width="1"/>
+<rect x="748" y="55" width="263" height="534" rx="11" fill="#F7F9FB" stroke="none" stroke-width="1"/>
+<rect x="28" y="70" width="92" height="30" rx="8" fill="#E8F0FE" stroke="#1D4ED8" stroke-width="1"/>
+<text x="40" y="86.9" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#1D4ED8">Схема</text>
+<rect x="128" y="70" width="68" height="30" rx="8" fill="#FFFFFF" stroke="#DCE2E8" stroke-width="1"/>
+<text x="140" y="86.9" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#56616E">План</text>
+<rect x="204" y="70" width="58" height="30" rx="8" fill="#FFFFFF" stroke="#DCE2E8" stroke-width="1"/>
+<text x="216" y="86.9" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#56616E">3D</text>
+<text x="494" y="89.9" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#1D4ED8">Весь стенд</text>
+<text x="600" y="89.9" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#1D4ED8">К выбранному</text>
+<text x="28" y="135.9" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#56616E">Фрагмент схемы · выбран C02</text>
+<text x="28" y="165.2" font-family="Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#56616E">Кабели: HDMI · Control</text>
+<rect x="68" y="206" width="236" height="264" rx="8" fill="#FFFFFF" stroke="#7A8796" stroke-width="1"/>
+<rect x="69" y="207" width="234" height="42" rx="7" fill="#F7F9FB" stroke="none" stroke-width="1"/>
+<text x="84" y="230.6" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#20242A">Распределитель</text>
+<text x="84" y="269.2" font-family="Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#56616E">da-01 · HDMI 1 × 2</text>
+<polyline points="69,288 303,288" fill="none" stroke="#DCE2E8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="68" cy="326" r="5" fill="#20242A" stroke="#7A8796" stroke-width="2"/>
+<text x="85" y="327.9" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#20242A">HDMI IN</text>
+<circle cx="304" cy="378" r="10" fill="#E8F0FE" stroke="#1D4ED8" stroke-width="2"/>
+<circle cx="304" cy="378" r="5" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="2"/>
+<text x="287" y="379.9" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="end" fill="#1D4ED8">HDMI OUT 1</text>
+<circle cx="304" cy="430" r="5" fill="#FFFFFF" stroke="#7A8796" stroke-width="2"/>
+<text x="287" y="431.9" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="end" fill="#20242A">HDMI OUT 2</text>
+<rect x="442" y="226" width="240" height="244" rx="8" fill="#FFFFFF" stroke="#7A8796" stroke-width="1"/>
+<rect x="443" y="227" width="238" height="42" rx="7" fill="#F7F9FB" stroke="none" stroke-width="1"/>
+<text x="458" y="250.6" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#20242A">Дисплей A</text>
+<text x="458" y="289.2" font-family="Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#56616E">display-a · 2 HDMI</text>
+<polyline points="443,308 681,308" fill="none" stroke="#DCE2E8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="442" cy="378" r="10" fill="#E8F0FE" stroke="#1D4ED8" stroke-width="2"/>
+<circle cx="442" cy="378" r="5" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="2"/>
+<text x="459" y="379.9" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#1D4ED8">HDMI 1 IN</text>
+<circle cx="442" cy="430" r="5" fill="#FFFFFF" stroke="#7A8796" stroke-width="2"/>
+<text x="459" y="431.9" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#20242A">HDMI 2 IN</text>
+<path d="M304 378 C373.0 378 373.0 378 442 378" fill="none" stroke="#E8F0FE" stroke-width="12"/>
+<path d="M304 378 C373.0 378 373.0 378 442 378" fill="none" stroke="#2563EB" stroke-width="3"/>
+<polyline points="369,374 377,378 369,382" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="339" y="334" width="64" height="28" rx="7" fill="#FFFFFF" stroke="#DCE2E8" stroke-width="1"/>
+<text x="354" y="350.9" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="start" fill="#1D4ED8">C02</text>
+<text x="28" y="523.9" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#56616E">Другие устройства вне кадра. Выбор и масштаб сохранены.</text>
+<text x="28" y="558.2" font-family="Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#56616E">Направление соединения; состояние сигнала неизвестно.</text>
+<text x="768" y="91.3" font-family="Segoe UI, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#20242A">C02 · HDMI</text>
+<text x="768" y="132.2" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#56616E">ОТ</text>
+<text x="768" y="161.6" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#20242A">Распределитель</text>
+<text x="768" y="191.9" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#20242A">HDMI OUT 1</text>
+<text x="768" y="225.9" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#1D4ED8">Показать выход →</text>
+<polyline points="768,256 991,256" fill="none" stroke="#DCE2E8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="768" y="286.2" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#56616E">К</text>
+<text x="768" y="315.6" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#20242A">Дисплей A</text>
+<text x="768" y="345.9" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#20242A">HDMI 1 IN</text>
+<text x="768" y="379.9" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#1D4ED8">Показать вход →</text>
+<polyline points="768,410 991,410" fill="none" stroke="#DCE2E8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="768" y="445.9" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600" text-anchor="start" fill="#20242A">Сигнал: неизвестно</text>
+<text x="768" y="481.9" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#56616E">Трасса не задана</text>
+<text x="768" y="525.9" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#56616E">Движение выключено</text>
+<text x="20" y="618.9" font-family="Segoe UI, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#1D4ED8">Обозреватель скрыт · восстановить</text>
+<text x="676" y="620.2" font-family="Segoe UI, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#56616E">Статический макет · 1024 × 640</text>
+</svg>

@@ -1,8 +1,10 @@
 # Architecture — AV System Simulation
 
 ## Current evidence
-На диске исследования, Runtime Progressive и запускаемый ограниченный UI-прототип `src/AvSandbox` (task-01-r6). .NET 10 / Avalonia 12.1.4 / встроенная FluentTheme; демонстрационная топология отделена от UI. Движок, domain/persistence и benchmark ещё отсутствуют. Evidence и ограничения: `docs/ux/phase-01/runtime-prototype.md`.
+На диске исследования, Runtime Progressive и запускаемый ограниченный UI-прототип `src/AvSandbox` (task-01-r6). .NET 10 / Avalonia 12.1.4 / встроенная FluentTheme; демонстрационная топология отделена от UI. Камера схемы — собственный DiagramViewport с общим transform Canvas (pointer-anchored wheel zoom, middle/Space drag, horizontal wheel pan, zoom presets) и отдельным неинтерактивным слоем сетки; остальные панели — Fluent-контролы с независимыми переключателями. Движок, domain/persistence и benchmark ещё отсутствуют. Evidence и ограничения: `docs/ux/phase-01/runtime-prototype.md`.
 Runtime 4.0.0 принят из source commit bd1eed3bc7045ca92dffc88d1961a58e66aacf8d. .NET SDK 10.0.402 и Avalonia.Templates 12.1.4 доступны локально. Это версии инструментов, не окончательно зафиксированный target продукта.
+
+Текущая незавершённая работа: UI-фильтры кабелей проверены; экспериментальная изменяемая demo-топология с Undo/Redo, жестами подключения и направленными маркерами сохранена в task-01-r12, но её новая функциональная приёмка не выполнена. Пользователь отложил функциональную разработку ради UX/UI-исследования (r13). Это не реализация production domain/persistence или закрытие Phase 03/04.
 
 ## Recommended stack
 - Выбранное направление: Avalonia + C#/XAML, desktop.
@@ -10,12 +12,16 @@ Runtime 4.0.0 принят из source commit bd1eed3bc7045ca92dffc88d1961a58e66
 - Предлагаемое ядро: отдельная .NET-библиотека без UI-зависимостей.
 - Логический редактор: Nodify-кандидат (Nodify.Avalonia 2.0.0, MIT, Avalonia ≥ 12.0.5 по NuGet) либо собственный Control; выбор после проверки.
 - Панели: сначала обычная разметка с разделителями; Dock.Avalonia (MIT) — только при потребности в плавающих/стыкуемых окнах.
-- Иконки: Lucide (ISC) как собственные векторные ресурсы; пакеты Lucide для Avalonia собраны под 11.x, совместимость с 12 не подтверждена.
+- Иконки: локальный Lucide subset (ISC/сохранённая Feather attribution), исходные SVG и закреплённая ревизия в `src/AvSandbox/Assets/Icons`; генерируемые общие Avalonia Geometry в `Theme/Icons.axaml`, синхронизация `tools/generate_icons.py --check`. Дополнительного UI/SVG-пакета нет.
 - План: собственная отрисовка с пространственным индексом и отсечением невидимого.
 - 3D: сменный View3D adapter. Конкретный движок не выбран; сначала open-source/license и integration proof.
 - CAD: ACadSharp-кандидат; LibreDWG как альтернативный импорт. Наличие README не считается fidelity-тестом.
 - Хранение: предлагается пакет JSON + локальные assets, с версией схемы. Решение в Phase 03.
 - Публикация: локальные пакеты; публичный репозиторий/CI только отдельным действием после выбора лицензии.
+
+## Bounded prototype presentation/export — 2026-10-19
+
+DemoDevice carries a concrete equipment type for original DrawingImage resources in Theme/Equipment.axaml. Card construction and cable geometry/styles are shared with a detached print layout. Equipment images are independent scene children above/outside card borders; a session-only checkbox hides/restores them without reflow and is honored by the print layout. PdfExport.cs uses the already restored Avalonia.Skia 12.1.4 DrawingContextHelper.RenderAsync and SkiaSharp 3.119.4 SKDocument PDF backend, without a new package or graph change. Export snapshots all demo connections, shows A3 landscape diagram plus a paginated endpoint/type schedule, and writes locally through a save picker. It does not serialize the project, use view filters/camera/selection, contact Extron, or add real switch/manufacturer models. Native picker/DPI remain unverified; detailed evidence is in runtime-prototype.md under task-01-r18.
 
 ## System shape
 UI Panels / Logical View / Floorplan View / 3D View
