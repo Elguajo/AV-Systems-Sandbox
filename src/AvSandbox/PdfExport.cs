@@ -48,7 +48,8 @@ public sealed partial class MainWindow
     }
     private Canvas CreatePrintDiagram()
     {
-        var diagram = new Canvas { Width = canvas.Width, Height = canvas.Height };
+        var bounds = SceneBounds();
+        var diagram = new Canvas { Width = canvas.Width, Height = canvas.Height, RenderTransform = new TranslateTransform(-bounds.X, -bounds.Y) };
         foreach (var cable in Stand.Cables)
         {
             var line = new Polyline { Points = CablePoints(cable), Stroke = CableBrush(cable.Family), StrokeThickness = 2 };
@@ -69,7 +70,9 @@ public sealed partial class MainWindow
             Place(diagram, new Ellipse { Width = 6, Height = 6, Stroke = Brush("Secondary"), StrokeThickness = 1,
                 Fill = Stand.CableFor(port.Id) == null ? Brush("Surface") : Brush("Text") }, anchor.X - 3, anchor.Y - 3);
         }
-        return diagram;
+        // Devices moved above or left of the origin stay on the page.
+        var page = new Canvas { Width = bounds.Width, Height = bounds.Height }; page.Children.Add(diagram);
+        return page;
     }
     private List<Canvas> CreatePdfPages()
     {

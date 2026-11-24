@@ -15,6 +15,10 @@ namespace AvSandbox;
 
 public sealed partial class MainWindow
 {
+    private const double PortHitSize = 24;
+
+    private enum CableDropArea { Blocked, Background, Ambiguous }
+
     private readonly StackPanel wiringPanel = new() { Margin = new Thickness(12, 0, 12, 8), Spacing = 4 };
     private readonly TextBlock wiringStatus = new() { TextWrapping = TextWrapping.Wrap };
     private readonly CheckBox animateCables = new() { Content = "Анимация", IsChecked = true };
@@ -33,8 +37,12 @@ public sealed partial class MainWindow
     private void InitializeWiring()
     {
         var actions = Row();
-        actions.Children.Add(Action("Автоподключение…", () => OpenAutomaticConnection(Selection == null || Stand.Cables.Any(c => c.Id == Selection.Id) ? Stand.Devices[0].Id : Stand.DeviceFor(Selection.Id).Id)));
-        undoButton = IconAction("Отменить соединение", "rotate-ccw", UndoWiring);
+        actions.Children.Add(Action("Автоподключение…", () =>
+        {
+            if (Stand.Devices.Length < 2) { SetWiringStatus("Для автоподключения нужны два устройства."); return; }
+            OpenAutomaticConnection(Selection == null || Stand.Cables.Any(c => c.Id == Selection.Id) ? Stand.Devices[0].Id : Stand.DeviceFor(Selection.Id).Id);
+        }));
+        undoButton = IconAction("Отменить · Ctrl+Z", "rotate-ccw", UndoWiring);
         redoButton = Action("Повторить", RedoWiring);
         actions.Children.Add(undoButton); actions.Children.Add(redoButton);
         AutomationProperties.SetName(animateCables, "Анимация направления кабелей");
@@ -45,6 +53,7 @@ public sealed partial class MainWindow
         wiringStatus.Text = "Порт → порт · тяните коннектор. Стрелки — направление, не сигнал.";
         wiringPanel.Children.Add(wiringStatus); Grid.SetRow(wiringPanel, 2); center.Children.Add(wiringPanel);
         Stand.Changed += RefreshWiring;
+        Viewport.AddHandler(PointerPressedEvent, BeginWiring, RoutingStrategies.Tunnel);
         Viewport.AddHandler(PointerMovedEvent, MoveWiring, RoutingStrategies.Tunnel);
         Viewport.AddHandler(PointerReleasedEvent, FinishWiring, RoutingStrategies.Tunnel);
         Viewport.PointerCaptureLost += (_, _) => CancelWiring();
@@ -70,28 +79,68 @@ public sealed partial class MainWindow
         {
             var circle = new Ellipse { Width = 8, Height = 8, Stroke = Brush("ControlBorder"), StrokeThickness = 2,
                 Fill = Stand.CableFor(port.Id) == null ? Brush("Surface") : Brush("Text"), IsHitTestVisible = false };
-            var socket = new Button { Content = circle, Width = 24, Height = 24, MinHeight = 24, Padding = new Thickness(0),
+            var socket = new Button { Content = circle, Tag = port.Id, Width = PortHitSize, Height = PortHitSize, MinHeight = PortHitSize, Padding = new Thickness(0),
                 HorizontalContentAlignment = HorizontalAlignment.Center, VerticalContentAlignment = VerticalAlignment.Center };
             AutomationProperties.SetName(socket, "Коннектор " + Stand.PortLabel(port.Id));
             ToolTip.SetTip(socket, Stand.PortLabel(port.Id) + (port.Direction == PortDirection.Output ? " · выход" : " · вход") + " · тяните к другому порту; Escape — отмена");
             socket.Click += (_, _) => Select(port.Id);
-            AttachPortGesture(socket, port.Id);
-            var anchor = Anchor(port.Id); Canvas.SetLeft(socket, anchor.X - 12); Canvas.SetTop(socket, anchor.Y - 12); canvas.Children.Add(socket);
+            var anchor = Anchor(port.Id); Canvas.SetLeft(socket, anchor.X - PortHitSize / 2); Canvas.SetTop(socket, anchor.Y - PortHitSize / 2); canvas.Children.Add(socket);
         }
     }
 
-    private void AttachPortGesture(Button button, string portId)
+    private void BeginWiring(object? sender, PointerPressedEventArgs e)
     {
-        button.Tag = portId;
-        button.AddHandler(PointerPressedEvent, (_, e) =>
+        var properties = e.GetCurrentPoint(Viewport).Properties;
+        if (e.Handled || Viewport.IsPanning || Viewport.IsPanPress(properties) || properties.PointerUpdateKind != PointerUpdateKind.LeftButtonPressed || activeTool == CanvasTool.Device) return;
+        var position = e.GetPosition(Viewport);
+        var (portId, area) = FindWiringTarget(position);
+        if (portId == null)
         {
-            if (!e.GetCurrentPoint(button).Properties.IsLeftButtonPressed) return;
-            CancelWiring();
-            gesturePort = portId; gestureCable = Stand.CableFor(portId); gestureStart = e.GetPosition(Viewport);
-            wiringPointer = e.Pointer; e.Pointer.Capture(Viewport);
-            SetWiringStatus("Тяните к совместимому порту. Занятый конец на пустое место — отключить; Escape — отменить.");
-            e.Handled = true;
-        }, RoutingStrategies.Tunnel);
+            if (area == CableDropArea.Ambiguous) SetWiringStatus("Увеличьте масштаб или выберите точный порт в инспекторе.");
+            return;
+        }
+        CancelWiring();
+        gesturePort = portId; gestureCable = Stand.CableFor(portId); gestureStart = position;
+        wiringPointer = e.Pointer; e.Pointer.Capture(Viewport);
+        SetWiringStatus("Тяните к совместимому порту. Занятый конец на пустой фон — отключить; Escape — отменить.");
+        e.Handled = true;
+    }
+
+    private (string? PortId, CableDropArea Area) FindWiringTarget(Point position)
+    {
+        var bounds = new Rect(Viewport.Bounds.Size);
+        if (!bounds.Contains(position) || Viewport.TranslatePoint(position, canvas) is not { } scenePoint)
+            return (null, CableDropArea.Blocked);
+
+        var hit = canvas.InputHitTest(scenePoint) as Visual;
+        var button = hit as Button ?? hit?.GetVisualAncestors().OfType<Button>().FirstOrDefault();
+        if (button?.Tag is string portId)
+        {
+            // A clipped socket rim is not a visible port. Labeled port rows are also explicit targets.
+            return button.Parent != canvas || IsVisibleSocket(portId, bounds, out _)
+                ? (portId, CableDropArea.Blocked) : (null, CableDropArea.Blocked);
+        }
+        if (hit != null && hit != canvas) return (null, CableDropArea.Blocked);
+        if (Viewport.Zoom >= 1) return (null, CableDropArea.Background);
+
+        // Supplement the scaled controls on bare canvas. An overlap is neither a target nor a disconnect area.
+        string? candidate = null;
+        var half = PortHitSize / 2;
+        foreach (var port in Stand.Devices.SelectMany(d => d.Ports))
+        {
+            if (!IsVisibleSocket(port.Id, bounds, out var center) ||
+                Math.Abs(position.X - center.X) > half || Math.Abs(position.Y - center.Y) > half) continue;
+            if (candidate != null) return (null, CableDropArea.Ambiguous);
+            candidate = port.Id;
+        }
+        return (candidate, CableDropArea.Background);
+    }
+
+    private bool IsVisibleSocket(string portId, Rect bounds, out Point center)
+    {
+        var position = canvas.TranslatePoint(Anchor(portId), Viewport);
+        center = position.GetValueOrDefault();
+        return position.HasValue && bounds.Contains(center);
     }
 
     private void MoveWiring(object? sender, PointerEventArgs e)
@@ -112,16 +161,14 @@ public sealed partial class MainWindow
     {
         if (gesturePort == null || e.Pointer != wiringPointer || e.InitialPressMouseButton != MouseButton.Left) return;
         var start = gesturePort; var old = gestureCable; var fixedPort = FixedGesturePort(); var moved = gestureMoved;
-        var hit = canvas.InputHitTest(e.GetPosition(canvas)) as Visual;
-        var target = (hit as Button ?? hit?.GetVisualAncestors().OfType<Button>().FirstOrDefault())?.Tag as string;
-        // Only a release inside this viewport can remove an existing cable.
-        var onCanvas = new Rect(Viewport.Bounds.Size).Contains(e.GetPosition(Viewport));
+        var (target, area) = FindWiringTarget(e.GetPosition(Viewport));
         CancelWiring(); e.Handled = true;
-        if (!moved) { Select(start); return; }
+        if (!moved) { if (activeTool == CanvasTool.Cable) CablePortClicked(start); else Select(start); return; }
         if (target == start) { SetWiringStatus("Соединение не изменено."); return; }
         if (target != null) ConnectPorts(fixedPort, target, old?.Id);
-        else if (old != null && onCanvas) DisconnectCable(old.Id);
-        else SetWiringStatus("Подключение отменено. Отпустите над коннектором.");
+        else if (old != null && area == CableDropArea.Background) DisconnectCable(old.Id);
+        else if (area == CableDropArea.Ambiguous) SetWiringStatus("Подключение отменено. Увеличьте масштаб или выберите точный порт в инспекторе.");
+        else SetWiringStatus("Подключение отменено. Отпустите над видимым коннектором.");
     }
 
     private void CancelWiring()
@@ -141,8 +188,8 @@ public sealed partial class MainWindow
         CancelWiring();
         if (Stand.Disconnect(id)) SetWiringStatus(id + " отключён. Можно отменить через Ctrl+Z.");
     }
-    private void UndoWiring() { CancelWiring(); if (Stand.Undo()) SetWiringStatus("Изменение соединений отменено."); }
-    private void RedoWiring() { CancelWiring(); if (Stand.Redo()) SetWiringStatus("Изменение соединений повторено."); }
+    private void UndoWiring() { CancelWiring(); CancelToolGesture(); if (Stand.Undo()) SetWiringStatus("Изменение стенда отменено."); }
+    private void RedoWiring() { CancelWiring(); CancelToolGesture(); if (Stand.Redo()) SetWiringStatus("Изменение стенда повторено."); }
     private void UpdateHistoryActions()
     {
         undoMenu.IsEnabled = undoButton.IsEnabled = Stand.CanUndo;
@@ -157,7 +204,8 @@ public sealed partial class MainWindow
         foreach (var dialog in OwnedWindows.Where(w => w.Tag is string id && Stand.Devices.Any(d => d.Id == id)).ToArray()) dialog.Close();
         canvas.Children.Clear(); objects.Clear(); cables.Clear(); cableClearances.Clear(); directionMarkers.Clear(); equipmentImages.Clear();
         BuildDiagram(); RefreshStructure();
-        Select(selected != null && Stand.Contains(selected) ? selected : "display-a");
+        var fallback = selected != null && Stand.Contains(selected) ? selected : Stand.Devices.FirstOrDefault()?.Id;
+        if (fallback != null) Select(fallback); else ClearSelection();
         UpdateHistoryActions(); UpdateCableVisibility();
     }
 

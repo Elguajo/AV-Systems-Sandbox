@@ -1,11 +1,14 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Shapes;
 using Avalonia.Headless;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using AvSandbox;
+using AvSandbox.Demo;
 
 AppBuilder.Configure<App>().UseSkia().UseHarfBuzz().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false }).SetupWithoutStarting();
 var output = args.Length > 0 ? args[0] : "artifacts/ui-checks";
@@ -297,4 +300,263 @@ Check(recreatedControl!.Id != "C04" && recreatedLine.StrokeDashArray!.SequenceEq
 Check(w.Stand.TryConnect("src-01:hdmi-out","da-01:hdmi-in",null,out _,out _) && w.Stand.TryConnect("da-01:hdmi-out-1","display-a:hdmi-in-1",null,out _,out _) && w.Stand.TryConnect("da-01:hdmi-out-2","display-b:hdmi-in-1",null,out _,out _),"demo connections can be recreated with new IDs");
 var recreatedLabels = w.Stand.Cables.Select(c => Button(c.Id+" · "+c.Family)).ToArray();
 Check(recreatedLabels.Select(b=>(Canvas.GetLeft(b),Canvas.GetTop(b))).Distinct().Count()==4,"recreated cable labels keep distinct positions instead of overlapping by ID fallback");
-w.Close(); Console.WriteLine($"{checks} checks passed");
+w.Close();
+CheckWiring();
+CheckTools();
+Console.WriteLine($"{checks} checks passed");
+
+void CheckTools()
+{
+    var editor = new MainWindow { Width = 1440, Height = 900 };
+    editor.Show(); Dispatcher.UIThread.RunJobs(); editor.Viewport.FitScene(); Dispatcher.UIThread.RunJobs();
+    string NameOf(Control control) => Avalonia.Automation.AutomationProperties.GetName(control) ?? "";
+    Point Center(Control control) => control.TranslatePoint(new Point(control.Bounds.Width / 2, control.Bounds.Height / 2), editor)!.Value;
+    Button Named(string name) => editor.GetVisualDescendants().OfType<Button>().First(button => NameOf(button) == name);
+    Point Socket(string id) => Center(editor.GetVisualDescendants().OfType<Button>().Single(button => button.Tag as string == id && button.Content is Ellipse));
+    bool TextIn(string text) => editor.GetVisualDescendants().OfType<TextBlock>().Any(block => block.Text?.Contains(text) == true);
+    void Press(Key key) { editor.KeyPress(key, RawInputModifiers.None, PhysicalKey.None, null); editor.KeyRelease(key, RawInputModifiers.None, PhysicalKey.None, null); Dispatcher.UIThread.RunJobs(); }
+    void ClickAt(Point point) { editor.MouseDown(point, MouseButton.Left); editor.MouseUp(point, MouseButton.Left); Dispatcher.UIThread.RunJobs(); }
+    void DragAt(Point from, Point to)
+    {
+        editor.MouseDown(from, MouseButton.Left); editor.MouseMove(from + (to - from) / 2, RawInputModifiers.LeftMouseButton);
+        editor.MouseMove(to, RawInputModifiers.LeftMouseButton); editor.MouseUp(to, MouseButton.Left); Dispatcher.UIThread.RunJobs();
+    }
+    void Invoke(Button button) { button.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Avalonia.Controls.Button.ClickEvent)); Dispatcher.UIThread.RunJobs(); }
+    string Topology() => string.Join(";", editor.Stand.Cables.Select(c => $"{c.Id}:{c.From}:{c.To}"));
+    string Layout() => string.Join(";", editor.Stand.Devices.Select(d => $"{d.Id}:{d.X}:{d.Y}"));
+    Border Frame(string id) => editor.Viewport.Scene.Children.OfType<Border>().Single(border => border.Tag as string == "device-frame:" + id);
+    const string deleteName = "Удалить выбранное · Delete";
+
+    // Toolbar presence, layout and initial state.
+    var toolNames = new[] { "Выбор и перемещение · V", "Рука · H", "Кабель · C", "Устройство · D" };
+    var viewportRect = new Rect(editor.Viewport.TranslatePoint(default, editor)!.Value, editor.Viewport.Bounds.Size);
+    foreach (var name in toolNames.Append(deleteName))
+    {
+        var button = Named(name);
+        Check(viewportRect.Contains(new Rect(button.TranslatePoint(default, editor)!.Value, button.Bounds.Size)) && ToolTip.GetTip(button) != null, "toolbar control floats inside the canvas with a tooltip: " + name);
+    }
+    Check(editor.ActiveTool == CanvasTool.Select && toolNames.All(n => ((ToggleButton)Named(n)).IsChecked == (n == toolNames[0])), "Select is the only active tool at start");
+    var toolbar = editor.GetVisualDescendants().OfType<Border>().Single(border => NameOf(border) == "Инструменты холста");
+    var toolbarTop = toolbar.TranslatePoint(default, editor)!.Value.Y;
+    Check(editor.Stand.Devices.All(d => Frame(d.Id).TranslatePoint(new Point(0, Frame(d.Id).Bounds.Height), editor)!.Value.Y < toolbarTop), "fit keeps every device above the floating toolbar");
+    using (var frame = editor.CaptureRenderedFrame()) using (var stream = File.Create(System.IO.Path.Combine(output, "tools-1440x900.png"))) frame!.Save(stream, new Avalonia.Media.Imaging.PngBitmapEncoderOptions());
+
+    // Hand tool: plain left drag pans even over a port, without wiring or selecting.
+    editor.Viewport.Focus(); Press(Key.H);
+    Check(editor.ActiveTool == CanvasTool.Hand && editor.Viewport.HandTool && editor.Viewport.Cursor != null && ((ToggleButton)Named("Рука · H")).IsChecked == true, "H activates the hand tool with its cursor");
+    var topologyBefore = Topology(); var selectionBefore = editor.Selection; var offsetBefore = editor.Viewport.Offset;
+    var portPoint = Socket("display-a:hdmi-in-2");
+    DragAt(portPoint, portPoint + new Vector(40, 24));
+    Check((editor.Viewport.Offset - offsetBefore - new Vector(40, 24)).Length < .001 && !editor.Viewport.IsPanning && Topology() == topologyBefore && editor.Selection == selectionBefore, "hand drag over a port pans without wiring or selecting");
+    Press(Key.Escape);
+    Check(editor.ActiveTool == CanvasTool.Select && !editor.Viewport.HandTool && editor.Viewport.Cursor == null, "Escape returns from hand to select");
+    var textBox = new TextBox { Width = 100, Height = 32 };
+    editor.Viewport.Scene.Children.Add(textBox); Dispatcher.UIThread.RunJobs(); textBox.Focus(); Press(Key.H);
+    Check(editor.ActiveTool == CanvasTool.Select, "tool shortcuts do not steal text input");
+    editor.Viewport.Scene.Children.Remove(textBox); editor.Viewport.Focus(); editor.Viewport.FitScene(); Dispatcher.UIThread.RunJobs();
+
+    // Select tool: click selects, drag moves the device and keeps cables attached, Undo/Redo cover the move.
+    var layoutBefore = Layout(); var original = editor.Stand.DeviceFor("display-b");
+    Button DeviceName(string id) => Frame(id).GetVisualDescendants().OfType<Button>().Single(button => button.Classes.Contains("device"));
+    ClickAt(Center(DeviceName("display-b")));
+    Check(editor.Selection?.Id == "display-b" && Layout() == layoutBefore, "plain click on a device card selects it without moving");
+    var zoom = editor.Viewport.Zoom; var grab = Center(DeviceName("display-b"));
+    DragAt(grab, grab + new Vector(-80, 60));
+    var moved = editor.Stand.DeviceFor("display-b");
+    Check(Math.Abs(moved.X - (original.X - 80 / zoom)) <= 1 && Math.Abs(moved.Y - (original.Y + 60 / zoom)) <= 1 && editor.Selection?.Id == "display-b", "dragging a device card moves it by the pointer delta in scene units");
+    Check(editor.Stand.CanUndo && Topology() == topologyBefore, "moving a device keeps every cable and endpoint");
+    var c03 = editor.Viewport.Scene.Children.OfType<Polyline>().Single(line => line.Tag as string == "cable:C03");
+    var c03Socket = editor.GetVisualDescendants().OfType<Button>().Single(button => button.Tag as string == "display-b:hdmi-in-1" && button.Content is Ellipse);
+    var c03End = c03Socket.TranslatePoint(new Point(c03Socket.Bounds.Width / 2, c03Socket.Bounds.Height / 2), editor.Viewport.Scene)!.Value;
+    Check(Math.Abs(c03.Points[^1].X - c03End.X) + Math.Abs(c03.Points[^1].Y - c03End.Y) < .01, "moved device keeps its cable attached to the socket");
+    Check(editor.Stand.Undo() && Layout() == layoutBefore, "Undo restores the device position"); Dispatcher.UIThread.RunJobs();
+    Check(editor.Stand.Redo() && editor.Stand.DeviceFor("display-b") == moved, "Redo repeats the move"); Dispatcher.UIThread.RunJobs();
+    layoutBefore = Layout();
+    var laptopImage = editor.Viewport.Scene.Children.OfType<Image>().Single(image => image.Tag as string == "src-01");
+    var imageCenter = Center(laptopImage);
+    editor.MouseDown(imageCenter, MouseButton.Left); editor.MouseMove(imageCenter + new Vector(50, 50), RawInputModifiers.LeftMouseButton); Dispatcher.UIThread.RunJobs();
+    Check(Canvas.GetLeft(laptopImage) != editor.Stand.DeviceFor("src-01").X, "dragging an equipment image previews the move live");
+    Press(Key.Escape); editor.MouseUp(imageCenter + new Vector(50, 50), MouseButton.Left); Dispatcher.UIThread.RunJobs();
+    Check(Layout() == layoutBefore && Canvas.GetLeft(laptopImage) == editor.Stand.DeviceFor("src-01").X, "Escape cancels a device move and restores its visuals");
+
+    // Device tool: profile menu, placement preview, click placement and return to select.
+    var deviceTool = (ToggleButton)Named("Устройство · D");
+    var laptopProfile = ((MenuFlyout)deviceTool.Flyout!).Items.OfType<MenuItem>().Single(item => NameOf(item) == "Профиль: Ноутбук");
+    laptopProfile.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(MenuItem.ClickEvent)); Dispatcher.UIThread.RunJobs();
+    Check(editor.ActiveTool == CanvasTool.Device && editor.PlacementTemplate.Equipment == EquipmentKind.Laptop && deviceTool.IsChecked == true && editor.Viewport.Cursor != null, "device profile menu arms placement of that profile");
+    var empty = editor.Viewport.TranslatePoint(new Point(editor.Viewport.Bounds.Width - 130, 100), editor)!.Value;
+    Check(!editor.Stand.Devices.Any(d => new Rect(Frame(d.Id).TranslatePoint(default, editor)!.Value, Frame(d.Id).Bounds.Size * editor.Viewport.Zoom).Inflate(20).Contains(empty)), "placement regression point is empty canvas");
+    editor.MouseMove(empty, RawInputModifiers.None); Dispatcher.UIThread.RunJobs();
+    Check(editor.Viewport.Scene.Children.OfType<Rectangle>().Any(r => r.Tag as string == "placement-ghost"), "device tool previews the placement footprint");
+    var sceneTarget = editor.TranslatePoint(empty, editor.Viewport.Scene)!.Value; var devicesBefore = editor.Stand.Devices.Length;
+    ClickAt(empty);
+    var added = editor.Stand.Devices.Last();
+    Check(editor.Stand.Devices.Length == devicesBefore + 1 && added.Id == "src-02" && added.Name == "Ноутбук 2" && added.Ports.Single().Id == "src-02:hdmi-out", "click places a new laptop with stable device and port ids");
+    Check(Math.Abs(added.X - (sceneTarget.X - 110)) <= 1 && Math.Abs(added.Y - (sceneTarget.Y - 34)) <= 1, "placement is centered on the pointer");
+    Check(editor.ActiveTool == CanvasTool.Select && editor.Selection?.Id == "src-02" && !editor.Viewport.Scene.Children.OfType<Rectangle>().Any(r => r.Tag as string == "placement-ghost"), "placement selects the new device and returns to select");
+    Check(editor.Viewport.Scene.Children.OfType<Image>().Any(i => i.Tag as string == "src-02") && editor.GetVisualDescendants().OfType<ListBoxItem>().Any(i => i.Tag as string == "src-02") && TextIn("Учебный стенд · 6 устройств"), "new device appears on canvas, in structure and in the summary");
+    Check(editor.Stand.Undo() && !editor.Stand.Contains("src-02") && TextIn("Учебный стенд · 5 устройств"), "Undo removes the placed device"); Dispatcher.UIThread.RunJobs();
+    Check(editor.Stand.Redo() && editor.Stand.Contains("src-02"), "Redo places it again"); Dispatcher.UIThread.RunJobs();
+
+    // Cable tool: click start, preview, Escape, then click-click connect with one undo step.
+    editor.Viewport.Focus(); Press(Key.C);
+    Check(editor.ActiveTool == CanvasTool.Cable && editor.Viewport.Cursor != null, "C activates the cable tool");
+    var cablesBefore = editor.Stand.Cables.Length;
+    ClickAt(Socket("src-02:hdmi-out"));
+    Check(editor.Stand.Cables.Length == cablesBefore && editor.Selection?.Id == "src-02:hdmi-out", "first cable click only picks the start port");
+    editor.MouseMove(Socket("display-a:hdmi-in-2"), RawInputModifiers.None); Dispatcher.UIThread.RunJobs();
+    Check(editor.Viewport.Scene.Children.OfType<Polyline>().Any(l => l.Tag as string == "cable-preview"), "pending cable previews to the pointer");
+    Press(Key.Escape);
+    Check(editor.Stand.Cables.Length == cablesBefore && editor.ActiveTool == CanvasTool.Cable && !editor.Viewport.Scene.Children.OfType<Polyline>().Any(l => l.Tag as string == "cable-preview"), "Escape drops the pending cable and keeps the cable tool");
+    ClickAt(Socket("src-02:hdmi-out")); ClickAt(Socket("display-a:hdmi-in-2"));
+    var created = editor.Stand.CableFor("display-a:hdmi-in-2");
+    Check(created is { From: "src-02:hdmi-out", Family: "HDMI" } && editor.Stand.Cables.Length == cablesBefore + 1, "two clicks connect an output to an input");
+    Check(editor.Stand.Undo() && editor.Stand.CableFor("display-a:hdmi-in-2") == null, "Undo removes the clicked cable in one step"); Dispatcher.UIThread.RunJobs();
+    Check(editor.Stand.Redo() && editor.Stand.CableFor("display-a:hdmi-in-2") == created, "Redo restores the clicked cable"); Dispatcher.UIThread.RunJobs();
+    ClickAt(Socket("display-b:hdmi-in-1")); ClickAt(editor.Viewport.TranslatePoint(new Point(8, 8), editor)!.Value);
+    Check(!editor.Viewport.Scene.Children.OfType<Polyline>().Any(l => l.Tag as string == "cable-preview") && Topology().Contains("C03:da-01:hdmi-out-2:display-b:hdmi-in-1"), "clicking empty canvas abandons a pending cable without disconnecting");
+
+    // Delete: device with its cables as one edit, cable alone, ports never alone, empty stand.
+    Press(Key.V); editor.Select("src-02"); editor.Viewport.Focus(); Press(Key.Delete);
+    Check(!editor.Stand.Contains("src-02") && editor.Stand.CableFor("display-a:hdmi-in-2") == null && editor.Selection != null && editor.Stand.Contains(editor.Selection.Id), "Delete removes the device with its cables and keeps a valid selection");
+    Check(editor.Stand.Undo() && editor.Stand.Contains("src-02") && editor.Stand.CableFor("display-a:hdmi-in-2") == created, "Undo restores the device and its cable together"); Dispatcher.UIThread.RunJobs();
+    editor.Select(created!.Id); Invoke(Named(deleteName));
+    Check(editor.Stand.CableFor("display-a:hdmi-in-2") == null && editor.Stand.Contains("src-02"), "toolbar delete removes only the selected cable");
+    editor.Select("display-a:hdmi-in-1");
+    Check(!Named(deleteName).IsEnabled, "a port cannot be deleted on its own");
+    var removals = editor.Stand.Devices.Length;
+    foreach (var device in editor.Stand.Devices) editor.Stand.RemoveDevice(device.Id);
+    Dispatcher.UIThread.RunJobs();
+    Check(editor.Stand.Devices.Length == 0 && editor.Stand.Cables.Length == 0 && editor.Selection == null && !Named(deleteName).IsEnabled && TextIn("Ничего не выбрано"), "removing every device leaves an explicit empty selection");
+    Invoke(Named("Дисплей A: в макете выбран HDMI 2, C02 приходит в HDMI 1"));
+    Check(TextIn("display-a отсутствует"), "log shortcuts tolerate deleted objects");
+    for (var i = 0; i < removals; i++) editor.Stand.Undo();
+    Dispatcher.UIThread.RunJobs();
+    Check(editor.Stand.Devices.Length == removals && editor.Stand.Contains("C01"), "Undo rebuilds the whole stand after deleting everything");
+
+    // Catalog, negative coordinates, fit and PDF for an edited layout.
+    var catalogTab = editor.GetVisualDescendants().OfType<TabItem>().Single(tab => tab.Header as string == "Каталог");
+    catalogTab.IsSelected = true; Dispatcher.UIThread.RunJobs();
+    var beforeCatalog = editor.Stand.Devices.Length;
+    Invoke(Named("Добавить: Дисплей"));
+    Check(editor.Stand.Devices.Length == beforeCatalog + 1 && editor.Selection?.Id == editor.Stand.Devices.Last().Id && editor.Stand.Devices.Last().Ports.Length == 3, "catalog adds a profile to the canvas centre");
+    editor.Stand.MoveDevice("src-01", -400, -300); Dispatcher.UIThread.RunJobs(); editor.Viewport.FitScene(); Dispatcher.UIThread.RunJobs();
+    var farFrame = Frame("src-01");
+    Check(new Rect(editor.Viewport.Bounds.Size).Contains(new Rect(farFrame.TranslatePoint(default, editor.Viewport)!.Value, farFrame.Bounds.Size * editor.Viewport.Zoom)), "fit includes devices moved above and left of the origin");
+    var pdfPath = System.IO.Path.Combine(output, "edited-layout.pdf");
+    using (var pdf = File.Create(pdfPath))
+    {
+        var export = editor.ExportPdfAsync(pdf); var limit = System.Diagnostics.Stopwatch.StartNew();
+        while (!export.IsCompleted && limit.Elapsed < TimeSpan.FromSeconds(30)) { Dispatcher.UIThread.RunJobs(); Thread.Sleep(10); }
+        Check(export.IsCompleted, "PDF export completes for an edited layout"); export.GetAwaiter().GetResult();
+    }
+    Check(new FileInfo(pdfPath).Length > 1000, "PDF export writes an edited layout with negative coordinates");
+    using (var frame = editor.CaptureRenderedFrame()) using (var stream = File.Create(System.IO.Path.Combine(output, "tools-edited-1440x900.png"))) frame!.Save(stream, new Avalonia.Media.Imaging.PngBitmapEncoderOptions());
+    editor.Close();
+}
+
+void CheckWiring()
+{
+    const string input1 = "display-a:hdmi-in-1", input2 = "display-a:hdmi-in-2";
+    var editor = new MainWindow { Width = 1440, Height = 900 };
+    editor.Show(); Dispatcher.UIThread.RunJobs(); editor.Viewport.FitScene();
+
+    Point Center(Control control) => control.TranslatePoint(new Point(control.Bounds.Width / 2, control.Bounds.Height / 2), editor)!.Value;
+    Point Socket(string id) => Center(editor.GetVisualDescendants().OfType<Button>().Single(button => button.Tag as string == id && button.Content is Ellipse));
+    Point InViewport(Point point) => editor.Viewport.TranslatePoint(point, editor)!.Value;
+    void ClickAt(Point point)
+    {
+        editor.MouseDown(point, MouseButton.Left); editor.MouseUp(point, MouseButton.Left); Dispatcher.UIThread.RunJobs();
+    }
+    (DemoCable[] Cables, bool Undo, bool Redo) Snapshot() => (editor.Stand.Cables, editor.Stand.CanUndo, editor.Stand.CanRedo);
+    void CheckUnchanged((DemoCable[] Cables, bool Undo, bool Redo) before, string description)
+    {
+        var after = Snapshot();
+        Check(before.Cables.SequenceEqual(after.Cables) && before.Undo == after.Undo && before.Redo == after.Redo, description);
+    }
+    void Drag(Point from, Point to, bool escape = false)
+    {
+        editor.MouseDown(from, MouseButton.Left); editor.MouseMove(to, RawInputModifiers.LeftMouseButton);
+        if (!editor.Viewport.Scene.Children.OfType<Polyline>().Any(line => line.Tag == null))
+            throw new InvalidOperationException($"Wiring test could not start a drag from {from}.");
+        if (escape)
+        {
+            editor.KeyPress(Key.Escape, RawInputModifiers.None, PhysicalKey.None, null);
+            editor.KeyRelease(Key.Escape, RawInputModifiers.None, PhysicalKey.None, null);
+        }
+        editor.MouseUp(to, MouseButton.Left); Dispatcher.UIThread.RunJobs();
+    }
+
+    var initial = Snapshot();
+    var c02 = initial.Cables.Single(cable => cable.Id == "C02");
+    var laptopImage = editor.GetVisualDescendants().OfType<Image>().Single(image => image.Tag as string == "src-01");
+    var laptopCard = editor.GetVisualDescendants().OfType<Border>().Single(border => border.Tag as string == "device-frame:src-01");
+    var laptopName = laptopCard.GetVisualDescendants().OfType<Button>().Single(button => button.Classes.Contains("device"));
+    Drag(Socket(input1), Center(laptopImage));
+    CheckUnchanged(initial, "drop on equipment image preserves every cable ID, endpoint and history");
+    Drag(Socket(input1), Center(laptopName));
+    CheckUnchanged(initial, "drop on equipment card heading preserves topology and history");
+    Drag(Socket(input1), Socket("display-b:hdmi-in-1"));
+    CheckUnchanged(initial, "drop on occupied port preserves topology and history");
+    Drag(Socket(input1), Socket("display-a:rs232"));
+    CheckUnchanged(initial, "drop on incompatible port preserves topology and history");
+    Drag(Socket(input1), Socket(input2), escape: true);
+    CheckUnchanged(initial, "Escape preserves topology and history");
+    void LoseCapture(object? sender, PointerEventArgs e) => e.Pointer.Capture(null);
+    editor.MouseDown(Socket(input1), MouseButton.Left);
+    editor.Viewport.AddHandler(InputElement.PointerMovedEvent, LoseCapture, RoutingStrategies.Tunnel, handledEventsToo: true);
+    editor.MouseMove(Socket(input2), RawInputModifiers.LeftMouseButton);
+    editor.Viewport.RemoveHandler(InputElement.PointerMovedEvent, LoseCapture);
+    editor.MouseUp(Socket(input2), MouseButton.Left);
+    Dispatcher.UIThread.RunJobs();
+    CheckUnchanged(initial, "losing pointer capture preserves topology and history");
+
+    var right = InViewport(new Point(editor.Viewport.Bounds.Width, 0)).X;
+    editor.Viewport.PanBy(new Vector(right + 18 - Socket(input2).X, 0));
+    Check(Socket("da-01:hdmi-in").X < right && Socket(input2).X > right, "clipped-port regression places the target outside the viewport");
+    Drag(Socket("da-01:hdmi-in"), Socket(input2));
+    CheckUnchanged(initial, "release beyond viewport cannot reconnect to a clipped port");
+    editor.Viewport.PanBy(new Vector(-15, 0));
+    Drag(Socket("da-01:hdmi-in"), Socket(input2) - new Vector(6, 0));
+    CheckUnchanged(initial, "partially visible socket rim cannot accept a cable when its center is clipped");
+
+    editor.Viewport.FitScene(); editor.Viewport.SetZoom(.35); Dispatcher.UIThread.RunJobs();
+    editor.Select("src-01");
+    ClickAt(Socket(input1) - new Vector(5.5, 12.5));
+    Check(editor.Selection?.Id == "src-01", "35% zoom does not select a port outside its 24-unit hit area");
+    ClickAt(Socket(input1) - new Vector(5.5, 11.5));
+    Check(editor.Selection?.Id == input1, "35% zoom preserves hit reach near the edge of the 24-unit area");
+    var expandedTarget = Socket(input2) - new Vector(5.5, 0);
+    ClickAt(expandedTarget);
+    Check(editor.Selection?.Id == input2, "35% zoom accepts an unambiguous hit outside the scaled port button");
+    var overlap = new Point(expandedTarget.X, (Socket(input1).Y + Socket(input2).Y) / 2);
+    Drag(Socket(input1), overlap);
+    CheckUnchanged(initial, "35% zoom overlap selects neither port and preserves topology and history");
+    Drag(Socket(input1), expandedTarget);
+    var rewired = c02 with { To = input2 };
+    Check(editor.Stand.Cables.SequenceEqual(initial.Cables.Select(cable => cable.Id == "C02" ? rewired : cable)) &&
+        editor.Stand.CanUndo && !editor.Stand.CanRedo, "35% zoom rewire preserves cable ID and fixed port with one undoable edit");
+    Check(editor.Stand.Undo() && editor.Stand.Cables.SequenceEqual(initial.Cables) && !editor.Stand.CanUndo && editor.Stand.CanRedo,
+        "Undo restores cable ID and original endpoints in one step");
+    Dispatcher.UIThread.RunJobs();
+    var beforeCancel = Snapshot();
+    Drag(Socket(input1), Socket(input2), escape: true);
+    CheckUnchanged(beforeCancel, "Escape preserves an existing redo branch");
+    Check(editor.Stand.Redo() && editor.Stand.CableFor(input2) == rewired, "Redo restores cable ID and both new endpoints");
+    Dispatcher.UIThread.RunJobs();
+
+    var blank = InViewport(new Point(8, 8));
+    Drag(Socket(input2), blank);
+    Check(editor.Stand.Cables.SequenceEqual(initial.Cables.Where(cable => cable.Id != "C02")) && editor.Stand.CanUndo,
+        "dropping an occupied end on bare background disconnects only that cable");
+    Check(editor.Stand.Undo() && editor.Stand.CableFor(input2) == rewired, "Undo restores both endpoints after deliberate disconnect");
+    Dispatcher.UIThread.RunJobs();
+    editor.Select("src-01");
+    var exactPortRow = editor.Viewport.Scene.GetVisualDescendants().OfType<Button>()
+        .Single(button => button.Tag as string == input2 && button.Classes.Contains("port"));
+    exactPortRow.Focus();
+    editor.KeyPress(Key.Enter, RawInputModifiers.None, PhysicalKey.None, null);
+    editor.KeyRelease(Key.Enter, RawInputModifiers.None, PhysicalKey.None, null);
+    Check(editor.Selection?.Id == input2, "keyboard can select the exact port at 35% zoom");
+    editor.Close();
+}

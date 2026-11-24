@@ -23,7 +23,17 @@ public sealed class DiagramViewport : Border
     private Vector panStart;
     private bool spaceHeld;
     private MouseButton panButton;
+    private bool handTool;
+    private Cursor? toolCursor;
     private readonly Control grid;
+    /// <summary>Hand tool: a plain left drag pans, like holding Space.</summary>
+    public bool HandTool { get => handTool; set { handTool = value; UpdateCursor(); } }
+    /// <summary>Resting cursor of the active canvas tool; navigation cursors take precedence.</summary>
+    public Cursor? ToolCursor { get => toolCursor; set { toolCursor = value; UpdateCursor(); } }
+    /// <summary>Scene rectangle that "fit" should show; defaults to the scene canvas size.</summary>
+    public Func<Rect>? ContentBounds { get; set; }
+    /// <summary>Bottom strip covered by floating controls; fit keeps content above it.</summary>
+    public double BottomInset { get; set; }
 
     public DiagramViewport(Canvas scene)
     {
@@ -47,7 +57,7 @@ public sealed class DiagramViewport : Border
         {
             if (IsPanning) { e.Handled = true; return; }
             var properties = e.GetCurrentPoint(this).Properties;
-            if (!properties.IsMiddleButtonPressed && !(spaceHeld && properties.IsLeftButtonPressed))
+            if (!IsPanPress(properties))
             {
                 if (ReferenceEquals(e.Source, this) || ReferenceEquals(e.Source, Scene)) Focus();
                 return;
@@ -113,21 +123,30 @@ public sealed class DiagramViewport : Border
         ApplyCamera();
     }
     public void ZoomAtCenter(double factor) => ZoomAt(new Point(Bounds.Width / 2, Bounds.Height / 2), factor);
-    public void SetZoom(double zoom) => ZoomAtCenter(zoom / Zoom);
+    /// <summary>Exact preset scale; a factor round trip would leave floating-point drift.</summary>
+    public void SetZoom(double zoom) => ZoomTo(new Point(Bounds.Width / 2, Bounds.Height / 2), zoom);
     public void ZoomAt(Point anchor, double factor)
     {
         if (!double.IsFinite(factor) || factor <= 0) throw new ArgumentOutOfRangeException(nameof(factor));
-        var zoom = Math.Clamp(Zoom * factor, .35, 2.5);
+        ZoomTo(anchor, Zoom * factor);
+    }
+    private void ZoomTo(Point anchor, double target)
+    {
+        var zoom = Math.Clamp(target, .35, 2.5);
         var ratio = zoom / Zoom;
         Offset = new Vector(anchor.X - (anchor.X - Offset.X) * ratio, anchor.Y - (anchor.Y - Offset.Y) * ratio);
         Zoom = zoom; ApplyCamera();
     }
     public void PanBy(Vector delta) { Offset += delta; ApplyCamera(); }
+    internal bool IsPanPress(PointerPointProperties properties) =>
+        properties.IsMiddleButtonPressed || ((spaceHeld || handTool) && properties.IsLeftButtonPressed);
     public void FitScene()
     {
         if (Bounds.Width <= 0 || Bounds.Height <= 0) return;
-        Zoom = Math.Clamp(Math.Min((Bounds.Width - 32) / Scene.Width, (Bounds.Height - 32) / Scene.Height), .35, 1);
-        Offset = new Vector((Bounds.Width - Scene.Width * Zoom) / 2, (Bounds.Height - Scene.Height * Zoom) / 2); ApplyCamera();
+        var content = ContentBounds?.Invoke() ?? new Rect(0, 0, Scene.Width, Scene.Height);
+        var height = Math.Max(64, Bounds.Height - BottomInset);
+        Zoom = Math.Clamp(Math.Min((Bounds.Width - 32) / content.Width, (height - 32) / content.Height), .35, 1);
+        Offset = new Vector((Bounds.Width - content.Width * Zoom) / 2 - content.X * Zoom, (height - content.Height * Zoom) / 2 - content.Y * Zoom); ApplyCamera();
     }
     public void Reveal(Control control)
     {
@@ -140,7 +159,7 @@ public sealed class DiagramViewport : Border
         spaceHeld = false; EndPan();
     }
     private void EndPan() { var pointer = panPointer; panPointer = null; pointer?.Capture(null); UpdateCursor(); }
-    private void UpdateCursor() => Cursor = IsPanning ? new Cursor(StandardCursorType.SizeAll) : spaceHeld ? new Cursor(StandardCursorType.Hand) : null;
+    private void UpdateCursor() => Cursor = IsPanning ? new Cursor(StandardCursorType.SizeAll) : spaceHeld || handTool ? new Cursor(StandardCursorType.Hand) : toolCursor;
     private sealed class DotGrid(DiagramViewport viewport) : Control
     {
         public override void Render(DrawingContext context)

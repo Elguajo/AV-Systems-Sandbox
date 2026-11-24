@@ -23,6 +23,10 @@ Runtime 4.0.0 принят из source commit bd1eed3bc7045ca92dffc88d1961a58e66
 
 DemoDevice carries a concrete equipment type for original DrawingImage resources in Theme/Equipment.axaml. Card construction and cable geometry/styles are shared with a detached print layout. Equipment images are independent scene children above/outside card borders; a session-only checkbox hides/restores them without reflow and is honored by the print layout. PdfExport.cs uses the already restored Avalonia.Skia 12.1.4 DrawingContextHelper.RenderAsync and SkiaSharp 3.119.4 SKDocument PDF backend, without a new package or graph change. Export snapshots all demo connections, shows A3 landscape diagram plus a paginated endpoint/type schedule, and writes locally through a save picker. It does not serialize the project, use view filters/camera/selection, contact Extron, or add real switch/manufacturer models. Native picker/DPI remain unverified; detailed evidence is in runtime-prototype.md under task-01-r18.
 
+## Bounded prototype canvas tools — 2026-11-24
+
+DemoStand owns a session-only editable logical layout. AddDevice, MoveDevice and RemoveDevice share one device+cable snapshot history with wiring. `CanvasTools.cs` holds the floating toolbar and tool state machine (Select/move, Hand, Cable click-click, Device placement, Delete). DiagramViewport only exposes HandTool, ToolCursor, ContentBounds and BottomInset. Cable labels, scene extent, fit and PDF derive from the current layout. This is still a demo-stand prototype, not the Phase 03 domain/persistence or the Phase 04 editor. Evidence: `docs/ux/phase-01/runtime-prototype.md#canvas-toolbar--task-01-r21`.
+
 ## System shape
 UI Panels / Logical View / Floorplan View / 3D View
 → application commands and shared selection
