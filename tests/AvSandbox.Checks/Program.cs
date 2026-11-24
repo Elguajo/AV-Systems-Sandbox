@@ -43,6 +43,7 @@ foreach (var size in new[] { new Size(1440,900), new Size(1024,640) })
     var menu = w.GetVisualDescendants().OfType<Menu>().Single();
     Check(menu.Items.Cast<MenuItem>().Select(m => m.Header?.ToString()).SequenceEqual(new[] { "_Файл", "_Правка", "_Вид", "_Справка" }), "title menu has four accessible desktop sections");
     Check(w.WindowDecorations == WindowDecorations.Full, "window uses system title bar and caption controls");
+    Check(w.Icon != null, "window carries the application icon");
     var viewMenu = (MenuItem)menu.Items[2]!;
     var menuCatalog = (MenuItem)viewMenu.Items[0]!;
     menuCatalog.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(MenuItem.ClickEvent)); Dispatcher.UIThread.RunJobs();

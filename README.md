@@ -73,6 +73,14 @@
 
 [Запуск, проверки и ограничения](docs/ux/phase-01/runtime-prototype.md). Требуется .NET 10 x64 runtime; локальный SDK уже доступен в `.tools/dotnet`. Native-проверки ещё не завершены.
 
+Установка для текущего пользователя: self-contained сборка в `%LOCALAPPDATA%\Programs\AV Systems Sandbox`, ярлыки в меню «Пуск» и на рабочем столе, права администратора не нужны. Флаг `-Uninstall` удаляет установку.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Install-Local.ps1
+```
+
+Иконка приложения — оригинальный логотип (монитор с топологией «источник → распределитель → два выхода»). Источник — `tools/generate_app_icon.ps1`, результат — `src/AvSandbox/Assets/AppIcon/`.
+
 
 ## Development on another device
 
