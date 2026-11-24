@@ -26,6 +26,13 @@
 - [ ] Ограниченный редактор сценариев из разрешённых действий/условий/задержек.
 - [ ] Уровни возможностей модели без навязчивых предупреждений на каждом шаге.
 
+## Planned extension: Dante / Network / DSP
+- [ ] Первый учебный стенд AV-01: DM3-inspired profile, stage box, switch, controller view, two-channel receiver; Analog/Dante patch, stereo output, subscriptions, sample rate, link faults.
+- [ ] AV-02: IP/subnet/VLAN, discovery, clock state, flow budgets, multicast/IGMP, latency и две независимые сети с явным уровнем точности. Внедрять по вертикальным срезам после AV-01.
+- [ ] AV-03: абстрактные DSP matrix/gain/mute, DMP 128 Plus AT-inspired profile; затем расширенные video/control-профили по подтверждённым источникам. EQ/AEC, AES67, расширенные сетевые протоколы — отдельные проверяемые расширения, не обещание эмуляции.
+- [ ] Проверять каждый профиль по документированным возможностям и происхождению данных/изображений. Непроверенная модель не выдаётся за конкретный прибор.
+- [ ] Acceptance для AV-01: 8 analog + 8 Dante на 16 mono channels, 16+16 не помещаются в эти 16 mono channels; независимая занятость XLR/RX, стабильность subscription после отключения Controller, отдельные причины sample-rate mismatch, missing patch, link failure, mute. Полные сценарии и границы: [AV labs](../../docs/21-av-simulation-labs.md).
+
 ## Task prompts
 Нет активной записи. Создать одну adjacent prompts-запись при выборе текущей задачи, не генерировать заранее все будущие execution prompts.
 
