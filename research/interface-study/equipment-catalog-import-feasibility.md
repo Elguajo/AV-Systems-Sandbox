@@ -10,7 +10,7 @@ Both local repositories contain readable structured equipment/port definitions. 
 
 | Local file / source | Observation |
 |---|---|
-| `D:/DEV/av_diagramer/easy-schematic/src/deviceLibrary.fallback.json` | Valid JSON array, 542 records / 5,844 ports, 1,324,318 bytes. Tracked local file has no reported modification. |
+| `D:/DEV/av_diagramer/easy-schematic/src/deviceLibrary.fallback.json` | Valid JSON array, 542 records / 5,844 ports, 1,324,318 bytes. On 2026-11-24 the file with the same SHA-256 in `D:/DEV/OWN/av_diagramer` was confirmed to be generated locally and ignored by the repository. |
 | `D:/DEV/av_diagramer/easy-schematic/src/deviceLibrary.ts`, `src/devices/*`, `api/seed/generate-fallback.ts` | Equipment/cards are also authored as TypeScript templates; an existing JSON fallback means inspecting/importing them need not execute foreign code. |
 | `D:/DEV/av_diagramer/lz-cable-planner/src/renderer/data/easySchematic.snapshot.json` | Valid JSON array, 4,224 records / 47,005 ports, 8,583,084 bytes. **Untracked local addition**, not established as part of the upstream LZ release. |
 | LZ local `src/renderer/lib/easySchematicCatalog.ts` | Also untracked. Declares EasySchematic template API as source and snapshot date 2026-10-15; these are local provenance claims, not independent verification of download history. Conversion code was inspected only, not copied or run. |
@@ -89,7 +89,7 @@ But no separate CC0/CC-BY/ODbL-style data grant or per-record grant for the full
 
 If using AGPL-covered material, plan to preserve applicable notices/licence and provide required source in the relevant distribution form; changed/combined software and network-service obligations must be assessed for that concrete integration. This report does not resolve the product's licence. Do not label the imported catalogue MIT merely because our independently written importer might be MIT.
 
-Most promising routes: use the tracked fallback under confirmed compatible terms; obtain an explicit data licence/permission for the larger community snapshot; or build independently curated factual profiles from manufacturer sources with provenance. No author was contacted and no permission was obtained in this investigation.
+Candidate routes include a fallback generated from the repository templates under confirmed compatible terms, the larger community snapshot with explicit data permission, and independently curated factual profiles from manufacturer sources with provenance. No author was contacted and no permission was obtained in this investigation.
 
 ## Recommended future import boundary
 

@@ -3,22 +3,24 @@
 Outcome: IN PROGRESS
 
 ## Current phase
-Phase 01 — outside-frame equipment imagery and on/off toggle (r19).
+Phase 01 — remaining native acceptance of equipment imagery (r19).
 
 ## Completed this session
-Images are independent visuals above card frames. Top-toolbar «Изображения» hides/restores them without reflow; visibility retained on view/topology changes and honored by PDF. Updated sample: output/pdf/AV-wiring-diagram.pdf. Evidence: docs/ux/phase-01/runtime-prototype.md#external-equipment-images-and-toggle--task-01-r19.
+Native PDF verification on the existing Release covered the system Save dialog, Cancel, images off/on with HDMI hidden and both responses to the replacement prompt on a temporary test copy. Evidence: `docs/ux/phase-01/runtime-prototype.md#native-pdf-verification--2026-11-24`.
 
 ## Verification evidence
-341 headless input/layout/export checks PASS at 1440×900 and 1024×640. Release build 0 warnings/errors; diff check PASS. UI on/off and PDF on/off renders inspected; both two-page PDFs retain Cyrillic and all connected cable/port IDs.
+At `1402 × 790`, Windows 135%, pointer restore and PDF save were observed. Each PDF has two A3 pages and all four cables with eight exact endpoint IDs. SHA-256 confirmed refusal preserved the test copy and acceptance replaced it. The clean Release build is prior evidence from 2026-10-19.
 
 ## Current working state
-RUNNABLE / GREEN
+BLOCKED
+- Why: The user scoped this continuation to PDF and will start the remaining native r19 checks separately. The existing Release prototype ran during PDF verification.
+- First recovery action: When the user starts the remaining r19 checks, open or focus the existing Release executable and begin the keyboard toggle check.
 
 ## Blockers / uncertainty
-Native app automation unavailable. Native toggle/click/Save-picker behavior, Windows DPI and owner visual acceptance remain unverified; prior phase native gates stay open. No preference persistence or arbitrary dense-graph acceptance claimed.
+Native keyboard toggle, image visibility across supported view/topology transitions, remaining Windows DPI checks and owner visual acceptance are open.
 
 ## Next action
-Recheck task-01-r19 freshness and verify native image visibility/selection and PDF on/off export using the runtime report's launch/checks. Record native/DPI and owner evidence without repeating accepted automated checks unless code changes.
+Recheck task-01-r19 freshness when the user starts the remaining native imagery acceptance. Verify keyboard, view/topology retention, remaining Windows DPI and owner visual behavior.
 
 ## Active task prompt
 .progressive/phases/01-ux.prompts.md#task-01-r19
