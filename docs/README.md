@@ -6,6 +6,7 @@
 - [Инструменты и команды](18-development-tools.md) — команды выполнять из корня репозитория.
 - [Аудит AI/MCP и официальные источники](19-ai-mcp-audit.md).
 - [Файл разработки AI/MCP: Codex, Claude Desktop, Ollama](20-ai-mcp-development-plan.md).
+- [План AV-лабораторий: Dante, DSP, сеть, видео, управление и обучение](21-av-simulation-labs.md).
 - [Текущая фаза и Roadmap](../.progressive/project/ROADMAP.md).
 - [Требования](../.progressive/project/PROJECT_BRIEF.md) и [архитектура](../.progressive/project/ARCHITECTURE.md).
 - [Правила и токены интерфейса](../DESIGN.md); [разбор Codex](../research/interface-study/design-md-codex-study.md).
