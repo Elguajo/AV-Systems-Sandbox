@@ -54,4 +54,100 @@
       </DrawingGroup>
     </DrawingImage.Drawing>
   </DrawingImage>
+  <!-- AVoIP stand: generic shapes; the model name lives in the device profile, not in the drawing. -->
+  <DrawingImage x:Key="Equipment-Computer">
+    <DrawingImage.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="{StaticResource TextBrush}" Geometry="M 12,4 L 112,4 L 112,56 L 12,56 Z"/>
+        <GeometryDrawing Brush="{StaticResource SelectionBrush}" Geometry="M 17,9 L 107,9 L 107,51 L 17,51 Z"/>
+        <GeometryDrawing Brush="{StaticResource PrimaryBrush}" Geometry="M 23,15 L 70,15 L 70,30 L 23,30 Z"/>
+        <GeometryDrawing Brush="{StaticResource DividerBrush}" Geometry="M 23,36 L 101,36 L 101,40 L 23,40 Z M 23,44 L 82,44 L 82,47 L 23,47 Z"/>
+        <GeometryDrawing Brush="{StaticResource SecondaryBrush}" Geometry="M 54,56 L 70,56 L 72,64 L 52,64 Z M 38,64 L 86,64 L 90,69 L 34,69 Z"/>
+        <GeometryDrawing Brush="{StaticResource TextBrush}" Geometry="M 128,2 L 172,2 Q 176,2 176,6 L 176,70 L 124,70 L 124,6 Q 124,2 128,2 Z"/>
+        <GeometryDrawing Brush="{StaticResource ControlBorderBrush}" Geometry="M 131,9 L 169,9 L 169,13 L 131,13 Z M 131,17 L 169,17 L 169,21 L 131,21 Z"/>
+        <GeometryDrawing Brush="{StaticResource SurfaceBrush}" Geometry="M 146,30 L 154,30 L 154,38 L 146,38 Z"/>
+        <GeometryDrawing Brush="{StaticResource DividerBrush}" Geometry="M 131,48 L 169,48 L 169,50 L 131,50 Z M 131,54 L 169,54 L 169,56 L 131,56 Z M 131,60 L 169,60 L 169,62 L 131,62 Z"/>
+      </DrawingGroup>
+    </DrawingImage.Drawing>
+  </DrawingImage>
+  <!-- Encoder: HDMI in → network; the arrow points from the HDMI socket to the RJ45. -->
+  <DrawingImage x:Key="Equipment-Encoder">
+    <DrawingImage.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="{StaticResource PanelBrush}" Pen="{StaticResource EquipmentOutline}" Geometry="M 4,36 L 30,18 L 175,18 L 149,36 Z"/>
+        <GeometryDrawing Brush="{StaticResource DividerBrush}" Pen="{StaticResource EquipmentOutline}" Geometry="M 149,36 L 175,18 L 175,46 L 149,64 Z"/>
+        <GeometryDrawing Brush="{StaticResource TextBrush}" Geometry="M 4,36 L 149,36 L 149,64 L 4,64 Z"/>
+        <GeometryDrawing Brush="{StaticResource SurfaceBrush}" Geometry="M 16,44 L 48,44 L 44,55 L 20,55 Z M 104,42 L 126,42 L 126,58 L 104,58 Z"/>
+        <GeometryDrawing Brush="{StaticResource TextBrush}" Geometry="M 22,46 L 42,46 L 40,50 L 24,50 Z M 108,45 L 122,45 L 122,51 L 118,51 L 118,54 L 112,54 L 112,51 L 108,51 Z"/>
+        <GeometryDrawing Brush="{StaticResource PrimaryBrush}" Geometry="M 58,48 L 84,48 L 84,44 L 94,50 L 84,56 L 84,52 L 58,52 Z"/>
+        <GeometryDrawing Pen="{StaticResource EquipmentOutline}" Geometry="M 46,24 L 152,24 M 38,30 L 144,30"/>
+      </DrawingGroup>
+    </DrawingImage.Drawing>
+  </DrawingImage>
+  <!-- Decoder: network → HDMI out; mirror of the encoder. -->
+  <DrawingImage x:Key="Equipment-Decoder">
+    <DrawingImage.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="{StaticResource PanelBrush}" Pen="{StaticResource EquipmentOutline}" Geometry="M 4,36 L 30,18 L 175,18 L 149,36 Z"/>
+        <GeometryDrawing Brush="{StaticResource DividerBrush}" Pen="{StaticResource EquipmentOutline}" Geometry="M 149,36 L 175,18 L 175,46 L 149,64 Z"/>
+        <GeometryDrawing Brush="{StaticResource TextBrush}" Geometry="M 4,36 L 149,36 L 149,64 L 4,64 Z"/>
+        <GeometryDrawing Brush="{StaticResource SurfaceBrush}" Geometry="M 16,42 L 38,42 L 38,58 L 16,58 Z M 102,44 L 134,44 L 130,55 L 106,55 Z"/>
+        <GeometryDrawing Brush="{StaticResource TextBrush}" Geometry="M 20,45 L 34,45 L 34,51 L 30,51 L 30,54 L 24,54 L 24,51 L 20,51 Z M 108,46 L 128,46 L 126,50 L 110,50 Z"/>
+        <GeometryDrawing Brush="{StaticResource PrimaryBrush}" Geometry="M 50,48 L 76,48 L 76,44 L 86,50 L 76,56 L 76,52 L 50,52 Z"/>
+        <GeometryDrawing Pen="{StaticResource EquipmentOutline}" Geometry="M 46,24 L 152,24 M 38,30 L 144,30"/>
+      </DrawingGroup>
+    </DrawingImage.Drawing>
+  </DrawingImage>
+  <!-- Video wall tile: narrow bezel, no stand, corner marks for the neighbouring tiles. -->
+  <DrawingImage x:Key="Equipment-VideoWallTile">
+    <DrawingImage.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="{StaticResource TextBrush}" Geometry="M 14,4 L 166,4 L 166,66 L 14,66 Z"/>
+        <GeometryDrawing Brush="{StaticResource SelectionBrush}" Geometry="M 16,6 L 164,6 L 164,64 L 16,64 Z"/>
+        <GeometryDrawing Brush="{StaticResource PrimaryBrush}" Geometry="M 24,14 L 92,14 L 92,40 L 24,40 Z"/>
+        <GeometryDrawing Brush="{StaticResource SurfaceBrush}" Geometry="M 100,14 L 156,14 L 156,40 L 100,40 Z"/>
+        <GeometryDrawing Brush="{StaticResource DividerBrush}" Geometry="M 24,48 L 156,48 L 156,52 L 24,52 Z M 24,56 L 120,56 L 120,59 L 24,59 Z"/>
+        <GeometryDrawing Pen="{StaticResource EquipmentOutline}" Geometry="M 2,4 L 8,4 M 2,66 L 8,66 M 172,4 L 178,4 M 172,66 L 178,66 M 90,0 L 90,2 M 90,68 L 90,70"/>
+      </DrawingGroup>
+    </DrawingImage.Drawing>
+  </DrawingImage>
+  <!-- 1U switch: two rows of RJ45 and two SFP+ cages. -->
+  <DrawingImage x:Key="Equipment-NetworkSwitch">
+    <DrawingImage.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="{StaticResource PanelBrush}" Pen="{StaticResource EquipmentOutline}" Geometry="M 2,30 L 22,16 L 178,16 L 158,30 Z"/>
+        <GeometryDrawing Brush="{StaticResource DividerBrush}" Pen="{StaticResource EquipmentOutline}" Geometry="M 158,30 L 178,16 L 178,44 L 158,60 Z"/>
+        <GeometryDrawing Brush="{StaticResource TextBrush}" Geometry="M 2,30 L 158,30 L 158,60 L 2,60 Z"/>
+        <GeometryDrawing Brush="{StaticResource SurfaceBrush}" Geometry="M 10,35 h7 v7 h-7 Z M 20,35 h7 v7 h-7 Z M 30,35 h7 v7 h-7 Z M 40,35 h7 v7 h-7 Z M 50,35 h7 v7 h-7 Z M 60,35 h7 v7 h-7 Z M 74,35 h7 v7 h-7 Z M 84,35 h7 v7 h-7 Z M 94,35 h7 v7 h-7 Z M 104,35 h7 v7 h-7 Z M 114,35 h7 v7 h-7 Z M 124,35 h7 v7 h-7 Z M 10,47 h7 v7 h-7 Z M 20,47 h7 v7 h-7 Z M 30,47 h7 v7 h-7 Z M 40,47 h7 v7 h-7 Z M 50,47 h7 v7 h-7 Z M 60,47 h7 v7 h-7 Z M 74,47 h7 v7 h-7 Z M 84,47 h7 v7 h-7 Z M 94,47 h7 v7 h-7 Z M 104,47 h7 v7 h-7 Z M 114,47 h7 v7 h-7 Z M 124,47 h7 v7 h-7 Z"/>
+        <GeometryDrawing Brush="{StaticResource ControlBorderBrush}" Geometry="M 138,35 h14 v7 h-14 Z M 138,47 h14 v7 h-14 Z"/>
+        <GeometryDrawing Pen="{StaticResource EquipmentOutline}" Geometry="M 40,21 L 166,21 M 32,26 L 158,26"/>
+      </DrawingGroup>
+    </DrawingImage.Drawing>
+  </DrawingImage>
+  <!-- System manager appliance: label strip and two network ports. -->
+  <DrawingImage x:Key="Equipment-SystemManager">
+    <DrawingImage.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="{StaticResource PanelBrush}" Pen="{StaticResource EquipmentOutline}" Geometry="M 2,30 L 22,16 L 178,16 L 158,30 Z"/>
+        <GeometryDrawing Brush="{StaticResource DividerBrush}" Pen="{StaticResource EquipmentOutline}" Geometry="M 158,30 L 178,16 L 178,44 L 158,60 Z"/>
+        <GeometryDrawing Brush="{StaticResource TextBrush}" Geometry="M 2,30 L 158,30 L 158,60 L 2,60 Z"/>
+        <GeometryDrawing Brush="{StaticResource PrimaryBrush}" Geometry="M 12,40 L 70,40 L 70,50 L 12,50 Z"/>
+        <GeometryDrawing Brush="{StaticResource SurfaceBrush}" Geometry="M 104,37 L 122,37 L 122,53 L 104,53 Z M 128,37 L 146,37 L 146,53 L 128,53 Z"/>
+        <GeometryDrawing Brush="{StaticResource TextBrush}" Geometry="M 107,40 L 119,40 L 119,46 L 116,46 L 116,49 L 110,49 L 110,46 L 107,46 Z M 131,40 L 143,40 L 143,46 L 140,46 L 140,49 L 134,49 L 134,46 L 131,46 Z"/>
+        <GeometryDrawing Pen="{StaticResource EquipmentOutline}" Geometry="M 40,21 L 166,21 M 32,26 L 158,26"/>
+      </DrawingGroup>
+    </DrawingImage.Drawing>
+  </DrawingImage>
+  <!-- Wall-mounted touch panel. -->
+  <DrawingImage x:Key="Equipment-TouchPanel">
+    <DrawingImage.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="{StaticResource TextBrush}" Geometry="M 46,2 L 134,2 Q 140,2 140,8 L 140,64 Q 140,70 134,70 L 46,70 Q 40,70 40,64 L 40,8 Q 40,2 46,2 Z"/>
+        <GeometryDrawing Brush="{StaticResource SelectionBrush}" Geometry="M 47,9 L 133,9 L 133,60 L 47,60 Z"/>
+        <GeometryDrawing Brush="{StaticResource PrimaryBrush}" Geometry="M 53,15 L 73,15 L 73,27 L 53,27 Z M 78,15 L 98,15 L 98,27 L 78,27 Z M 53,32 L 73,32 L 73,44 L 53,44 Z M 78,32 L 98,32 L 98,44 L 78,44 Z"/>
+        <GeometryDrawing Brush="{StaticResource SurfaceBrush}" Geometry="M 104,15 L 127,15 L 127,54 L 104,54 Z M 53,49 L 98,49 L 98,54 L 53,54 Z"/>
+        <GeometryDrawing Brush="{StaticResource ControlBorderBrush}" Geometry="M 86,64 L 94,64 L 94,66 L 86,66 Z"/>
+      </DrawingGroup>
+    </DrawingImage.Drawing>
+  </DrawingImage>
 </ResourceDictionary>

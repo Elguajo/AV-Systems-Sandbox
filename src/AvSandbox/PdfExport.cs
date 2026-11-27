@@ -13,7 +13,7 @@ namespace AvSandbox;
 
 public sealed partial class MainWindow
 {
-    private readonly Button exportPdfButton = new() { Content = "Экспорт PDF…" };
+    private MenuItem exportPdfItem = null!;
     private bool exportingPdf;
     private const double PageWidth = 1190.55, PageHeight = 841.89; // A3 landscape, PDF points.
 
@@ -38,10 +38,11 @@ public sealed partial class MainWindow
         Place(page, PrintText(heading, 26), 36, 28);
         Place(page, PrintText(subtitle, 12), 36, 68);
         var legend = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 24 };
-        foreach (var family in new[] { "HDMI", "Control RS-232" })
+        // HDMI and RS-232 always; network families only when the stand uses them.
+        foreach (var family in CableStyles.Keys.Where(f => f is "HDMI" or "Control RS-232" || Stand.Cables.Any(c => c.Family == f)))
         {
             var entry = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
-            entry.Children.Add(CableSample(family)); entry.Children.Add(PrintText(family == "HDMI" ? "HDMI · сплошная" : "RS-232 · штриховая", 12));
+            entry.Children.Add(CableSample(family)); entry.Children.Add(PrintText(CableStyle(family).Legend, 12));
             legend.Children.Add(entry);
         }
         Place(page, legend, 36, 94); return page;
@@ -52,9 +53,8 @@ public sealed partial class MainWindow
         var diagram = new Canvas { Width = canvas.Width, Height = canvas.Height, RenderTransform = new TranslateTransform(-bounds.X, -bounds.Y) };
         foreach (var cable in Stand.Cables)
         {
-            var line = new Polyline { Points = CablePoints(cable), Stroke = CableBrush(cable.Family), StrokeThickness = 2 };
-            if (cable.Family != "HDMI") line.StrokeDashArray = new Avalonia.Collections.AvaloniaList<double> { 4, 3 };
-            if (cable.Family != "HDMI") diagram.Children.Add(new Polyline { Points = line.Points, Stroke = Brush("Canvas"), StrokeThickness = 6 });
+            var line = new Polyline { Points = CablePoints(cable), Stroke = CableBrush(cable.Family), StrokeThickness = 2, StrokeDashArray = CableDash(cable.Family) };
+            if (line.StrokeDashArray != null) diagram.Children.Add(new Polyline { Points = line.Points, Stroke = Brush("Canvas"), StrokeThickness = 6 });
             diagram.Children.Add(line);
             var label = new Border { Background = Brush("Canvas"), Padding = new Thickness(4), Child = PrintText(cable.Id + " · " + cable.Family, 12) };
             var position = CableLabelPosition(cable); Place(diagram, label, position.X, position.Y);
@@ -133,7 +133,7 @@ public sealed partial class MainWindow
     private async Task PickPdfFileAsync()
     {
         if (exportingPdf) return;
-        exportingPdf = true; exportPdfButton.IsEnabled = false;
+        exportingPdf = true; exportPdfItem.IsEnabled = false;
         try
         {
             using var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
@@ -156,6 +156,6 @@ public sealed partial class MainWindow
             var dialog = new Window { Title = "Экспорт PDF", Width = 520, Height = 240, Content = body, WindowStartupLocation = WindowStartupLocation.CenterOwner };
             body.Children.Add(Action("Закрыть", dialog.Close)); await dialog.ShowDialog(this);
         }
-        finally { exportingPdf = false; exportPdfButton.IsEnabled = true; }
+        finally { exportingPdf = false; exportPdfItem.IsEnabled = true; }
     }
 }

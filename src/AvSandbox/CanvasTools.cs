@@ -39,7 +39,7 @@ public sealed partial class MainWindow
     private void InitializeTools()
     {
         var row = Row(); row.Spacing = 4;
-        row.Children.Add(ToolButton(CanvasTool.Select, "mouse-pointer-2", "Выбор и перемещение · V", "Щелчок — выбрать. Перетащите карточку или изображение — переместить устройство. От коннектора — тянуть кабель."));
+        row.Children.Add(ToolButton(CanvasTool.Select, "mouse-pointer-2", "Выбор и перемещение · V", "Щелчок — выбрать. Перетащите карточку или изображение — переместить устройство. От коннектора — тянуть кабель к порту или на карточку. ПКМ от устройства к устройству — автоподбор портов. F — выбранное устройство к устройству под указателем."));
         row.Children.Add(ToolButton(CanvasTool.Hand, "hand", "Рука · H", "Левая кнопка перемещает холст. Временно — удерживайте Space."));
         row.Children.Add(ToolButton(CanvasTool.Cable, "cable", "Кабель · C", "Щёлкните выход, затем вход того же типа, или тяните от порта. Escape — отмена."));
         var device = ToolButton(CanvasTool.Device, "box", "Устройство · D", "Выберите профиль и щёлкните на схеме, чтобы разместить устройство.");
@@ -49,7 +49,7 @@ public sealed partial class MainWindow
             var item = new MenuItem { Header = template.Name + " · " + template.Profile,
                 Icon = new Image { Source = (IImage)Application.Current!.FindResource("Equipment-" + template.Equipment)!, Width = 24, Height = 16 } };
             AutomationProperties.SetName(item, "Профиль: " + template.Name);
-            item.Click += (_, _) => { placementTemplate = template; SetTool(CanvasTool.Device); };
+            item.Click += (_, _) => { placementTemplate = template; SetTool(CanvasTool.Device); Viewport.Focus(); };
             profiles.Items.Add(item);
         }
         device.Flyout = profiles; row.Children.Add(device);
@@ -63,7 +63,7 @@ public sealed partial class MainWindow
         toolbarHost.HorizontalAlignment = HorizontalAlignment.Center; toolbarHost.VerticalAlignment = VerticalAlignment.Bottom; toolbarHost.Margin = new Thickness(0, 0, 0, 16);
         AutomationProperties.SetName(toolbarHost, "Инструменты холста");
         toolbarHost[!IsVisibleProperty] = Viewport[!IsVisibleProperty];
-        Grid.SetRow(toolbarHost, 3); center.Children.Add(toolbarHost);
+        center.Children.Add(toolbarHost);
 
         Viewport.BottomInset = ToolbarInset; Viewport.ContentBounds = SceneBounds;
         Viewport.AddHandler(PointerPressedEvent, ToolPressed, RoutingStrategies.Tunnel);
@@ -81,7 +81,16 @@ public sealed partial class MainWindow
         var glyph = Glyph(icon); glyph.Width = glyph.Height = 20;
         var button = new ToggleButton { Content = glyph, Width = 40, Height = 40, Padding = new Thickness(10) };
         AutomationProperties.SetName(button, name); ToolTip.SetTip(button, name + " — " + help);
-        button.Click += (_, _) => SetTool(tool);
+        // A pointer pick hands keyboard focus back to the canvas, so holding Space pans instead of re-pressing the tool button.
+        var pointerPick = false;
+        button.AddHandler(PointerReleasedEvent, (_, _) => pointerPick = true, RoutingStrategies.Tunnel, handledEventsToo: true);
+        button.AddHandler(KeyDownEvent, (_, _) => pointerPick = false, RoutingStrategies.Tunnel, handledEventsToo: true);
+        button.Click += (_, _) =>
+        {
+            SetTool(tool);
+            if (pointerPick && tool != CanvasTool.Device) Viewport.Focus();
+            pointerPick = false;
+        };
         toolButtons[tool] = button; return button;
     }
 
@@ -190,7 +199,8 @@ public sealed partial class MainWindow
         {
             if (child is Border { Tag: string tag } && tag == "device-frame:" + id) { Canvas.SetLeft(child, origin.X); Canvas.SetTop(child, origin.Y + EquipmentHeaderExtra); }
             else if (child is Image { Tag: string imageId } && imageId == id) { Canvas.SetLeft(child, origin.X); Canvas.SetTop(child, origin.Y); }
-            else if (child is Button { Tag: string portId, Content: Ellipse } && device.Ports.Any(p => p.Id == portId))
+            // Every socket: a bidirectional port on another device may switch sides as this one passes it.
+            else if (child is Button { Tag: string portId, Content: Ellipse })
             {
                 var anchor = Anchor(portId); Canvas.SetLeft(child, anchor.X - PortHitSize / 2); Canvas.SetTop(child, anchor.Y - PortHitSize / 2);
             }
@@ -261,7 +271,7 @@ public sealed partial class MainWindow
 
     private void AddDeviceAtCenter(DeviceTemplate template)
     {
-        var visible = new Point(Viewport.Bounds.Width / 2, Math.Max(0, Viewport.Bounds.Height - ToolbarInset) / 2);
+        var visible = new Point(Viewport.Bounds.Width / 2, MenuInset + Math.Max(0, Viewport.Bounds.Height - ToolbarInset - MenuInset) / 2);
         var scene = new Point((visible.X - Viewport.Offset.X) / Viewport.Zoom - DeviceWidth / 2, (visible.Y - Viewport.Offset.Y) / Viewport.Zoom - EquipmentHeaderExtra);
         // Repeated additions cascade instead of stacking exactly on top of each other.
         while (Stand.Devices.Any(d => Math.Abs(d.X - Math.Round(scene.X)) < 1 && Math.Abs(d.Y - Math.Round(scene.Y)) < 1)) scene += new Vector(24, 24);
@@ -321,7 +331,7 @@ public sealed partial class MainWindow
         foreach (var line in cables.Values) line.StrokeThickness = 2;
         syncing = true; structure.SelectedItem = null; syncing = false;
         inspector.Children.Clear();
-        inspector.Children.Add(PanelHeading("Инспектор", "Скрыть инспектор", () => { inspectorToggle.IsChecked = false; inspectorToggle.Focus(); }));
+        inspector.Children.Add(PanelHeading("Инспектор", "Скрыть инспектор", () => { inspectorToggle.IsChecked = false; mainMenuButton.Focus(); }));
         inspector.Children.Add(Text("Ничего не выбрано. Добавьте устройство из каталога или инструментом «Устройство» (D).", "secondary"));
         selectionSummary.Text = "Ничего не выбрано.";
         UpdateCableVisibility(); UpdateDeleteAvailability();

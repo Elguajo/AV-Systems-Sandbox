@@ -20,6 +20,8 @@ public sealed partial class MainWindow : Window
     private readonly StackPanel inspector = new() { Spacing = 12 };
     private const double EquipmentImageHeight = 64;
     private const double EquipmentHeaderExtra = EquipmentImageHeight + 4;
+    // Canvas strip covered by the floating main menu; fit and centering keep content below it.
+    private const double MenuInset = 64;
     private readonly Canvas canvas = new() { Width = 812, Height = 710 };
     public DiagramViewport Viewport { get; }
     private readonly Border left = new(), right = new();
@@ -32,24 +34,78 @@ public sealed partial class MainWindow : Window
     private readonly Dictionary<string, Polyline> cables = new();
     private readonly Dictionary<string, Polyline> cableClearances = new();
     private readonly Dictionary<string, Image> equipmentImages = new();
-    private readonly CheckBox equipmentImagesToggle = new() { Content = "Изображения", IsChecked = true };
+    private readonly MenuItem equipmentImagesToggle = new() { Header = "Изображения устройств", ToggleType = MenuItemToggleType.CheckBox, IsChecked = true };
     private readonly Polyline cableSelectionOutline = new() { StrokeThickness = 8, IsHitTestVisible = false, Tag = "selection-outline" };
     private readonly Polyline cableSelectionGap = new() { StrokeThickness = 5, IsHitTestVisible = false, Tag = "selection-gap" };
-    private readonly Dictionary<string, ToggleButton> viewButtons = new();
+    private readonly Dictionary<string, MenuItem> viewButtons = new();
     private readonly ListBox structure = new();
     private readonly TextBlock standSummary = new() { TextWrapping = TextWrapping.Wrap, Classes = { "heading" } };
     private bool syncing;
-    private readonly ToggleButton catalogToggle = new() { Content = "Каталог / структура", IsChecked = true };
-    private readonly ToggleButton inspectorToggle = new() { Content = "Инспектор", IsChecked = true };
+    private readonly MenuItem catalogToggle = new() { Header = "Каталог / структура", ToggleType = MenuItemToggleType.CheckBox, IsChecked = true };
+    private readonly MenuItem inspectorToggle = new() { Header = "Инспектор", ToggleType = MenuItemToggleType.CheckBox, IsChecked = true };
     private readonly ToggleButton logToggle = new() { Content = "Журнал", IsChecked = false };
+    private readonly MenuItem logMenu = new() { Header = "Журнал", ToggleType = MenuItemToggleType.CheckBox, IsChecked = false };
     private readonly Border log = new();
-    private readonly CheckBox hdmiFilter = new() { Content = "HDMI", IsChecked = true };
-    private readonly CheckBox controlFilter = new() { Content = "Control · RS-232", IsChecked = true };
-    private readonly TextBlock cableCount = new();
-    private readonly StackPanel cableFilters = new() { Spacing = 8 };
-    private readonly Grid filterNotice = new() { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Margin = new Thickness(12, 0, 12, 8), IsVisible = false };
+    private readonly MenuItem hdmiFilter = new() { Header = "HDMI", ToggleType = MenuItemToggleType.CheckBox, IsChecked = true, StaysOpenOnClick = true };
+    private readonly MenuItem controlFilter = new() { Header = "Control · RS-232", ToggleType = MenuItemToggleType.CheckBox, IsChecked = true, StaysOpenOnClick = true };
+    private readonly MenuItem ethernetFilter = new() { Header = "Ethernet · AVoIP", ToggleType = MenuItemToggleType.CheckBox, IsChecked = true, StaysOpenOnClick = true };
+    private readonly MenuItem fiberFilter = new() { Header = "Оптика 10G", ToggleType = MenuItemToggleType.CheckBox, IsChecked = true, StaysOpenOnClick = true };
+    /// <summary>Cable notation per family: brush token, dash pattern (null = solid), print legend and filter tooltip.</summary>
+    private static readonly Dictionary<string, (string Brush, double[]? Dash, string Legend, string Tip)> CableStyles = new()
+    {
+        ["HDMI"] = ("CableHdmi", null, "HDMI · сплошная", "HDMI: бирюзовая сплошная линия"),
+        ["Control RS-232"] = ("CableControl", [4, 3], "RS-232 · штриховая", "RS-232: фиолетовая штриховая линия"),
+        ["Ethernet"] = ("CableEthernet", [10, 4], "Ethernet · длинный штрих", "Ethernet: зелёная длинная штриховая линия, без направления"),
+        ["Fiber 10G"] = ("CableFiber", [10, 3, 2, 3], "Оптика 10G · штрихпунктир", "Оптика 10G: оранжевая штрихпунктирная линия, без направления"),
+    };
+    private static (string Brush, double[]? Dash, string Legend, string Tip) CableStyle(string family) =>
+        CableStyles.TryGetValue(family, out var style) ? style : CableStyles["Control RS-232"];
+    private static Avalonia.Collections.AvaloniaList<double>? CableDash(string family) =>
+        CableStyle(family).Dash is { } dash ? new Avalonia.Collections.AvaloniaList<double>(dash) : null;
+    private MenuItem CableFilter(string family) => family switch
+    {
+        "HDMI" => hdmiFilter, "Ethernet" => ethernetFilter, "Fiber 10G" => fiberFilter, _ => controlFilter
+    };
+    private MenuItem[] CableFilters => [hdmiFilter, controlFilter, ethernetFilter, fiberFilter];
+    // Submenu header doubles as the visible-cable counter ("Кабели · 4/4").
+    private readonly MenuItem cableMenu = new();
+    private readonly MenuItem cameraMenu = new();
+    // The one entry point for project, view, camera and cable commands; floats over the canvas corner.
+    private readonly Button mainMenuButton = new();
+    private readonly Border filterNotice = new() { MaxWidth = 420, IsVisible = false };
+    private readonly Grid filterNoticeBody = new() { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8 };
     private readonly TextBlock filterNoticeText = new() { TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
     private readonly Button revealFiltered;
+    // Schema camera commands; disabled in other views so they cannot move the hidden schema.
+    private readonly List<Control> cameraCommands = new();
+    private string currentView = "Схема";
+    // Incremented on every project edit; dialogs compare it to decide where focus returns on close.
+    private int standVersion;
+    // Whole-shell UI scale on top of the Windows DPI scale; applied as a layout transform so panels re-flow.
+    private readonly LayoutTransformControl scaleHost = new();
+    private readonly List<(MenuItem Item, double Scale)> scaleMenu = new();
+    private double uiScale = 1;
+    public event Action? UiScaleChanged;
+    public double UiScale
+    {
+        get => uiScale;
+        set
+        {
+            var snapped = UiSettings.Snap(value);
+            if (snapped == uiScale && scaleHost.LayoutTransform != null) return;
+            uiScale = snapped;
+            scaleHost.LayoutTransform = new ScaleTransform(uiScale, uiScale);
+            foreach (var (item, scale) in scaleMenu) item.IsChecked = scale == uiScale;
+            UpdateLayoutMode();
+            UiScaleChanged?.Invoke();
+        }
+    }
+    private double LayoutWidth => ClientSize.Width / uiScale;
+    private void StepUiScale(int direction)
+    {
+        var index = Array.IndexOf(UiSettings.Scales, uiScale) + direction;
+        if (index >= 0 && index < UiSettings.Scales.Length) UiScale = UiSettings.Scales[index];
+    }
 
     public MainWindow()
     {
@@ -60,84 +116,34 @@ public sealed partial class MainWindow : Window
         Background = Brush("Shell");
         Viewport = new DiagramViewport(canvas);
         Deactivated += (_, _) => Viewport.CancelNavigation();
-        var shell = new Grid { RowDefinitions = new RowDefinitions("Auto,*,Auto,Auto"), Margin = new Thickness(8) };
-        var toolbar = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto"), Margin = new Thickness(8, 4, 8, 12) };
-        ConfigureToggle(catalogToggle, "Каталог / структура", "panel-left"); toolbar.Children.Add(catalogToggle);
-        var identity = Row(); identity.Margin = new Thickness(12, 0); identity.Children.Add(Glyph("box"));
-        identity.Children.Add(Text("HDMI / Control · учебный стенд", "heading"));
-        Grid.SetColumn(identity, 1); toolbar.Children.Add(identity);
-        ConfigureToggle(inspectorToggle, "Инспектор", "panel-right"); Grid.SetColumn(inspectorToggle, 2); toolbar.Children.Add(inspectorToggle);
-        shell.Children.Add(toolbar);
-        AutomationProperties.SetName(exportPdfButton, "Экспорт PDF");
-        ToolTip.SetTip(exportPdfButton, "PDF: вся схема, изображения устройств, типы кабелей и таблица точных портов. Фильтры холста не исключают соединения.");
-        exportPdfButton.Click += async (_, _) => await PickPdfFileAsync();
-        identity.Children.Add(exportPdfButton);
+        var shell = new Grid { RowDefinitions = new RowDefinitions("*,Auto,Auto"), Margin = new Thickness(8) };
         AutomationProperties.SetName(equipmentImagesToggle, "Изображения устройств");
         ToolTip.SetTip(equipmentImagesToggle, "Показывать изображения над рамками устройств. Эта настройка учитывается при экспорте в PDF.");
-        equipmentImagesToggle.IsCheckedChanged += (_, _) =>
+        OnChecked(equipmentImagesToggle, () =>
         {
-            foreach (var image in equipmentImages.Values) image.IsVisible = equipmentImagesToggle.IsChecked == true;
-        };
-        identity.Children.Add(equipmentImagesToggle);
+            foreach (var image in equipmentImages.Values) image.IsVisible = equipmentImagesToggle.IsChecked;
+        });
+        OnChecked(catalogToggle, UpdateLayoutMode); OnChecked(inspectorToggle, UpdateLayoutMode);
         BuildCatalog();
         left.Background = Brush("Panel"); left.Padding = new Thickness(12);
         right.Background = Brush("Panel"); right.Padding = new Thickness(16); right.Child = new ScrollViewer { Content = inspector };
-        center.RowDefinitions = new RowDefinitions("Auto,Auto,Auto,*"); center.Background = Brush("Canvas");
-        var heading = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Margin = new Thickness(12, 8) };
-        var views = Row(); views.Spacing = 4;
-        foreach (var (name, icon) in new[] { ("Схема", "layout-grid"), ("План", "map"), ("3D", "cuboid") })
-        {
-            var button = new ToggleButton { Content = IconLabel(icon, name), IsChecked = name == "Схема" };
-            AutomationProperties.SetName(button, name); ToolTip.SetTip(button, name == "Схема" ? "Логическая схема" : name + " — пока недоступен");
-            button.Click += (_, _) => SetView(name); viewButtons[name] = button; views.Children.Add(button);
-        }
-        heading.Children.Add(views);
-        var camera = Row(); camera.Spacing = 4; var zoom = Text("100%", "technical");
-        var zoomMenu = new ContextMenu();
-        foreach (var percent in new[] { 35, 50, 75, 100, 150, 200, 250 })
-        {
-            var preset = new MenuItem { Header = $"{percent}%" };
-            preset.Click += (_, _) => Viewport.SetZoom(percent / 100.0);
-            zoomMenu.Items.Add(preset);
-        }
-        zoomMenu.Items.Add(new Separator());
-        var fit = new MenuItem { Header = "Весь стенд · Shift+1" };
-        fit.Click += (_, _) => Viewport.FitScene(); zoomMenu.Items.Add(fit);
-        var zoomButton = new Button { Content = zoom, ContextMenu = zoomMenu };
-        AutomationProperties.SetName(zoomButton, "Масштаб схемы");
-        ToolTip.SetTip(zoomButton, "Выбрать масштаб · Shift+0: 100% · Shift+1: весь стенд");
-        zoomButton.Click += (_, _) => zoomMenu.Open(zoomButton);
-        Viewport.CameraChanged += () => zoom.Text = $"{Viewport.Zoom * 100:0}%";
-        camera.Children.Add(IconAction("Уменьшить масштаб", "minus", () => Viewport.ZoomAtCenter(1 / 1.12)));
-        camera.Children.Add(zoomButton); camera.Children.Add(IconAction("Увеличить масштаб", "plus", () => Viewport.ZoomAtCenter(1.12)));
-        camera.Children.Add(IconAction("Весь стенд", "maximize", Viewport.FitScene)); camera.Children.Add(IconAction("К выбранному", "locate-fixed", RevealSelection));
-        Grid.SetColumn(camera, 1); heading.Children.Add(camera);
-        cableFilters.Children.Add(heading);
-        var filters = Row(); filters.Margin = new Thickness(12, 0, 12, 8);
-        filters.Children.Add(Text("Кабели", "secondary"));
-        foreach (var filter in new[] { hdmiFilter, controlFilter })
-        {
-            AutomationProperties.SetName(filter, "Кабели: " + filter.Content);
-            var family = filter == hdmiFilter ? "HDMI" : "Control RS-232";
-            var legend = Row(); legend.Spacing = 4;
-            legend.Children.Add(CableSample(family)); legend.Children.Add(Text(filter.Content!.ToString()!)); filter.Content = legend;
-            ToolTip.SetTip(filter, (filter == hdmiFilter ? "HDMI: бирюзовая сплошная линия" : "RS-232: фиолетовая штриховая линия") + ". Видимость на схеме; PDF включает все соединения.");
-            filter.IsCheckedChanged += (_, _) => UpdateCableVisibility();
-            filters.Children.Add(filter);
-        }
-        cableCount.Classes.Add("technical"); filters.Children.Add(cableCount);
-        filters.Children.Add(IconAction("Показать все кабели", "rotate-ccw", () => { hdmiFilter.IsChecked = true; controlFilter.IsChecked = true; }));
-        cableFilters.Children.Add(filters); center.Children.Add(cableFilters);
-        revealFiltered = Action("Показать выбранное", RevealSelection);
-        filterNotice.Children.Add(filterNoticeText); Grid.SetColumn(revealFiltered, 1); filterNotice.Children.Add(revealFiltered);
-        Grid.SetRow(filterNotice, 1); center.Children.Add(filterNotice);
-        BuildDiagram(); UpdateCableVisibility(); Grid.SetRow(Viewport, 3); center.Children.Add(Viewport);
+        center.Background = Brush("Canvas");
+        revealFiltered = Action("Показать выбранное", ShowFilteredSelection);
+        ToolTip.SetTip(revealFiltered, "Включить фильтр типа выбранного кабеля и показать его на схеме");
+        filterNoticeBody.Children.Add(filterNoticeText); Grid.SetColumn(revealFiltered, 1); filterNoticeBody.Children.Add(revealFiltered);
+        filterNotice.Child = filterNoticeBody; filterNotice.Padding = new Thickness(12, 8); StyleFloating(filterNotice);
+        BuildDiagram(); UpdateCableVisibility(); center.Children.Add(Viewport);
         ToolTip.SetTip(Viewport, "Колесо: масштаб у указателя · Space + перетаскивание или средняя кнопка: перемещение · Shift + колесо: по горизонтали · Shift+0: 100% · Shift+1 / Home: весь стенд · Escape: отмена");
         unavailable.Children.Add(Text("Этот вид пока недоступен", "heading")); unavailable.Children.Add(availability); unavailable.Children.Add(selectionSummary); unavailable.Children.Add(Action("Вернуться к схеме", () => SetView("Схема")));
-        Grid.SetRow(unavailable, 3); center.Children.Add(unavailable); unavailable.IsVisible = false;
+        center.Children.Add(unavailable); unavailable.IsVisible = false;
+        // The only top chrome: a floating menu card (plus the conditional filter notice) over the canvas corner.
+        var menuCard = new Border { Child = mainMenuButton, Padding = new Thickness(4) }; StyleFloating(menuCard);
+        var overlay = new StackPanel { Spacing = 8, Margin = new Thickness(12), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top };
+        overlay.Children.Add(menuCard); overlay.Children.Add(filterNotice); center.Children.Add(overlay);
+        Viewport.TopInset = MenuInset;
         workspace.Children.Add(left); workspace.Children.Add(center); workspace.Children.Add(right);
         var workspaceFrame = new Border { Child = workspace, CornerRadius = (CornerRadius)Application.Current!.FindResource("ContainerRadius")!, ClipToBounds = true, Background = Brush("Surface") };
-        Grid.SetRow(workspaceFrame, 1); shell.Children.Add(workspaceFrame);
+        shell.Children.Add(workspaceFrame);
         var logRows = new StackPanel { Spacing = 8 };
         logRows.Children.Add(Text("Учебные заметки · это не журнал событий движка", "secondary"));
         logRows.Children.Add(Action("Дисплей A: в макете выбран HDMI 2, C02 приходит в HDMI 1", () => SelectIfPresent("display-a")));
@@ -147,24 +153,42 @@ public sealed partial class MainWindow : Window
         var closeLog = IconAction("Скрыть журнал", "x", () => { logToggle.IsChecked = false; logToggle.Focus(); }); Grid.SetColumn(closeLog, 1); logHeader.Children.Add(closeLog);
         var logBody = new StackPanel { Spacing = 8 }; logBody.Children.Add(logHeader); logBody.Children.Add(logRows);
         log.Child = new ScrollViewer { Content = logBody, MaxHeight = 180 }; log.Padding = new Thickness(12); log.Background = Brush("Panel"); log.Margin = new Thickness(0, 8, 0, 0);
-        Grid.SetRow(log, 2); shell.Children.Add(log);
-        var footer = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto"), Margin = new Thickness(4, 8, 4, 0) };
+        Grid.SetRow(log, 1); shell.Children.Add(log);
+        var footer = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto,Auto"), ColumnSpacing = 12, Margin = new Thickness(4, 8, 4, 0) };
         ConfigureToggle(logToggle, "Журнал", "scroll-text", "Журнал · 2 заметки"); footer.Children.Add(logToggle);
-        var modes = Row(); modes.Spacing = 4; modes.HorizontalAlignment = HorizontalAlignment.Center;
+        // Menu and footer toggle are two routes to one state.
+        logToggle.IsCheckedChanged += (_, _) => logMenu.IsChecked = logToggle.IsChecked == true;
+        OnChecked(logMenu, () => logToggle.IsChecked = logMenu.IsChecked);
+        // Edit feedback lives in the status row now that the canvas header is gone.
+        wiringStatus.TextWrapping = TextWrapping.NoWrap; wiringStatus.TextTrimming = TextTrimming.CharacterEllipsis; wiringStatus.VerticalAlignment = VerticalAlignment.Center;
+        wiringStatus.PropertyChanged += (_, e) => { if (e.Property == TextBlock.TextProperty) ToolTip.SetTip(wiringStatus, wiringStatus.Text); };
+        Grid.SetColumn(wiringStatus, 1); footer.Children.Add(wiringStatus);
+        var modes = Row(); modes.Spacing = 4;
         modes.Children.Add(Text("Демо · без симуляции", "secondary")); modes.Children.Add(Text("t = —", "technical"));
         foreach (var (name, icon) in new[] { ("Запуск", "play"), ("Пауза", "pause"), ("Шаг", "step-forward"), ("Сброс", "rotate-ccw") })
         {
             var button = IconAction(name, icon, () => { }); button.IsEnabled = false;
             ToolTip.SetTip(button, name + ": движок симуляции ещё не реализован"); modes.Children.Add(button);
         }
-        Grid.SetColumn(modes, 1); footer.Children.Add(modes);
-        screenInfo.Classes.Add("technical"); screenInfo.Classes.Add("secondary"); Grid.SetColumn(screenInfo, 2); footer.Children.Add(screenInfo);
-        Grid.SetRow(footer, 3); shell.Children.Add(footer);
+        Grid.SetColumn(modes, 2); footer.Children.Add(modes);
+        screenInfo.Classes.Add("technical"); screenInfo.Classes.Add("secondary"); screenInfo.VerticalAlignment = VerticalAlignment.Center; Grid.SetColumn(screenInfo, 3); footer.Children.Add(screenInfo);
+        Grid.SetRow(footer, 2); shell.Children.Add(footer);
         WindowDecorations = WindowDecorations.Full;
-        var root = new Grid { RowDefinitions = new RowDefinitions("48,*") };
-        root.Children.Add(BuildTitleBar());
-        Grid.SetRow(shell, 1); root.Children.Add(shell);
-        Content = root;
+        BuildMainMenu();
+        // Identity transform directly: the setter's layout refresh must wait until Opened, as before.
+        scaleHost.Child = shell; scaleHost.LayoutTransform = new ScaleTransform(1, 1); Content = scaleHost;
+        AddHandler(KeyDownEvent, (_, e) =>
+        {
+            if (e.KeyModifiers != Avalonia.Input.KeyModifiers.Control) return;
+            switch (e.Key)
+            {
+                case Avalonia.Input.Key.OemPlus: case Avalonia.Input.Key.Add: StepUiScale(1); break;
+                case Avalonia.Input.Key.OemMinus: case Avalonia.Input.Key.Subtract: StepUiScale(-1); break;
+                case Avalonia.Input.Key.D0: case Avalonia.Input.Key.NumPad0: UiScale = 1; break;
+                default: return;
+            }
+            e.Handled = true;
+        }, Avalonia.Interactivity.RoutingStrategies.Tunnel);
         InitializeWiring();
         InitializeTools();
         SizeChanged += (_, _) => UpdateLayoutMode();
@@ -182,35 +206,78 @@ public sealed partial class MainWindow : Window
                 var frameHeight = (int)Math.Round((Height + 40) * screen.Scaling);
                 Position = new PixelPoint(area.X + Math.Max(0, (area.Width - frameWidth) / 2), area.Y + Math.Max(0, (area.Height - frameHeight) / 2));
             }
-            if (ClientSize.Width < 1250) inspectorToggle.IsChecked = false;
+            if (LayoutWidth < 1250) inspectorToggle.IsChecked = false;
             UpdateLayoutMode(); UpdateScreenInfo();
         };
         PropertyChanged += (_, e) => { if (e.Property.Name == nameof(RenderScaling)) UpdateScreenInfo(); };
         Select("display-a");
     }
 
-    private Control BuildTitleBar()
+    /// <summary>One dropdown holds every former top-bar command: file, edit, view, schema camera, cable filters, help.</summary>
+    private void BuildMainMenu()
     {
-        var bar = new Grid { ColumnDefinitions = new ColumnDefinitions("*"), Background = Brush("Shell") };
-        var menu = new Menu { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0) };
         MenuItem Item(string label, System.Action action)
         {
             var item = new MenuItem { Header = label };
             item.Click += (_, _) => action(); return item;
         }
+        MenuItem Camera(MenuItem item) { cameraCommands.Add(item); return item; }
+        exportPdfItem = Item("Экспорт схемы в PDF…", () => _ = PickPdfFileAsync());
+        AutomationProperties.SetName(exportPdfItem, "Экспорт PDF");
+        ToolTip.SetTip(exportPdfItem, "PDF: вся схема, изображения устройств, типы кабелей и таблица точных портов. Фильтры холста не исключают соединения.");
+        var examples = new MenuItem { Header = "Открыть пример", ItemsSource = new object[] {
+            Item("Учебный HDMI-стенд", () => LoadExample("Учебный HDMI-стенд", DemoStand.BasicScene())),
+            Item("Extron NAV WindoWall · AVoIP-видеостена", () => LoadExample("Extron NAV WindoWall", ExampleScenes.NavWindoWall())) } };
+        ToolTip.SetTip(examples, "Заменяет текущий стенд готовой схемой. Ctrl+Z возвращает предыдущий стенд.");
         var file = new MenuItem { Header = "_Файл", ItemsSource = new object[] {
-            Item("Экспорт схемы в PDF…", () => _ = PickPdfFileAsync()),
+            examples, new Separator(),
+            exportPdfItem,
             new MenuItem { Header = "Открытие и сохранение — в следующем этапе", IsEnabled = false },
             new Separator(), Item("Выход", Close) } };
         undoMenu = Item("Отменить · Ctrl+Z", UndoWiring);
         redoMenu = Item("Повторить · Ctrl+Y", RedoWiring);
-        var edit = new MenuItem { Header = "_Правка", ItemsSource = new object[] { undoMenu, redoMenu } };
-        var view = new MenuItem { Header = "_Вид", ItemsSource = new object[] {
-            Item("Каталог / структура", () => catalogToggle.IsChecked = catalogToggle.IsChecked != true),
-            Item("Инспектор", () => inspectorToggle.IsChecked = inspectorToggle.IsChecked != true),
-            Item("Журнал", () => logToggle.IsChecked = logToggle.IsChecked != true),
-            new Separator(), Item("Весь стенд", Viewport.FitScene),
-            Item("К выбранному", RevealSelection) } };
+        var autoConnect = Item("Автоподключение…", StartAutomaticConnection);
+        ToolTip.SetTip(autoConnect, "Соединить два устройства: свободные совместимые пары портов предлагаются списком.");
+        var edit = new MenuItem { Header = "_Правка", ItemsSource = new object[] { undoMenu, redoMenu, new Separator(), autoConnect } };
+        var views = new List<object>();
+        foreach (var name in new[] { "Схема", "План", "3D" })
+        {
+            var item = new MenuItem { Header = name, ToggleType = MenuItemToggleType.Radio, GroupName = "view", IsChecked = name == "Схема" };
+            AutomationProperties.SetName(item, name); ToolTip.SetTip(item, name == "Схема" ? "Логическая схема" : name + " — пока недоступен");
+            item.Click += (_, _) => SetView(name); viewButtons[name] = item; views.Add(item);
+        }
+        var view = new MenuItem { Header = "_Вид", ItemsSource = views.Concat(new object[] {
+            new Separator(), catalogToggle, inspectorToggle, logMenu,
+            new Separator(), equipmentImagesToggle, animateCables,
+            new Separator(), BuildScaleMenu() }).ToArray() };
+        var zoomItems = new List<object>
+        {
+            Camera(Item("Уменьшить масштаб", () => SchemaCamera(() => Viewport.ZoomAtCenter(1 / 1.12)))),
+            Camera(Item("Увеличить масштаб", () => SchemaCamera(() => Viewport.ZoomAtCenter(1.12)))),
+            new Separator(),
+        };
+        foreach (var percent in new[] { 35, 50, 75, 100, 150, 200, 250 })
+            zoomItems.Add(Camera(Item($"{percent}%", () => SchemaCamera(() => Viewport.SetZoom(percent / 100.0)))));
+        zoomItems.Add(new Separator());
+        zoomItems.Add(Camera(Item("Весь стенд · Shift+1", () => SchemaCamera(Viewport.FitScene))));
+        zoomItems.Add(Camera(Item("К выбранному", FrameSelection)));
+        cameraMenu.ItemsSource = zoomItems; Camera(cameraMenu);
+        AutomationProperties.SetName(cameraMenu, "Масштаб схемы");
+        ToolTip.SetTip(cameraMenu, "Масштаб схемы · колесо мыши · Shift+0: 100% · Shift+1: весь стенд");
+        UpdateCameraMenu(); Viewport.CameraChanged += UpdateCameraMenu;
+        foreach (var family in CableStyles.Keys)
+        {
+            var filter = CableFilter(family);
+            var label = filter.Header!.ToString()!;
+            AutomationProperties.SetName(filter, "Кабели: " + label);
+            var legend = Row(); legend.Spacing = 6;
+            legend.Children.Add(CableSample(family)); legend.Children.Add(Text(label)); filter.Header = legend;
+            ToolTip.SetTip(filter, CableStyle(family).Tip + ". Видимость на схеме; PDF включает все соединения.");
+            OnChecked(filter, UpdateCableVisibility);
+        }
+        cableMenu.ItemsSource = CableFilters.Cast<object>().Concat(new object[] { new Separator(),
+            Item("Показать все кабели", () => { foreach (var filter in CableFilters) filter.IsChecked = true; }) }).ToArray();
+        UpdateCableVisibility();
         var help = new MenuItem { Header = "_Справка", ItemsSource = new object[] {
             Item("О прототипе", () => {
                 var dialog = new Window { Title = "О прототипе", Width = 440, Height = 220, CanResize = false,
@@ -222,8 +289,52 @@ public sealed partial class MainWindow : Window
                 dialog.KeyDown += (_, e) => { if (e.Key == Avalonia.Input.Key.Escape) dialog.Close(); };
                 dialog.ShowDialog(this);
             }) } };
-        menu.ItemsSource = new[] { file, edit, view, help }; bar.Children.Add(menu);
-        return bar;
+        var flyout = new MenuFlyout { Placement = PlacementMode.BottomEdgeAlignedLeft };
+        foreach (var section in new[] { file, edit, view, cameraMenu, cableMenu, help }) flyout.Items.Add(section);
+        var menuLabel = Row(); menuLabel.Children.Add(Glyph("box")); menuLabel.Children.Add(new TextBlock { Text = "HDMI / Control · учебный стенд", FontWeight = FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center });
+        menuLabel.Children.Add(Text("▾", "secondary"));
+        mainMenuButton.Content = menuLabel; mainMenuButton.Flyout = flyout;
+        AutomationProperties.SetName(mainMenuButton, "Главное меню");
+        ToolTip.SetTip(mainMenuButton, "Меню · F10: файл, правка, вид, масштаб схемы, кабели");
+        AddHandler(KeyDownEvent, (_, e) =>
+        {
+            if (e.Key != Avalonia.Input.Key.F10 || e.KeyModifiers != Avalonia.Input.KeyModifiers.None) return;
+            flyout.ShowAt(mainMenuButton); e.Handled = true;
+        }, Avalonia.Interactivity.RoutingStrategies.Tunnel);
+    }
+    /// <summary>The main menu exposes the menu items themselves, for keyboard-free automation and checks.</summary>
+    public MenuFlyout MainMenu => (MenuFlyout)mainMenuButton.Flyout!;
+    private void UpdateCameraMenu() => cameraMenu.Header = $"Масштаб схемы · {Viewport.Zoom * 100:0}%";
+    /// <summary>Applies a checkable menu item's state whether a click, a key or code changed it.</summary>
+    private static void OnChecked(MenuItem item, Action changed) =>
+        item.PropertyChanged += (_, e) => { if (e.Property == MenuItem.IsCheckedProperty) changed(); };
+    /// <summary>Shared look of controls that float over the canvas.</summary>
+    private static void StyleFloating(Border border)
+    {
+        border.Background = Brush("Surface"); border.BorderBrush = Brush("Divider"); border.BorderThickness = new Thickness(1);
+        border.CornerRadius = (CornerRadius)Application.Current!.FindResource("ContainerRadius")!;
+        border.BoxShadow = BoxShadows.Parse("0 4 16 0 #29000000");
+    }
+
+    private MenuItem BuildScaleMenu()
+    {
+        var items = new List<object>();
+        MenuItem Command(string label, Avalonia.Input.Key key, System.Action action)
+        {
+            var item = new MenuItem { Header = label, InputGesture = new Avalonia.Input.KeyGesture(key, Avalonia.Input.KeyModifiers.Control) };
+            item.Click += (_, _) => action(); return item;
+        }
+        items.Add(Command("Крупнее", Avalonia.Input.Key.OemPlus, () => StepUiScale(1)));
+        items.Add(Command("Мельче", Avalonia.Input.Key.OemMinus, () => StepUiScale(-1)));
+        items.Add(Command("Сбросить · 100%", Avalonia.Input.Key.D0, () => UiScale = 1));
+        items.Add(new Separator());
+        foreach (var scale in UiSettings.Scales)
+        {
+            var item = new MenuItem { Header = $"{scale * 100:0}%", ToggleType = MenuItemToggleType.Radio, GroupName = "ui-scale", IsChecked = scale == uiScale };
+            item.Click += (_, _) => UiScale = scale;
+            scaleMenu.Add((item, scale)); items.Add(item);
+        }
+        return new MenuItem { Header = "Масштаб интерфейса", ItemsSource = items };
     }
 
     private static Control Glyph(string name)
@@ -282,7 +393,7 @@ public sealed partial class MainWindow : Window
             catalog.Children.Add(add);
         }
         tabs.Items.Add(new TabItem { Header = "Каталог", Content = new ScrollViewer { Content = catalog } }); var browser = new Grid { RowDefinitions = new RowDefinitions("Auto,*") };
-        browser.Children.Add(PanelHeading("Обозреватель", "Скрыть каталог", () => { catalogToggle.IsChecked = false; catalogToggle.Focus(); }));
+        browser.Children.Add(PanelHeading("Обозреватель", "Скрыть каталог", () => { catalogToggle.IsChecked = false; mainMenuButton.Focus(); }));
         Grid.SetRow(tabs, 1); browser.Children.Add(tabs); left.Child = browser;
     }
     private void RefreshStructure()
@@ -302,18 +413,49 @@ public sealed partial class MainWindow : Window
     private Point Anchor(string portId)
     {
         var d = Stand.DeviceFor(portId); var origin = DevicePosition(d); var index = Array.FindIndex(d.Ports, p => p.Id == portId);
-        return new Point(origin.X + (Stand.Port(portId).Direction == PortDirection.Output ? 220 : 0), origin.Y + EquipmentHeaderExtra + 106 + index * 36);
+        return new Point(origin.X + (AnchorOnRight(Stand.Port(portId)) ? 220 : 0), origin.Y + EquipmentHeaderExtra + 106 + index * 36);
     }
-    private static IBrush CableBrush(string family) => Brush(family == "HDMI" ? "CableHdmi" : "CableControl");
+    /// <summary>Outputs sit on the right edge, inputs on the left. A bidirectional port faces the device at its cable's other end.</summary>
+    private bool AnchorOnRight(DemoPort port)
+    {
+        if (port.Direction != PortDirection.Bidirectional) return port.Direction == PortDirection.Output;
+        if (Stand.CableFor(port.Id) is not { } cable) return true;
+        var own = DevicePosition(Stand.DeviceFor(port.Id)); var peer = DevicePosition(Stand.DeviceFor(cable.From == port.Id ? cable.To : cable.From));
+        return peer.X >= own.X;
+    }
+    private static IBrush CableBrush(string family) => Brush(CableStyle(family).Brush);
     private static Polyline CableSample(string family) => new()
     {
         Points = new Points { new(0, 8), new(24, 8) }, Width = 24, Height = 16,
         Stroke = CableBrush(family), StrokeThickness = 2, IsHitTestVisible = false,
-        StrokeDashArray = family == "HDMI" ? null : new Avalonia.Collections.AvaloniaList<double> { 4, 3 }, Tag = "cable-legend"
+        StrokeDashArray = CableDash(family), Tag = "cable-legend"
     };
+    /// <summary>
+    /// Network cables fan out from the endpoint with more ports (the switch): each port gets its own vertical lane next to it,
+    /// ordered so runs to devices above and below do not cross one another. Same-side ends run around the outside.
+    /// </summary>
+    private Points NetworkCablePoints(DemoCable cable, Point a, Point b)
+    {
+        bool rightA = AnchorOnRight(Stand.Port(cable.From)), rightB = AnchorOnRight(Stand.Port(cable.To));
+        var fromDevice = Stand.DeviceFor(cable.From); var toDevice = Stand.DeviceFor(cable.To);
+        var hubIsFrom = fromDevice.Ports.Length >= toDevice.Ports.Length;
+        var hubDevice = hubIsFrom ? fromDevice : toDevice; var hub = hubIsFrom ? a : b; var other = hubIsFrom ? b : a;
+        var index = Array.FindIndex(hubDevice.Ports, p => p.Id == (hubIsFrom ? cable.From : cable.To)); var count = hubDevice.Ports.Length;
+        var rank = other.Y < hub.Y ? index : count - 1 - index;
+        var facing = rightA ? !rightB && a.X + 24 < b.X : rightB && b.X + 24 < a.X;
+        double lane;
+        if (facing)
+        {
+            var step = Math.Min(8, (Math.Abs(b.X - a.X) - 24) / Math.Max(1, count));
+            lane = hub.X + Math.Sign(other.X - hub.X) * (12 + rank * step);
+        }
+        else lane = rightA ? Math.Max(a.X, b.X) + 16 + rank * 6 : Math.Min(a.X, b.X) - 16 - rank * 6;
+        return new Points { a, new(lane, a.Y), new(lane, b.Y), b };
+    }
     private Points CablePoints(DemoCable cable)
     {
         var a = Anchor(cable.From); var b = Anchor(cable.To); var elbow = (a.X + b.X) / 2;
+        if (Stand.Port(cable.From).Direction == PortDirection.Bidirectional) return NetworkCablePoints(cable, a, b);
         if (cable.Family != "HDMI" && a.Y > b.Y)
             return new Points { a, new(a.X + 8, a.Y), new(a.X + 8, b.Y + 16), new(b.X - 12, b.Y + 16), new(b.X - 12, b.Y), b };
         return new Points { a, new(elbow, a.Y), new(elbow, b.Y), b };
@@ -363,15 +505,16 @@ public sealed partial class MainWindow : Window
         foreach (var c in Stand.Cables)
         {
             var line = new Polyline { Points = CablePoints(c), Stroke = CableBrush(c.Family), StrokeThickness = 2, Tag = "cable:" + c.Id };
-            if (c.Family != "HDMI")
+            if (CableDash(c.Family) is { } dash)
             {
                 var clearance = new Polyline { Points = line.Points, Stroke = Brush("Canvas"), StrokeThickness = 6, IsHitTestVisible = false, Tag = "crossing-clearance:" + c.Id };
                 cableClearances[c.Id] = clearance; canvas.Children.Add(clearance);
+                line.StrokeDashArray = dash;
             }
-            if (c.Family != "HDMI") line.StrokeDashArray = new Avalonia.Collections.AvaloniaList<double> { 4, 3 };
             line.PointerPressed += (_, _) => Select(c.Id);
             cables[c.Id] = line; canvas.Children.Add(line);
-            AddDirectionMarker(c.Id);
+            // Ethernet and fiber carry traffic both ways; an arrow would claim a direction the model does not have.
+            if (Stand.Port(c.From).Direction != PortDirection.Bidirectional) AddDirectionMarker(c.Id);
             var button = Action(c.Id + " · " + c.Family, () => Select(c.Id)); button.MinHeight = 32;
             var position = CableLabelPosition(c); Canvas.SetLeft(button, position.X); Canvas.SetTop(button, position.Y); canvas.Children.Add(button); objects[c.Id] = button;
         }
@@ -418,7 +561,7 @@ public sealed partial class MainWindow : Window
         foreach (var (key, line) in cables) line.StrokeThickness = key == id ? 3 : 2;
         if (cables.TryGetValue(id, out var selectedLine)) { cableSelectionOutline.Points = selectedLine.Points; cableSelectionGap.Points = selectedLine.Points; }
         syncing = true; structure.SelectedItem = structure.Items.Cast<ListBoxItem>().First(i => (string)i.Tag! == id); syncing = false;
-        inspector.Children.Clear(); inspector.Children.Add(PanelHeading("Инспектор", "Скрыть инспектор", () => { inspectorToggle.IsChecked = false; inspectorToggle.Focus(); })); inspector.Children.Add(Text(id, "technical"));
+        inspector.Children.Clear(); inspector.Children.Add(PanelHeading("Инспектор", "Скрыть инспектор", () => { inspectorToggle.IsChecked = false; mainMenuButton.Focus(); })); inspector.Children.Add(Text(id, "technical"));
         if (cable != null)
         {
             inspector.Children.Add(Text(cable.Id + " · " + cable.Family, "heading"));
@@ -437,7 +580,7 @@ public sealed partial class MainWindow : Window
                 inspector.Children.Add(Action("Все порты устройства", () => Select(d.Id)));
                 var connected = Stand.CableFor(p.Id);
                 inspector.Children.Add(Action("Подключить порт…", () => OpenPortConnection(p.Id)));
-                if (connected == null) inspector.Children.Add(Text("○ Свободен · выход → вход того же типа"));
+                if (connected == null) inspector.Children.Add(Text(p.Direction == PortDirection.Bidirectional ? "○ Свободен · " + p.Family + " ↔ " + p.Family : "○ Свободен · выход → вход того же типа"));
                 else { inspector.Children.Add(Action("К кабелю " + connected.Id, () => Select(connected.Id))); Endpoint("Второй конец", connected.From == id ? connected.To : connected.From); }
                 if (connected != null) inspector.Children.Add(Action("Отключить " + connected.Id, () => DisconnectCable(connected.Id)));
             }
@@ -445,7 +588,9 @@ public sealed partial class MainWindow : Window
             {
                 inspector.Children.Add(Text("Порты · " + d.Ports.Count(p => Stand.CableFor(p.Id) != null) + " занято / " + d.Ports.Count(p => Stand.CableFor(p.Id) == null) + " свободно"));
                 foreach (var port in d.Ports) { var c = Stand.CableFor(port.Id); inspector.Children.Add(Action(port.Name + " · " + (c?.Id ?? "свободен"), () => Select(port.Id))); }
-                inspector.Children.Add(IconAction("Подробная панель устройства", "external-link", () => OpenDevice(d), "Все порты устройства"));
+                Button? panelOpener = null;
+                panelOpener = IconAction("Подробная панель устройства", "external-link", () => OpenDevice(d, panelOpener), "Все порты устройства");
+                inspector.Children.Add(panelOpener);
                 inspector.Children.Add(Action("Соединить автоматически…", () => OpenAutomaticConnection(d.Id)));
                 inspector.Children.Add(IconAction("Удалить устройство " + d.Name, "trash", DeleteSelection, "Удалить устройство · Delete"));
             }
@@ -462,47 +607,104 @@ public sealed partial class MainWindow : Window
     {
         inspector.Children.Add(Text(prefix + ": " + Stand.PortLabel(portId)));
         inspector.Children.Add(Text(portId, "technical"));
-        inspector.Children.Add(IconAction("Найти " + Stand.PortLabel(portId), "locate-fixed", () => { Select(portId); SetView("Схема"); RevealSelection(); }, "Показать на схеме"));
+        inspector.Children.Add(IconAction("Найти " + Stand.PortLabel(portId), "locate-fixed", () => NavigateTo(portId), "Показать на схеме"));
     }
-    private void OpenDevice(DemoDevice d)
+    private readonly Dictionary<string, Control?> deviceDialogOpeners = new();
+    private void OpenDevice(DemoDevice d, Control? opener)
     {
-        if (OwnedWindows.FirstOrDefault(w => w.Tag as string == d.Id) is { } existing) { existing.Activate(); return; }
+        if (OwnedWindows.FirstOrDefault(w => w.Tag as string == d.Id) is { } existing) { deviceDialogOpeners[d.Id] = opener; existing.Activate(); return; }
+        deviceDialogOpeners[d.Id] = opener; var versionAtOpen = standVersion;
         var content = new StackPanel { Spacing = 12, Margin = new Thickness(16) };
         content.Children.Add(Text(d.Name + " · " + d.Id, "heading")); content.Children.Add(Text("Задняя панель · учебная схема портов. Геометрия реального корпуса не задана.", "secondary"));
         foreach (var p in d.Ports)
         {
             var c = Stand.CableFor(p.Id); content.Children.Add(Text(p.Name + " · " + p.Family + " · " + (c == null ? "○ Свободен" : "● Занят · " + c.Id), "heading")); content.Children.Add(Text(p.Id, "technical"));
             if (c != null) content.Children.Add(Text("Другой конец: " + Stand.PortLabel(c.From == p.Id ? c.To : c.From)));
-            content.Children.Add(Action("Выбрать " + p.Name + " в схеме", () => { Select(p.Id); SetView("Схема"); RevealSelection(); }));
-            if (c != null) content.Children.Add(Action("Показать соединение " + c.Id, () => Select(c.Id)));
+            // Explicit go-to: the panel stays open, the main window shows and focuses the exact target.
+            content.Children.Add(Action("Выбрать " + p.Name + " в схеме", () => { Activate(); NavigateTo(p.Id); }));
+            if (c != null) content.Children.Add(Action("Показать соединение " + c.Id, () => { Activate(); NavigateTo(c.Id); }));
         }
         var dialog = new Window { Title = d.Name + " — все порты", Width = 560, Height = 600, MinWidth = 420, MinHeight = 360, Content = new ScrollViewer { Content = content }, WindowStartupLocation = WindowStartupLocation.CenterOwner, Tag = d.Id };
         content.Children.Add(Action("Закрыть", dialog.Close));
-        dialog.KeyDown += (_, e) => { if (e.Key == Avalonia.Input.Key.Escape) dialog.Close(); };
-        dialog.Closed += (_, _) => { Activate(); RevealSelection(); };
+        dialog.KeyDown += (_, e) => { if (e.Key == Avalonia.Input.Key.Escape) { dialog.Close(); e.Handled = true; } };
+        // Closing is not navigation: camera, selection and filters stay; only focus goes back.
+        dialog.Closed += (_, _) => { deviceDialogOpeners.Remove(d.Id, out var openedBy); RestoreFocusAfterDialog(openedBy, versionAtOpen); };
         dialog.Show(this);
+    }
+    /// <summary>Returns focus to the dialog opener when nothing changed; otherwise to the current selection, without moving the camera.</summary>
+    private void RestoreFocusAfterDialog(Control? opener, int versionAtOpen)
+    {
+        Activate();
+        // Posted so a topology refresh that closed the dialog finishes rebuilding the canvas first.
+        Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+        {
+            if (standVersion == versionAtOpen && opener != null && IsUsable(opener)) opener.Focus();
+            else FocusSelectionTarget();
+        });
+    }
+    private bool IsUsable(Control control) => TopLevel.GetTopLevel(control) == this && control.IsEffectivelyVisible && control.IsEffectivelyEnabled;
+    private void FocusSelectionTarget()
+    {
+        if (Selection != null && objects.TryGetValue(Selection.Id, out var target) && IsUsable(target)) Viewport.FocusQuietly(target);
+        else if (IsUsable(revealFiltered)) revealFiltered.Focus();
+    }
+    /// <summary>Explicit go-to: schema view, exact selection, camera on the target and focus on it. Filters and history are untouched.</summary>
+    private void NavigateTo(string id)
+    {
+        if (!Stand.Contains(id)) { SetWiringStatus(id + " отсутствует на текущем стенде."); return; }
+        Select(id);
+        if (currentView != "Схема") SetView("Схема");
+        UpdateLayout();
+        if (SceneRect(id) is { } rect) Viewport.CenterOn(rect);
+        FocusSelectionTarget();
+        if (revealFiltered.IsEffectivelyVisible) SetWiringStatus(id + " скрыт фильтром. «Показать выбранное» включит его тип; выделение и камера сохранены.");
+    }
+    /// <summary>Camera-only "К выбранному": never changes filters, selection or focus.</summary>
+    private void FrameSelection()
+    {
+        if (currentView != "Схема" || Selection == null || SceneRect(Selection.Id) is not { } rect) return;
+        Viewport.CenterOn(rect);
+    }
+    /// <summary>"Показать выбранное": turns on only the selected cable's family, then shows and focuses it.</summary>
+    private void ShowFilteredSelection()
+    {
+        if (Selection == null || Stand.Cables.SingleOrDefault(c => c.Id == Selection.Id) is not { } cable) return;
+        CableFilter(cable.Family).IsChecked = true;
+        UpdateLayout();
+        if (SceneRect(cable.Id) is { } rect) Viewport.CenterOn(rect);
+        FocusSelectionTarget();
+    }
+    /// <summary>Scene rectangle of a selectable object; cables use their label, which also exists while filtered out.</summary>
+    private Rect? SceneRect(string id)
+    {
+        if (objects.TryGetValue(id, out var control) && control.IsVisible && control.TranslatePoint(default, canvas) is { } point) return new Rect(point, control.Bounds.Size);
+        if (Stand.Cables.SingleOrDefault(c => c.Id == id) is { } cable) return new Rect(CableLabelPosition(cable), CableLabelSize(cable));
+        return null;
+    }
+    private void SchemaCamera(Action command) { if (currentView == "Схема") command(); }
+    /// <summary>Replaces the stand with a ready-made scene (one undo step), shows the schema and fits the whole stand.</summary>
+    public void LoadExample(string title, (DemoDevice[] Devices, DemoCable[] Cables) scene)
+    {
+        CancelWiring(); CancelToolGesture(); CancelLazyConnect(); connectionChoice?.Close();
+        Stand.Load(scene.Devices, scene.Cables);
+        if (currentView != "Схема") SetView("Схема");
+        UpdateLayout(); Viewport.FitScene();
+        SetWiringStatus($"{title}: устройств — {Stand.Devices.Length}, кабелей — {Stand.Cables.Length}. Ctrl+Z — вернуть предыдущий стенд.");
     }
     public void SetView(string name)
     {
         if (!viewButtons.ContainsKey(name)) throw new ArgumentException("Unknown view", nameof(name));
+        currentView = name;
+        foreach (var control in cameraCommands) control.IsEnabled = name == "Схема";
         foreach (var (view, button) in viewButtons) button.IsChecked = view == name;
         Viewport.IsVisible = name == "Схема"; unavailable.IsVisible = name != "Схема";
-        // View tabs remain available; cable filters apply only to the implemented diagram.
-        cableFilters.Children[1].IsVisible = name == "Схема";
-        wiringPanel.IsVisible = name == "Схема";
+        // View items remain available; cable filters and wiring apply only to the implemented diagram.
+        cableMenu.IsEnabled = name == "Схема";
         CancelWiring(); CancelToolGesture();
         UpdateAnimationTimer();
         UpdateCableVisibility();
-        availability.Text = name == "План" ? "План помещения и импорт чертежей ещё не реализованы. Схема учебного стенда доступна." : "3D-движок ещё не выбран и не подключён. Пространственная сцена отсутствует.";
-    }
-    private void RevealSelection()
-    {
-        if (Selection != null && Stand.Cables.SingleOrDefault(c => c.Id == Selection.Id) is { } cable)
-        {
-            if (cable.Family == "HDMI") hdmiFilter.IsChecked = true;
-            else controlFilter.IsChecked = true;
-        }
-        if (Selection != null && objects.TryGetValue(Selection.Id, out var button)) { Viewport.Reveal(button); button.Focus(); }
+        availability.Text = (name == "План" ? "План помещения и импорт чертежей ещё не реализованы." : "3D-движок ещё не выбран и не подключён. Пространственная сцена отсутствует.")
+            + " Камера, выделение и фильтры схемы сохранены до возвращения к ней.";
     }
     private void UpdateCableVisibility()
     {
@@ -510,7 +712,7 @@ public sealed partial class MainWindow : Window
         var selectedHidden = false;
         foreach (var cable in Stand.Cables)
         {
-            var visible = (cable.Family == "HDMI" ? hdmiFilter : controlFilter).IsChecked == true;
+            var visible = CableFilter(cable.Family).IsChecked == true;
             if (visible) visibleCount++;
             if (cables.TryGetValue(cable.Id, out var line)) line.IsVisible = visible;
             if (cableClearances.TryGetValue(cable.Id, out var clearance)) clearance.IsVisible = visible;
@@ -518,9 +720,9 @@ public sealed partial class MainWindow : Window
             if (directionMarkers.TryGetValue(cable.Id, out var marker)) marker.IsVisible = visible;
             if (!visible && Selection?.Id == cable.Id) selectedHidden = true;
         }
-        cableCount.Text = $"{visibleCount}/{Stand.Cables.Length}";
+        cableMenu.Header = $"Кабели · {visibleCount}/{Stand.Cables.Length}";
         cableSelectionOutline.IsVisible = cableSelectionGap.IsVisible = Selection != null && cables.TryGetValue(Selection.Id, out var selected) && selected.IsVisible;
-        AutomationProperties.SetName(cableCount, $"Видимые кабели: {visibleCount} из {Stand.Cables.Length}");
+        AutomationProperties.SetName(cableMenu, $"Кабели: видимые {visibleCount} из {Stand.Cables.Length}");
         filterNotice.IsVisible = Viewport.IsVisible && (selectedHidden || visibleCount == 0);
         filterNoticeText.Text = selectedHidden
             ? $"{Selection!.Id} скрыт фильтром. Выделение сохранено."
@@ -531,12 +733,12 @@ public sealed partial class MainWindow : Window
     {
         var showLeft = catalogToggle.IsChecked == true;
         var showRight = inspectorToggle.IsChecked == true;
-        var compact = ClientSize.Width < 1250;
+        var compact = LayoutWidth < 1250;
         // Explicit visibility is independent; compact panels use narrower columns rather than hiding each other.
         workspace.ColumnDefinitions = new ColumnDefinitions($"{(showLeft ? compact ? 220 : 256 : 0)},{(showLeft ? 8 : 0)},*,{(showRight ? 8 : 0)},{(showRight ? compact ? 260 : 304 : 0)}");
         Grid.SetColumn(left, 0); Grid.SetColumn(center, 2); Grid.SetColumn(right, 4);
         left.IsVisible = showLeft; right.IsVisible = showRight; log.IsVisible = logToggle.IsChecked == true;
         UpdateScreenInfo();
     }
-    private void UpdateScreenInfo() => screenInfo.Text = $"{ClientSize.Width:0} × {ClientSize.Height:0} · Windows {RenderScaling * 100:0}%";
+    private void UpdateScreenInfo() => screenInfo.Text = $"{ClientSize.Width:0} × {ClientSize.Height:0} · Windows {RenderScaling * 100:0}% · UI {uiScale * 100:0}%";
 }

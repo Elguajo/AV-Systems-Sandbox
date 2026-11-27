@@ -13,6 +13,8 @@ colors:
   canvas: "#FFFFFF"
   cable-hdmi: "#087E8B"
   cable-control: "#8752B5"
+  cable-ethernet: "#2E7D32"
+  cable-fiber: "#B45309"
   text: "#20242A"
   text-secondary: "#56616E"
   text-disabled: "#737D89"
@@ -154,6 +156,8 @@ Normal text must reach 4.5:1 against its actual background. Essential control bo
 
 User-approved cable notation (2026-10-19): HDMI uses cable-hdmi / CableHdmiBrush with a solid line; RS-232 uses cable-control / CableControlBrush with a 4/3 dash pattern. Legend samples use the same styles. These encode connection family, never runtime success/warning. Selection keeps the family color/pattern and adds a separate focus outline plus endpoint emphasis. Dense-graph performance and routing quality remain unverified beyond the demo stand.
 
+Network cable notation (2026-11-27, task-01-r27, pending owner visual acceptance): Ethernet uses cable-ethernet / CableEthernetBrush with a 10/4 long dash; 10G fiber uses cable-fiber / CableFiberBrush with a 10/3/2/3 dash-dot. Both are bidirectional: no direction arrow, and a socket sits on the device edge facing the other end of its cable (a free one on the right edge). Network runs fan out from the switch in per-port lanes. The pattern, not the color alone, distinguishes every family.
+
 ## Typography
 
 Use the front-matter scale: body for ordinary controls, label for emphasis, caption for supplementary information, section for panel groups, page for settings pages, technical for IDs/timestamps. Use Segoe UI on Windows; Consolas only for technical values. Do not use page headings inside the inspector.
@@ -171,7 +175,7 @@ Use 4-unit rhythm and the named spacing scale. Inline gaps: 8; related control g
 | Region | Baseline |
 |---|---|
 | Workspace | Fill the client area; outer inset 8. Keep native window controls. No chat-style fixed content column for the canvas. |
-| Top toolbar | Minimum height 48; project name/unsaved indicator, Schema / Plan / 3D selector and simulation controls. Can expand to two rows when needed. |
+| Main menu | No top toolbar or menu bar. One floating dropdown button (project name ▾, F10) over the canvas top-left corner holds Файл, Правка (undo/redo, автоподключение), Вид (Схема / План / 3D, panels, journal, device images, cable animation, UI scale), Масштаб схемы · N%, Кабели · visible/total filters and Справка. Simulation controls stay in the bottom status row. |
 | Left panel | Start at 256, resizable 220–360; Catalog / Project structure tabs, search and object tree. One panel, no extra permanent global icon rail initially. |
 | Center | Flexible canvas, no maximum width; protect at least 480 usable width in the initial narrow-layout test. |
 | Right inspector | Start at 304, resizable 260–400; contextual properties, no generic dashboard cards. |
@@ -223,7 +227,7 @@ Control radius 8, menu/group-container radius 12, small geometry radius 4. Docke
 
 ### Contextual action placement
 
-User-refined Codex reference, 2026-10-16: keep the quiet shell, restrained outlines and local actions. Browser toggle belongs at the left workspace edge, inspector toggle at the right; local close buttons belong in each panel header. Schema/Plan/3D and camera controls belong in the canvas header. Journal disclosure and time controls belong in the bottom status row. Device actions stay in the inspector. Do not add an unrelated navigation rail or chat features.
+User-refined Codex reference, 2026-10-16: keep the quiet shell, restrained outlines and local actions. Superseded 2026-11-24 by the user: the top bar and canvas header are removed; panel visibility, Schema/Plan/3D, camera and cable filters live in the single floating main menu; local close buttons stay in each panel header. Journal disclosure, edit status and time controls belong in the bottom status row. Device actions stay in the inspector. Do not add an unrelated navigation rail or chat features.
 
 Toolbar, navigation, list-row and contextual text actions use quiet borderless Fluent buttons with hover/pressed fill. Selected rows/views retain a distinct edge/indicator; keyboard focus remains visible independently. Device nodes and essential editable input boundaries retain their stronger borders. Use icon+text for ambiguous contextual actions; icons alone are for familiar compact controls with an accessible name and tooltip. Hover must never be the only route to a function.
 
@@ -240,7 +244,7 @@ Settings use grouped rows and help text, following the reference's hierarchy. La
 - Each demo equipment illustration sits outside and above its device frame, separated by the micro spacing token. A visible «Изображения» checkbox independently hides/restores all illustrations; it starts on and preserves card positions/sizes, cable anchors, camera and selection. The setting survives view changes/topology refresh in the current session and is honored by PDF export. No automatic compaction/reflow on hide. Each frame starts with a concrete equipment type name. Abstract roles such as source stay in the profile description. Names are shared by canvas, structure, inspector and export. Illustrations are generic, not evidence of a manufacturer model or simulated capability; clicking an image selects its device. Image space is reserved above the frame; images are independent scene children and never part of the bordered port stack.
 - PDF export is a separate print layout: all current connections independent of screen camera, cable filters or selection, honoring the image visibility preference; readable equipment names/optional illustrations/IDs/ports, family colors and dash patterns, cable IDs/type labels, a legend and an endpoint schedule. A3 landscape is the current bounded prototype format. Local save is explicit and overwrite uses the system confirmation. No scene-grid, toolbars, selection highlights or animated state in print.
 
-- Cable-layer filters are a separate row below view/camera controls, labelled «Кабели», with independent HDMI and Control checkboxes, a visible count and reset. They affect cable geometry/labels only. Ports, topology, inspector, camera and selected IDs remain unchanged. Structure keeps hidden cables selectable. A notice outside the canvas names a hidden selected cable; «Показать выбранное» explicitly restores only its family and reveals/focuses it. All-hidden state explains that connections remain. Plan/3D unavailability preserves filters without showing them as working filters for those views.
+- Cable-layer filters are a separate row below view/camera controls, labelled «Кабели», with independent HDMI, Control, Ethernet and fiber checkboxes, a visible count and reset. They affect cable geometry/labels only. Ports, topology, inspector, camera and selected IDs remain unchanged. Structure keeps hidden cables selectable. A notice outside the canvas names a hidden selected cable; «Показать выбранное» explicitly restores only its family and reveals/focuses it. All-hidden state explains that connections remain. Plan/3D unavailability preserves filters without showing them as working filters for those views.
 
 - Use a quiet canvas; an optional grid must remain weaker than cables and anchors. Canvas navigation (2026-10-19 Bitrix24 reference refinement): wheel zooms around the pointer; middle drag or Space + left drag pans; Shift + wheel pans horizontally. Space works from the canvas or a focused port, never from a text editor. Escape restores the starting camera of an active pan; releasing Space during a drag still lets mouse release finish it. Leaving the canvas focus or deactivating the window clears temporary navigation. The zoom percentage opens presets (35–250%); Shift+0 restores 100%, Shift+1/Home fits the stand. A quiet dot grid uses the divider token, follows the camera and coarsens at low zoom; it has no hit targets or snapping behavior. Keyboard-accessible zoom, fit and selected-object reveal remain available. Camera transforms move devices, ports and cables together; Pan/zoom must not detach endpoints. Zoomed-out details may simplify, but selection exposes full information in the inspector.
 - Normal cable 2 units; selected cable 3 units with a separate selection halo and endpoint emphasis. Screen-space selection decoration must not imply physical cable thickness.
@@ -273,7 +277,7 @@ Log rows show virtual time, event/cause and affected object, with navigation to 
 ### Non-negotiable presentation checks
 
 - DO keep selection, keyboard focus, signal family and runtime status distinguishable. DON'T encode all four as blue or rely on red/green alone.
-- DO protect the canvas and port targets. DON'T overlay decorative cards or expand whitespace to match a conversation screenshot.
+- DO protect port targets; functional floating controls (main menu, filter notice, canvas toolbar) may overlay the canvas, and fit/centering keeps content clear of them. DON'T overlay decorative cards or expand whitespace to match a conversation screenshot.
 - DO explain failure with an affected object and cause where known. DON'T claim full AV compatibility from connector appearance.
 - DO use linked product contracts for behavior. DON'T introduce chat/AI/cloud/account features, CAD editing or 3D wiring through a visual mockup.
 - DO preserve full Russian labels and discoverable names for icon actions. DON'T make hover, tiny text or context menus the only route to essential work.

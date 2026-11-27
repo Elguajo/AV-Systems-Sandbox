@@ -24,6 +24,9 @@ public sealed class DiagramViewport : Border
     private bool spaceHeld;
     private MouseButton panButton;
     private bool handTool;
+    private bool quietFocus;
+    private bool spacePanned;
+    private Button? spaceTarget;
     private Cursor? toolCursor;
     private readonly Control grid;
     /// <summary>Hand tool: a plain left drag pans, like holding Space.</summary>
@@ -34,6 +37,10 @@ public sealed class DiagramViewport : Border
     public Func<Rect>? ContentBounds { get; set; }
     /// <summary>Bottom strip covered by floating controls; fit keeps content above it.</summary>
     public double BottomInset { get; set; }
+    /// <summary>Top strip covered by floating controls; fit and centering keep content below it.</summary>
+    public double TopInset { get; set; }
+    /// <summary>Height of the canvas area not covered by floating controls.</summary>
+    private double VisibleHeight => Math.Max(64, Bounds.Height - BottomInset - TopInset);
 
     public DiagramViewport(Canvas scene)
     {
@@ -45,13 +52,15 @@ public sealed class DiagramViewport : Border
         scene.RenderTransformOrigin = new RelativePoint(0, 0, RelativeUnit.Absolute);
         AddHandler(PointerWheelChangedEvent, (_, e) =>
         {
-            if (IsPanning) { e.Handled = true; return; }
+            // A non-finite delta from a driver would make the offset NaN or the zoom factor invalid.
+            if (IsPanning || !double.IsFinite(e.Delta.X) || !double.IsFinite(e.Delta.Y)) { e.Handled = true; return; }
             if (e.KeyModifiers.HasFlag(KeyModifiers.Shift))
             {
                 PanBy(new Vector((e.Delta.Y + e.Delta.X) * 48, 0)); e.Handled = true; return;
             }
             if (e.Delta.Y == 0) { PanBy(new Vector(e.Delta.X * 48, 0)); e.Handled = true; return; }
-            ZoomAt(e.GetPosition(this), Math.Pow(1.12, e.Delta.Y)); e.Handled = true;
+            // Clamp the exponent: 1.12^huge overflows to infinity and ZoomAt rejects it; the zoom range is clamped anyway.
+            ZoomAt(e.GetPosition(this), Math.Pow(1.12, Math.Clamp(e.Delta.Y, -20, 20))); e.Handled = true;
         }, RoutingStrategies.Tunnel);
         AddHandler(PointerPressedEvent, (_, e) =>
         {
@@ -62,6 +71,7 @@ public sealed class DiagramViewport : Border
                 if (ReferenceEquals(e.Source, this) || ReferenceEquals(e.Source, Scene)) Focus();
                 return;
             }
+            if (spaceHeld) spacePanned = true;
             panButton = properties.IsMiddleButtonPressed ? MouseButton.Middle : MouseButton.Left;
             panPointer = e.Pointer; lastPan = e.GetPosition(this); panStart = Offset;
             e.Pointer.Capture(this); Cursor = new Cursor(StandardCursorType.SizeAll); Focus(); e.Handled = true;
@@ -83,7 +93,9 @@ public sealed class DiagramViewport : Border
             if (e.Source is TextBox || (e.Source as Visual)?.GetVisualAncestors().OfType<TextBox>().Any() == true) return;
             if (e.Key == Key.Space && e.KeyModifiers == KeyModifiers.None)
             {
-                spaceHeld = true; UpdateCursor(); e.Handled = true; return;
+                // Hold + drag pans; a tap without a pan activates the focused canvas button, like Space on any button.
+                if (!spaceHeld) { spaceHeld = true; spacePanned = false; spaceTarget = e.Source as Button; UpdateCursor(); }
+                e.Handled = true; return;
             }
             if (IsPanning) return;
             if (e.KeyModifiers == KeyModifiers.Shift && e.Key is Key.D0 or Key.D1)
@@ -108,7 +120,15 @@ public sealed class DiagramViewport : Border
         AddHandler(KeyUpEvent, (_, e) =>
         {
             if (e.Key != Key.Space || !spaceHeld) return;
-            spaceHeld = false; UpdateCursor(); e.Handled = true;
+            var tap = !spacePanned && !IsPanning ? spaceTarget : null;
+            spaceHeld = false; spaceTarget = null; UpdateCursor(); e.Handled = true;
+            if (tap != null && tap.IsEffectivelyEnabled && tap.IsFocused) tap.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        }, RoutingStrategies.Tunnel);
+        // Touchpad pinch where the platform reports it as a gesture; Windows may instead send Ctrl+wheel, handled above.
+        AddHandler(PointerTouchPadGestureMagnifyEvent, (_, e) =>
+        {
+            if (IsPanning || !double.IsFinite(e.Delta.X) || e.Delta.X == 0) return;
+            ZoomAt(e.GetPosition(this), Math.Clamp(1 + e.Delta.X, .5, 2)); e.Handled = true;
         }, RoutingStrategies.Tunnel);
         LostFocus += (_, _) => Dispatcher.UIThread.Post(() =>
         {
@@ -117,6 +137,7 @@ public sealed class DiagramViewport : Border
         });
         scene.GotFocus += (_, e) =>
         {
+            if (quietFocus) return;
             if (e.Source is Control control && control.TranslatePoint(default, this) is { } point &&
                 !new Rect(Bounds.Size).Contains(new Rect(point, new Size(control.Bounds.Width * Zoom, control.Bounds.Height * Zoom)))) Reveal(control);
         };
@@ -144,19 +165,31 @@ public sealed class DiagramViewport : Border
     {
         if (Bounds.Width <= 0 || Bounds.Height <= 0) return;
         var content = ContentBounds?.Invoke() ?? new Rect(0, 0, Scene.Width, Scene.Height);
-        var height = Math.Max(64, Bounds.Height - BottomInset);
+        var height = VisibleHeight;
         Zoom = Math.Clamp(Math.Min((Bounds.Width - 32) / content.Width, (height - 32) / content.Height), .35, 1);
-        Offset = new Vector((Bounds.Width - content.Width * Zoom) / 2 - content.X * Zoom, (height - content.Height * Zoom) / 2 - content.Y * Zoom); ApplyCamera();
+        Offset = new Vector((Bounds.Width - content.Width * Zoom) / 2 - content.X * Zoom, TopInset + (height - content.Height * Zoom) / 2 - content.Y * Zoom); ApplyCamera();
     }
     public void Reveal(Control control)
     {
         if (control.TranslatePoint(default, Scene) is not { } point) return;
-        Offset = new Vector(Bounds.Width / 2 - (point.X + control.Bounds.Width / 2) * Zoom, Bounds.Height / 2 - (point.Y + control.Bounds.Height / 2) * Zoom); ApplyCamera();
+        CenterOn(new Rect(point, control.Bounds.Size));
+    }
+    /// <summary>Centers a scene rectangle at the current zoom; works for objects hidden by filters.</summary>
+    public void CenterOn(Rect scene)
+    {
+        Offset = new Vector(Bounds.Width / 2 - scene.Center.X * Zoom, TopInset + VisibleHeight / 2 - scene.Center.Y * Zoom); ApplyCamera();
+    }
+    /// <summary>Moves keyboard focus without the automatic keep-in-view camera move.</summary>
+    public void FocusQuietly(Control control)
+    {
+        quietFocus = true;
+        try { control.Focus(); }
+        finally { quietFocus = false; }
     }
     public void CancelNavigation()
     {
         if (IsPanning) { Offset = panStart; ApplyCamera(); }
-        spaceHeld = false; EndPan();
+        spaceHeld = false; spaceTarget = null; EndPan();
     }
     private void EndPan() { var pointer = panPointer; panPointer = null; pointer?.Capture(null); UpdateCursor(); }
     private void UpdateCursor() => Cursor = IsPanning ? new Cursor(StandardCursorType.SizeAll) : spaceHeld || handTool ? new Cursor(StandardCursorType.Hand) : toolCursor;
